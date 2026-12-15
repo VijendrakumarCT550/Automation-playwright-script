@@ -13,4 +13,4 @@ const { specOnDrs, runSpecBody } = require('./spec-on-drs');
 // ===========================================================================
 
 specOnDrs({});
-runSpecBody(require.resolve('../specs/35_rfi_nc_linkage.body.js'));
+runSpecBody(require.resolve('../specs/bodies/25_rfi_nc_linkage.body.js'));

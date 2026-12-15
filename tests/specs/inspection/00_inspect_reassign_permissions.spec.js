@@ -79,7 +79,7 @@ function write(name, data) {
   );
 }
 
-// The purpose-built reassignment fleet (tests/specs/40_reassign_fleet_setup.spec.js),
+// The purpose-built reassignment fleet (tests/specs/30_reassign_fleet_setup.spec.js),
 // NOT the smoke chain's users — those are a different fleet with a different
 // job, and the generated `…User151` accounts are refused by this deployment's
 // auth anyway (401, measured 2026-09-16).

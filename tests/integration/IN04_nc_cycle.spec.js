@@ -69,7 +69,12 @@ test.describe(`IN04. NC on ${profile.nc.workArea}: creator → CI → EE → QI`
         const ncCreate = new NCCreatePage(page);
         await ncCreate.goto();
         await ncCreate.clickCreateNC();
-        await ncCreate.fillForm({ ...nc, ncDescription: `DRS integration NC (${creator}) - ${profile.drs.project.name}` });
+        // CR5 form: the creator picks the flow users on the form itself
+        // (BasePage.selectAssignees) - without this, a picker the form shows
+        // throws "the data gives no assignees.<role>" (same gap IN03 had with
+        // its own .env silent-fallback default; here it's loud instead).
+        const assignees = { CI: users.CI.name, EE: users.EE.name, QI: users.QI.name };
+        await ncCreate.fillForm({ ...nc, assignees, ncDescription: `DRS integration NC (${creator}) - ${profile.drs.project.name}` });
         await ncCreate.submitNC();
         const match = page.url().match(/nc\/([a-f0-9-]+)$/i);
         expect(match, `no NC id in the post-submit URL "${page.url()}"`).toBeTruthy();

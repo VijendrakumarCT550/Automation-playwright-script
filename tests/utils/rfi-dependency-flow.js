@@ -157,6 +157,12 @@ async function resetToMyTasks(page) {
 // RFICreatePage plus whichever Work Section label actually got selected
 // (so the very first, unpinned call can hand its pick back to the caller
 // for reuse on every subsequent checkpoint).
+function defaultAssignees() {
+  // Lazy: create-data requires this file.
+  const { createData, envAssignees } = require('./create-data');
+  return (createData() || {}).rfi ? envAssignees(['EE', 'QI']) : undefined;
+}
+
 async function fillPageOne(page, baseData, checkpoint, workSectionLabel) {
   await resetToMyTasks(page);
   const myTasks = new MyTasksPage(page);
@@ -166,8 +172,18 @@ async function fillPageOne(page, baseData, checkpoint, workSectionLabel) {
   const rfiCreate = new RFICreatePage(page);
   const selectedWorkSection = await rfiCreate.fillForm({
     ...baseData,
-    inspectionCheckpoint: checkpoint.name,
-    inspectionChecklist: checkpoint.checklist,
+    // NEW ASSIGNMENT MODEL (2026-11-02): the CI picks the EE and QI on the
+    // form. On a new-model env (an `rfi` block in tests/fixtures/pulse-create-
+    // data.json) a caller that names none gets the flow's own EE / QI from .env
+    // (EE_NAME / QI_NAME) - the users loginAsRole logs in - so specs 29/30 and
+    // 34-38 need no change of their own. Old-model envs: nothing is added.
+    assignees: baseData.assignees || defaultAssignees(),
+    // `option` / `checklistOption` (a RegExp), when a checkpoint sets them,
+    // pick the option exactly: the dropdown match is a case-insensitive
+    // substring, so "Grouting" alone would hit "Canopy Erection with
+    // Sheeting after grouting" first. Unset everywhere else - unchanged.
+    inspectionCheckpoint: checkpoint.option || checkpoint.name,
+    inspectionChecklist: checkpoint.checklistOption || checkpoint.checklist,
     workSection: workSectionLabel,
   });
   return { rfiCreate, workSectionLabel: selectedWorkSection };
@@ -203,6 +219,8 @@ async function createAndSubmitCheckpoint(page, baseData, checkpoint, workSection
 
   const checklist = new RFIChecklistPage(page);
   await checklist.fillAllObservations('OK - as per standard', true);
+  // A checklist with "Upload Documents *" (e.g. Canopy Erection) needs one; no-op otherwise.
+  await checklist.attachRequiredDocument();
   await checklist.submitRFI();
 
   const match = page.url().match(/rfi\/([a-f0-9-]+)\/view/i);

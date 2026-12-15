@@ -1,8 +1,8 @@
 const { test, expect } = require('../config/test-base');
-const { adminFreshLogin } = require('../utils/helpers');
 const { nextBatchNumber } = require('../utils/user-counter-utils');
-const { inspectSmokeUsers } = require('../utils/smoke-users');
+const { inspectSmokeUsers, requireDrsPulsePairing } = require('../utils/smoke-users');
 const { createSmokeUser } = require('../utils/smoke-user-factory');
+const { openUserManagement } = require('../utils/drs-wam');
 
 // Stage 1 of the E2E smoke chain: create the four flow roles for ONE project
 // type, scoped to that project type's work locations.
@@ -148,7 +148,7 @@ test.describe('Smoke stage 1 - create flow users for a project type', () => {
   // `toCreate` is the set of role keys this run will actually create; every
   // other generated test skips. Per-role rather than one global "reusing" flag,
   // so adding roles to a profile tops up instead of rebuilding.
-  let context, page, dashboard, batchNumber, profile;
+  let context, um, batchNumber, profile;
   let toCreate = new Set();
 
   test.beforeAll(async ({ browser, profile: p }) => {
@@ -196,7 +196,8 @@ test.describe('Smoke stage 1 - create flow users for a project type', () => {
     }
     console.log(`    creating ${toCreate.size}: ${[...toCreate].join(', ')}\n`);
 
-    ({ context, page, dashboard } = await adminFreshLogin(browser));
+    requireDrsPulsePairing();
+    ({ context, um } = await openUserManagement(browser));
     batchNumber = nextBatchNumber();
     console.log(`    batch ${batchNumber}\n`);
   });
@@ -215,22 +216,18 @@ test.describe('Smoke stage 1 - create flow users for a project type', () => {
       test.skip(!toCreate.has(roleKey), `${roleKey} already exists on this deployment — reusing it`);
       const { role, userType } = profile.users.roles[prefix];
 
-      // The creation itself — form cascade, project-type/work-location
-      // assertions, success toast, search-back check and the record write —
-      // lives in smoke-user-factory.js as of 2026-09-09. It moved out of this
-      // file unchanged so that the stages which now create a user they find
-      // missing (ensureSmokeUsers) create it EXACTLY as this stage does; two
-      // copies would be two chances to disagree about project-type scoping,
-      // which produces a user that logs in fine and then cannot see the work
-      // area.
-      const { identity, picked } = await createSmokeUser(
-        page, dashboard, profile, roleKey, batchNumber
+      // The creation itself — DRS Add User, success response, search-back
+      // check and the record write — lives in smoke-user-factory.js. It is
+      // shared unchanged with ensureSmokeUsers' self-heal; two copies would be
+      // two chances to disagree, which produces a user that logs in fine and
+      // then cannot see the work area. No project-type/work-location scoping
+      // happens at creation any more (CR set 2026-10-27) — a DRS-created user
+      // is placeless until separately granted a role+place, which SM03 does.
+      const { identity } = await createSmokeUser(
+        um, profile, roleKey, batchNumber
       );
 
-      console.log(
-        `  Created ${role} (${userType}) "${identity.name}" <${identity.email}> ${identity.phone}` +
-        `\n    scoped: ${JSON.stringify(picked)}`
-      );
+      console.log(`  Created ${role} (${userType}) "${identity.name}" <${identity.email}> ${identity.phone}`);
     });
   }
 });

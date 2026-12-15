@@ -1,20 +1,23 @@
 const { loadLastCreatedUsers, nextBatchNumber } = require('./user-counter-utils');
 const { environmentKey } = require('../config/environments');
+const { drsEnv } = require('../config/drs-environments');
 
-// ADMIN SCREENS ARE DESKTOP (2026-09-26). Playwright applies the PROJECT's
-// device settings even to a context a test creates itself, so from a mobile
-// flow stage (Pixel 7) this Admin session opened WAM in the phone layout and
-// the desktop dialog clicks timed out: 'WAM dialog not usable — locator.click:
-// Timeout 30000ms' x3, failing smoke-*-rfi-mobile and -nc-mobile before any
-// flow work. Admin's WAM / Users screens are always driven at desktop size.
-const { devices: __devices } = require('@playwright/test');
-const ADMIN_DESKTOP_CONTEXT = {
-  viewport: { width: 1600, height: 1000 },
-  isMobile: false,
-  hasTouch: false,
-  deviceScaleFactor: 1,
-  userAgent: __devices['Desktop Chrome'].userAgent,
-};
+// Throws a clear error rather than silently opening the WRONG DRS deployment —
+// e.g. PULSE_ENV=dev with DRS_ENV left at its 'uat' default would otherwise log
+// into auth-mgmt-uat and create/map a user that does not exist on pulse-dev at
+// all. Same check as spec 57's beforeAll.
+function requireDrsPulsePairing() {
+  const env = drsEnv();
+  const pulseKey = environmentKey();
+  if (!env.pairedPulse.includes(pulseKey)) {
+    throw new Error(
+      `PULSE_ENV "${pulseKey}" is not paired with DRS_ENV "${env.key}" (paired: ` +
+      `${env.pairedPulse.join(', ')}). Set DRS_ENV to match before creating/mapping ` +
+      `smoke users — see tests/config/drs-environments.js.`
+    );
+  }
+  return env;
+}
 
 // RESOLVING THE SMOKE CHAIN'S OWN USERS — and creating them when they are not
 // there.
@@ -156,22 +159,20 @@ function resolveSmokeUsers(profile, roleKeys, { env = environmentKey() } = {}) {
 //
 // WHAT IT CREATES, AND WHAT IT DELIBERATELY DOES NOT MAP
 // -----------------------------------------------------
-// Creating a PULSE user is not enough to make it usable: a user has no access
-// to anything until it is WAM'd. So for the four work-area-scoped FLOW roles
-// this also performs SM03's assignment — the same filters, the same
-// single-select work-area rows, the same close-reopen-verify — onto
-// smokeMappedWorkAreas(profile). A self-healed CI that cannot see a work area
-// would just fail one screen later with a much worse message.
+// REWORKED 2026-11-25 (CR set 2026-10-27): creating a user in DRS is not
+// enough to make it usable in Pulse either — it has no role and no place
+// until separately granted one in DRS's own "Pulse -> User Assignments"
+// screen. So for the four FLOW roles this also grants their role at
+// profile.workLocations[0] via drs-wam.js's ensureMapped (the same helper the
+// WAM specs use), which under CR2 covers every Work Area/package at that
+// Work Location unless something later excludes one — there is no per-area
+// row to assign one at a time any more, unlike the old Pulse WAM dialog this
+// replaced. A self-healed CI that cannot see a work area would just fail one
+// screen later with a much worse message.
 //
 // It does NOT map the hierarchy tiers (EL/QL/PM/PAD/SAD/CAD). That is SM04's
-// cascade, and it is not a matter of convenience: the row GRANULARITY changes
-// per role (clusters for Cluster Admin, sites for Site Admin, work locations
-// for Plot Admin and PM, work areas below that), several of those rows are
-// genuinely multi-assignee where clicking an already-selected option toggles it
-// OFF, and the Project Manager work-location row is single-select so an assign
-// EVICTS the incumbent. Replicating that here to save a step is how shared WAM
-// data gets quietly destroyed. Such a user is created and reported with a clear
-// note that SM04 must run.
+// cascade. Such a user is created and reported with a clear note that SM04
+// must run.
 //
 // TWO THINGS IT REFUSES TO DO, both learned from this suite's own history:
 //
@@ -243,18 +244,19 @@ async function ensureSmokeUsers(browser, profile, roleKeys, { env = environmentK
   // pulling in the page objects / WAM driver (and through them @playwright/test's
   // expect) at that point is needless weight for the common case where nothing
   // has to be created.
-  const { adminFreshLogin } = require('./helpers');
   const { createSmokeUser } = require('./smoke-user-factory');
-  const { smokeMappedWorkAreas } = require('../config/projects');
-  const { openAssignmentDialog, assignAndProve } = require('./smoke-wam');
+  const { openUserManagement, ensureMappedAnyCluster } = require('./drs-wam');
+
+  requireDrsPulsePairing();
 
   console.log(
     `\n=== Missing smoke users on "${env}" (${process.env.BASE_URL}) ===\n` +
     `    profile "${profile.key}" — creating: ${missing.join(', ')}\n` +
-    `    (SMOKE_AUTOCREATE_USERS=0 to disable this and fail instead)`
+    `    (SMOKE_AUTOCREATE_USERS=0 to disable this and fail instead)\n` +
+    `    (creation + role/place grant both happen in DRS / User Management, per the 2026-10-27 CR)`
   );
 
-  const { context, page, dashboard } = await adminFreshLogin(browser, ADMIN_DESKTOP_CONTEXT);
+  const { context, ua, um } = await openUserManagement(browser);
   try {
     // ONE batch number for everything created in THIS call, which is the
     // established meaning of the number: users created together share it (see
@@ -267,62 +269,34 @@ async function ensureSmokeUsers(browser, profile, roleKeys, { env = environmentK
 
     const created = [];
     for (const roleKey of missing) {
-      const { identity, role, userType } = await createSmokeUser(
-        page, dashboard, profile, roleKey, batchNumber
+      const { identity, entry, role, userType } = await createSmokeUser(
+        um, profile, roleKey, batchNumber
       );
-      created.push({ roleKey, name: identity.name, role, userType });
+      created.push({ roleKey, name: identity.name, entry, role, userType });
       console.log(`    created ${roleKey} (${role}, ${userType}) "${identity.name}"`);
     }
 
-    // WAM the flow roles onto the chain's work areas — SM03's operation, on the
-    // subset that was just created.
-    //
-    // THIS DOES EVICT THE INCUMBENT on every mapped row: work-area rows for
-    // these roles are single-assignee, so assigning replaces whoever held them.
-    // That is intended and is precisely what SM03 does — the role had NO user
-    // on this deployment, so whatever is sitting on those rows is not this
-    // chain's, and the chain cannot run until its own user holds them. It is
-    // also why this only ever runs for a role with no record at all (a
-    // profile-mismatched record is fatal instead, see inspectSmokeUsers) and
-    // never from inside a lane, where another lane could be mid-flow on the
-    // same rows.
+    // Grant the flow roles their role + place in DRS User Assignments —
+    // SM03's operation, on the subset that was just created. A place is now
+    // granted at WORK-LOCATION granularity: CR2 (2026-10-27) makes a role
+    // cover every Work Area of every package at a Work Location unless
+    // explicitly excluded, so there is no per-area row to assign any more —
+    // one grant at profile.workLocations[0] already covers every area the
+    // chain's flow stages use there. This only ever runs for a role with no
+    // record at all (a profile-mismatched record is fatal instead, see
+    // inspectSmokeUsers), so it cannot evict another chain's mapping.
     const flowCreated = created.filter((c) => FLOW_ROLES.includes(c.roleKey));
-    const areas = smokeMappedWorkAreas(profile);
-    for (const { roleKey, name, role, userType } of flowCreated) {
-      if (!areas.length) {
-        console.log(`    ${roleKey}: profile declares no work areas — nothing to WAM`);
-        continue;
-      }
-      const filters = {
-        role,
-        cluster: profile.cluster,
-        site: profile.site,
-        workLocation: profile.workLocations[0],
-        package: profile.packages[0],
-        // Precise SO string first, vendor name as fallback — a vendor can hold
-        // several SOs, exactly as SM03 does it.
-        serviceOrder: userType === 'VENDOR'
-          ? [profile.vendor.serviceOrder, profile.vendor.name]
-          : null,
-      };
-      const wam = await openAssignmentDialog(page, dashboard, filters);
-      // Single-select, matching SM03: work-area rows for these roles hold one
-      // assignee, so a pick replaces the incumbent rather than adding to it.
-      await assignAndProve(wam, {
-        filters,
-        entries: areas.map((row) => ({ row, userName: name })),
-        multi: false,
-        label: `${roleKey} self-heal`,
-      });
-      console.log(`    WAM'd ${roleKey} "${name}" onto ${areas.length} area(s): ${areas.join(', ')}`);
+    for (const { roleKey, name, entry } of flowCreated) {
+      const place = { cluster: profile.cluster, site: profile.site, workLocation: profile.workLocations[0] };
+      await ensureMappedAnyCluster(ua, entry, place);
+      console.log(`    mapped ${roleKey} "${name}" @ ${[].concat(profile.cluster)[0]} > ${profile.site} > ${profile.workLocations[0]}`);
     }
 
     const unmapped = created.filter((c) => !FLOW_ROLES.includes(c.roleKey));
     if (unmapped.length) {
       console.log(
-        `    NOTE: ${unmapped.map((c) => c.roleKey).join(', ')} were created but NOT WAM'd — ` +
-        `the hierarchy tiers are mapped by SM04's cascade, whose row granularity and ` +
-        `single/multi-select rules cannot be safely replicated here. Run ` +
+        `    NOTE: ${unmapped.map((c) => c.roleKey).join(', ')} were created but NOT mapped — ` +
+        `the hierarchy tiers are mapped by SM04's cascade. Run ` +
         `--project=smoke-${profile.key.replace('-e2e', '')}-wam-hierarchy if this stage ` +
         `needs them to have access.`
       );
@@ -338,5 +312,5 @@ async function ensureSmokeUsers(browser, profile, roleKeys, { env = environmentK
 }
 
 module.exports = {
-  resolveSmokeUsers, ensureSmokeUsers, inspectSmokeUsers, FLOW_ROLES,
+  resolveSmokeUsers, ensureSmokeUsers, inspectSmokeUsers, FLOW_ROLES, requireDrsPulsePairing,
 };

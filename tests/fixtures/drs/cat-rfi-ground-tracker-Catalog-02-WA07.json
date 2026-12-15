@@ -1,0 +1,134 @@
+{
+  "WA07-PENDING-1": {
+    "rfiId": "32533c04-7b5d-4624-8391-01cb247b0168",
+    "rfiCode": "RFI-Catalog-02-WL-15122026-OXD-WA07-CIV-25",
+    "currentStepIndex": 0,
+    "currentVersion": "V1",
+    "status": "pending",
+    "steps": [],
+    "workArea": "WA07",
+    "workSection": "R01-T01",
+    "clickedWorkSection": "R01-T01",
+    "workSectionVerified": true,
+    "checkpointCode": "a",
+    "subActivity": "PC10.1.1 Sub Activity",
+    "checklist": "Micro Pile Checklist",
+    "expectObservations": true,
+    "observationCount": 16
+  },
+  "WA07-REJECTED-1": {
+    "rfiId": "70f61b11-0041-423c-bc61-909e957ac174",
+    "rfiCode": "RFI-Catalog-02-WL-15122026-OXD-WA07-CIV-27",
+    "currentStepIndex": 1,
+    "currentVersion": "V1",
+    "status": "done",
+    "steps": [
+      {
+        "actor": "EE",
+        "action": "reject",
+        "page": "P1"
+      }
+    ],
+    "workArea": "WA07",
+    "workSection": "R01-T02",
+    "clickedWorkSection": "R01-T02",
+    "workSectionVerified": true,
+    "checkpointCode": "a",
+    "subActivity": "PC10.1.1 Sub Activity",
+    "checklist": "Micro Pile Checklist",
+    "expectObservations": true,
+    "observationCount": 16
+  },
+  "WA07-APPROVED-1": {
+    "rfiId": "561669b1-22a4-44b4-9ff4-eb128b5a55d0",
+    "rfiCode": "RFI-Catalog-02-WL-15122026-OXD-WA07-CIV-29",
+    "currentStepIndex": 2,
+    "currentVersion": "V1",
+    "status": "done",
+    "steps": [
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "approve"
+      }
+    ],
+    "workArea": "WA07",
+    "workSection": "R01-T03",
+    "clickedWorkSection": "R01-T03",
+    "workSectionVerified": true,
+    "checkpointCode": "a",
+    "subActivity": "PC10.1.1 Sub Activity",
+    "checklist": "Micro Pile Checklist",
+    "expectObservations": true,
+    "observationCount": 16
+  },
+  "WA07-PENDING-2": {
+    "rfiId": "9c514de1-f8f8-48a1-8108-c79e16ca031f",
+    "rfiCode": "RFI-Catalog-02-WL-15122026-OXD-WA07-CIV-31",
+    "currentStepIndex": 0,
+    "currentVersion": "V1",
+    "status": "pending",
+    "steps": [],
+    "workArea": "WA07",
+    "workSection": "R01-T04",
+    "clickedWorkSection": "R01-T04",
+    "workSectionVerified": true,
+    "checkpointCode": "a",
+    "subActivity": "PC10.1.1 Sub Activity",
+    "checklist": "Micro Pile Checklist",
+    "expectObservations": true,
+    "observationCount": 16
+  },
+  "WA07-REJECTED-2": {
+    "rfiId": "aba141d6-b8b9-4573-8a82-977bcfefb385",
+    "rfiCode": "RFI-Catalog-02-WL-15122026-OXD-WA07-CIV-33",
+    "currentStepIndex": 1,
+    "currentVersion": "V1",
+    "status": "done",
+    "steps": [
+      {
+        "actor": "EE",
+        "action": "reject",
+        "page": "P1"
+      }
+    ],
+    "workArea": "WA07",
+    "workSection": "R01-T05",
+    "clickedWorkSection": "R01-T05",
+    "workSectionVerified": true,
+    "checkpointCode": "a",
+    "subActivity": "PC10.1.1 Sub Activity",
+    "checklist": "Micro Pile Checklist",
+    "expectObservations": true,
+    "observationCount": 16
+  },
+  "WA07-APPROVED-2": {
+    "rfiId": "b5b47477-739b-4e69-a05e-67fb6ef53637",
+    "rfiCode": "RFI-Catalog-02-WL-15122026-OXD-WA07-CIV-35",
+    "currentStepIndex": 2,
+    "currentVersion": "V1",
+    "status": "done",
+    "steps": [
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "approve"
+      }
+    ],
+    "workArea": "WA07",
+    "workSection": "R01-T06",
+    "clickedWorkSection": "R01-T06",
+    "workSectionVerified": true,
+    "checkpointCode": "a",
+    "subActivity": "PC10.1.1 Sub Activity",
+    "checklist": "Micro Pile Checklist",
+    "expectObservations": true,
+    "observationCount": 16
+  }
+}

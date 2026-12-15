@@ -1,0 +1,148 @@
+{
+  "TC-01-QI": {
+    "ncId": "f5426163-c89a-41bd-9d0b-79e25e9368b0",
+    "ncCode": "NC-CR-MVG-WL-28112026-KMQ-MVGWA2-ELE-39",
+    "currentStepIndex": 3,
+    "currentVersion": "V1",
+    "status": "done",
+    "steps": [
+      {
+        "actor": "CI",
+        "action": "respond"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "approve"
+      }
+    ],
+    "creator": "QI",
+    "failureReason": null,
+    "failureStage": null,
+    "failureScenario": null,
+    "failureScreenshot": null,
+    "failureHtml": null,
+    "failureUrl": null,
+    "failureDetail": null,
+    "workArea": "MVGWA2"
+  },
+  "TC-02-QI": {
+    "ncId": "bced2401-437e-4c21-8c2d-8bdf3252ad1a",
+    "ncCode": "NC-CR-MVG-WL-28112026-KMQ-MVGWA2-ELE-35",
+    "currentStepIndex": 5,
+    "currentVersion": "V1",
+    "status": "done",
+    "steps": [
+      {
+        "actor": "CI",
+        "action": "respond"
+      },
+      {
+        "actor": "EE",
+        "action": "reject"
+      },
+      {
+        "actor": "CI",
+        "action": "resubmit"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "approve"
+      }
+    ],
+    "creator": "QI",
+    "failureReason": null,
+    "failureStage": null,
+    "failureScenario": null,
+    "failureScreenshot": null,
+    "failureHtml": null,
+    "failureUrl": null,
+    "failureDetail": null,
+    "workArea": "MVGWA2"
+  },
+  "TC-03-QI": {
+    "ncId": "67efc006-4214-4dc1-8489-80a130f88321",
+    "ncCode": "NC-CR-MVG-WL-28112026-KMQ-MVGWA2-ELE-22",
+    "currentStepIndex": 6,
+    "currentVersion": "V1",
+    "status": "done",
+    "steps": [
+      {
+        "actor": "CI",
+        "action": "respond"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "reject"
+      },
+      {
+        "actor": "CI",
+        "action": "resubmit"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "approve"
+      }
+    ],
+    "creator": "QI",
+    "workArea": "MVGWA2"
+  },
+  "TC-04-QI": {
+    "ncId": "8160fd5e-5acb-4232-9c65-7d2bdf5bba44",
+    "ncCode": "NC-CR-MVG-WL-28112026-KMQ-MVGWA2-ELE-24",
+    "currentStepIndex": 8,
+    "currentVersion": "V1",
+    "status": "done",
+    "steps": [
+      {
+        "actor": "CI",
+        "action": "respond"
+      },
+      {
+        "actor": "EE",
+        "action": "reject"
+      },
+      {
+        "actor": "CI",
+        "action": "resubmit"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "reject"
+      },
+      {
+        "actor": "CI",
+        "action": "resubmit"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "approve"
+      }
+    ],
+    "creator": "QI",
+    "workArea": "MVGWA2"
+  }
+}

@@ -144,7 +144,7 @@ test('RFI full flow, 9 TC, one session per role', async ({ browser, profile, isM
   ROLES.forEach((role, i) => { sessions[role] = results[i].value; });
   console.log('  all three sessions live: ' + ROLES.map((r) => r + '=' + sessions[r].email).join(', ') + '\n');
 
-  const ctx = makeRfiContext({ profile, tracker, pool, viewport });
+  const ctx = makeRfiContext({ profile, tracker, pool, viewport, users });
   let roundsRun = 0;
 
   try {

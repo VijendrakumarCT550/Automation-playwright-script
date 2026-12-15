@@ -1,0 +1,141 @@
+{
+  "TC-01-QI": {
+    "ncId": "a20e344c-a573-4828-a7f4-662f2c0d6b36",
+    "ncCode": "NC-CR-MVG-WL-28112026-KMQ-MVGWA3-ELE-59",
+    "currentStepIndex": 3,
+    "currentVersion": "V1",
+    "status": "done",
+    "steps": [
+      {
+        "actor": "CI",
+        "action": "respond"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "approve"
+      }
+    ],
+    "creator": "QI",
+    "failureReason": null,
+    "failureStage": null,
+    "failureScenario": null,
+    "failureScreenshot": null,
+    "failureHtml": null,
+    "failureUrl": null,
+    "failureDetail": null,
+    "workArea": "MVGWA3"
+  },
+  "TC-02-QI": {
+    "ncId": "a54ea78e-13ad-44ad-a0dd-fd00abba6531",
+    "ncCode": "NC-CR-MVG-WL-28112026-KMQ-MVGWA3-ELE-50",
+    "currentStepIndex": 5,
+    "currentVersion": "V1",
+    "status": "done",
+    "steps": [
+      {
+        "actor": "CI",
+        "action": "respond"
+      },
+      {
+        "actor": "EE",
+        "action": "reject"
+      },
+      {
+        "actor": "CI",
+        "action": "resubmit"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "approve"
+      }
+    ],
+    "creator": "QI",
+    "workArea": "MVGWA3"
+  },
+  "TC-03-QI": {
+    "ncId": "7a1059ae-f665-4648-81ca-5e4f00a9ba57",
+    "ncCode": "NC-CR-MVG-WL-28112026-KMQ-MVGWA3-ELE-52",
+    "currentStepIndex": 6,
+    "currentVersion": "V1",
+    "status": "done",
+    "steps": [
+      {
+        "actor": "CI",
+        "action": "respond"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "reject"
+      },
+      {
+        "actor": "CI",
+        "action": "resubmit"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "approve"
+      }
+    ],
+    "creator": "QI",
+    "workArea": "MVGWA3"
+  },
+  "TC-04-QI": {
+    "ncId": "2218c604-cb00-43b1-9d72-97119c2bb6d2",
+    "ncCode": "NC-CR-MVG-WL-28112026-KMQ-MVGWA3-ELE-55",
+    "currentStepIndex": 8,
+    "currentVersion": "V1",
+    "status": "done",
+    "steps": [
+      {
+        "actor": "CI",
+        "action": "respond"
+      },
+      {
+        "actor": "EE",
+        "action": "reject"
+      },
+      {
+        "actor": "CI",
+        "action": "resubmit"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "reject"
+      },
+      {
+        "actor": "CI",
+        "action": "resubmit"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "approve"
+      }
+    ],
+    "creator": "QI",
+    "workArea": "MVGWA3"
+  }
+}

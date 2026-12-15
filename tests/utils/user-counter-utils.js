@@ -77,6 +77,14 @@ function generateUserIdentity(prefix, number) {
   return { name, email, phone, number };
 }
 
+// The vendor-type naming convention (app owner, 2026-11-04): <kind>user<role>
+// + 3 letters + the batch, no "User" infix - e.g. AGELuserEEkqz253,
+// SCuserCICabc253, TPIAuserQIxyz253, TAuserQImno253 (spec 73).
+function generateTypedUserIdentity(prefix, number) {
+  const name = `${prefix}${randomLetters(3)}${number}`;
+  return { name, email: `${name}@adani.com`, phone: randomPhoneNumber(), number };
+}
+
 // ---------------------------------------------------------------------------
 // THE CREATED-USER RECORD, PARTITIONED BY ENVIRONMENT
 // ---------------------------------------------------------------------------
@@ -269,7 +277,7 @@ function recordLastCreatedUser(prefix, details) {
 }
 
 module.exports = {
-  COUNTER_PATH, loadCounter, saveCounter, nextBatchNumber, generateUserIdentity,
+  COUNTER_PATH, loadCounter, saveCounter, nextBatchNumber, generateUserIdentity, generateTypedUserIdentity,
   LAST_CREATED_PATH, loadLastCreatedUsers, recordLastCreatedUser,
   loadUserStore, writeUserStore,
 };

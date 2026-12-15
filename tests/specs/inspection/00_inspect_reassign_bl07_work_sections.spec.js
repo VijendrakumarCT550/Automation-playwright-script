@@ -8,7 +8,7 @@ const RFICreatePage = require('../../pages/RFICreatePage');
 // INSPECTION (READ-ONLY) — which activity chains on A-06c / Civil / BL07 still
 // offer Work Sections to the reassignment RFI creator (fleet CI_C)?
 // ===========================================================================
-// 2026-09-30, pulse-test: 42_reassign_rfi_records_setup failed all 16 records
+// 2026-09-30, pulse-test: 32_reassign_rfi_records_setup failed all 16 records
 // with WORK_SECTION_NOT_FOUND on the FIRST option — Piling - MMS offered ZERO
 // Work Sections on BL07 for every checkpoint (the earlier pool runs spent
 // them). This walks every sub-package → activity → sub-activity → checkpoint

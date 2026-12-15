@@ -404,6 +404,611 @@
           "recordedAt": "2026-10-09T06:56:32.224Z"
         }
       }
+    },
+    "dev": {
+      "rfi": {
+        "SOLAR_R_READ": {
+          "key": "SOLAR_R_READ",
+          "id": "0abb7752-b691-4c8a-a310-4584496eff9a",
+          "code": "RFI-S05b-BL03-CIV-135",
+          "purpose": "Family R — reassigners open the modal and read it",
+          "mutated": false,
+          "project": "solar",
+          "ground": {
+            "profileKey": "solar-e2e",
+            "projectType": "SOLAR",
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "S05b",
+            "workArea": "BL03",
+            "package": "Civil"
+          },
+          "createdBy": {
+            "key": "SOLAR_CI_1",
+            "name": "RASOLARCI198728518",
+            "email": "rasolarci198728518@adani.com"
+          },
+          "recordedAt": "2026-11-25T14:12:55.126Z"
+        },
+        "SOLAR_H_HANDOFF": {
+          "key": "SOLAR_H_HANDOFF",
+          "id": "9651b566-e85f-47ba-a741-d78def2e80dd",
+          "code": "RFI-S05b-BL03-CIV-136",
+          "purpose": "Family H — reassign the CI and watch both queues",
+          "mutated": true,
+          "project": "solar",
+          "ground": {
+            "profileKey": "solar-e2e",
+            "projectType": "SOLAR",
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "S05b",
+            "workArea": "BL03",
+            "package": "Civil"
+          },
+          "createdBy": {
+            "key": "SOLAR_CI_1",
+            "name": "RASOLARCI198728518",
+            "email": "rasolarci198728518@adani.com"
+          },
+          "recordedAt": "2026-11-25T14:13:12.130Z"
+        },
+        "SOLAR_S_SNAPSHOT": {
+          "key": "SOLAR_S_SNAPSHOT",
+          "id": "ca39b5d6-9f7c-4396-9e8a-b34e32ba98b8",
+          "code": "RFI-S05b-BL03-CIV-137",
+          "purpose": "Family S — rewrite WAM afterwards (CR6), record must keep its original assignees",
+          "mutated": true,
+          "project": "solar",
+          "ground": {
+            "profileKey": "solar-e2e",
+            "projectType": "SOLAR",
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "S05b",
+            "workArea": "BL03",
+            "package": "Civil"
+          },
+          "createdBy": {
+            "key": "SOLAR_CI_1",
+            "name": "RASOLARCI198728518",
+            "email": "rasolarci198728518@adani.com"
+          },
+          "recordedAt": "2026-11-25T14:13:29.400Z"
+        },
+        "SOLAR_I_INTEGRITY": {
+          "key": "SOLAR_I_INTEGRITY",
+          "id": "793cfb5b-c2b2-4178-83c1-2cffab415200",
+          "code": "RFI-S05b-BL03-CIV-138",
+          "purpose": "Family I — version and fields unchanged across a swap",
+          "mutated": true,
+          "project": "solar",
+          "ground": {
+            "profileKey": "solar-e2e",
+            "projectType": "SOLAR",
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "S05b",
+            "workArea": "BL03",
+            "package": "Civil"
+          },
+          "createdBy": {
+            "key": "SOLAR_CI_1",
+            "name": "RASOLARCI198728518",
+            "email": "rasolarci198728518@adani.com"
+          },
+          "recordedAt": "2026-11-25T14:13:46.564Z"
+        },
+        "SOLAR_H_FUTURE_QI": {
+          "key": "SOLAR_H_FUTURE_QI",
+          "id": "67f2391a-31a1-4976-b69f-88048df7dcbd",
+          "code": "RFI-S05b-BL03-CIV-139",
+          "purpose": "Family H2 — reassign the QI while the record is still with the EE",
+          "mutated": true,
+          "project": "solar",
+          "ground": {
+            "profileKey": "solar-e2e",
+            "projectType": "SOLAR",
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "S05b",
+            "workArea": "BL03",
+            "package": "Civil"
+          },
+          "createdBy": {
+            "key": "SOLAR_CI_1",
+            "name": "RASOLARCI198728518",
+            "email": "rasolarci198728518@adani.com"
+          },
+          "recordedAt": "2026-11-25T14:14:03.711Z"
+        },
+        "SOLAR_H_PAST_CI": {
+          "key": "SOLAR_H_PAST_CI",
+          "id": "77e0e026-26e1-48c9-b71b-3cfd3333e41b",
+          "code": "RFI-S05b-BL03-CIV-140",
+          "purpose": "Family H3 — reassign the CI while the record is with the QI; the rejection must land on the NEW CI",
+          "mutated": true,
+          "project": "solar",
+          "ground": {
+            "profileKey": "solar-e2e",
+            "projectType": "SOLAR",
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "S05b",
+            "workArea": "BL03",
+            "package": "Civil"
+          },
+          "createdBy": {
+            "key": "SOLAR_CI_1",
+            "name": "RASOLARCI198728518",
+            "email": "rasolarci198728518@adani.com"
+          },
+          "recordedAt": "2026-11-25T14:14:20.167Z"
+        },
+        "SOLAR_I_CONTENT": {
+          "key": "SOLAR_I_CONTENT",
+          "id": "376c15ef-f821-4801-97c6-8fd0c2913c8b",
+          "code": "RFI-S05b-BL03-CIV-141",
+          "purpose": "Family I2 — observations and the attached photo unchanged across a swap",
+          "mutated": true,
+          "project": "solar",
+          "ground": {
+            "profileKey": "solar-e2e",
+            "projectType": "SOLAR",
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "S05b",
+            "workArea": "BL03",
+            "package": "Civil"
+          },
+          "observation": "I2 content marker",
+          "photos": 1,
+          "createdBy": {
+            "key": "SOLAR_CI_1",
+            "name": "RASOLARCI198728518",
+            "email": "rasolarci198728518@adani.com"
+          },
+          "recordedAt": "2026-11-25T14:14:39.678Z"
+        },
+        "SOLAR_I_LINKED_NC": {
+          "key": "SOLAR_I_LINKED_NC",
+          "id": "98431cbd-5dec-4505-bda3-71ac3f01565f",
+          "code": "RFI-S05b-BL03-CIV-142",
+          "purpose": "Family I4 — a linked NC raised AFTER the CI was reassigned goes to the NEW CI",
+          "mutated": true,
+          "project": "solar",
+          "ground": {
+            "profileKey": "solar-e2e",
+            "projectType": "SOLAR",
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "S05b",
+            "workArea": "BL03",
+            "package": "Civil"
+          },
+          "createdBy": {
+            "key": "SOLAR_CI_1",
+            "name": "RASOLARCI198728518",
+            "email": "rasolarci198728518@adani.com"
+          },
+          "recordedAt": "2026-11-25T14:14:56.558Z"
+        },
+        "SOLAR_S_SNAPSHOT_EE_QI": {
+          "key": "SOLAR_S_SNAPSHOT_EE_QI",
+          "id": "40965f61-ba5b-4155-8c9a-275ff57e9579",
+          "code": "RFI-S05b-BL03-CIV-143",
+          "purpose": "Family S5 — remap the area's EE and QI, record must keep its own",
+          "mutated": true,
+          "project": "solar",
+          "ground": {
+            "profileKey": "solar-e2e",
+            "projectType": "SOLAR",
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "S05b",
+            "workArea": "BL03",
+            "package": "Civil"
+          },
+          "createdBy": {
+            "key": "SOLAR_CI_1",
+            "name": "RASOLARCI198728518",
+            "email": "rasolarci198728518@adani.com"
+          },
+          "recordedAt": "2026-11-25T14:15:13.911Z"
+        },
+        "WIND_R_READ": {
+          "key": "WIND_R_READ",
+          "id": "79e6cc89-5dce-403c-9a85-7475f381e59c",
+          "code": "RFI-WTG-Mandvi-MP738-CIV-1299",
+          "purpose": "Family R — reassigners open the modal and read it",
+          "mutated": false,
+          "project": "wind",
+          "ground": {
+            "profileKey": "wind-e2e",
+            "projectType": "WIND",
+            "cluster": "Gujarat",
+            "site": "Mandvi",
+            "workLocation": "WTG-Mandvi",
+            "workArea": "MP738",
+            "package": "Civil"
+          },
+          "createdBy": {
+            "key": "WIND_CI_1",
+            "name": "RAWINDCI115134229",
+            "email": "rawindci115134229@adani.com"
+          },
+          "recordedAt": "2026-11-25T14:15:36.449Z"
+        },
+        "WIND_H_HANDOFF": {
+          "key": "WIND_H_HANDOFF",
+          "id": "deb99976-7d61-43d0-85ef-6e7e80580b30",
+          "code": "RFI-WTG-Mandvi-MP738-CIV-1300",
+          "purpose": "Family H — reassign the CI and watch both queues",
+          "mutated": true,
+          "project": "wind",
+          "ground": {
+            "profileKey": "wind-e2e",
+            "projectType": "WIND",
+            "cluster": "Gujarat",
+            "site": "Mandvi",
+            "workLocation": "WTG-Mandvi",
+            "workArea": "MP738",
+            "package": "Civil"
+          },
+          "createdBy": {
+            "key": "WIND_CI_1",
+            "name": "RAWINDCI115134229",
+            "email": "rawindci115134229@adani.com"
+          },
+          "recordedAt": "2026-11-25T14:16:40.186Z"
+        },
+        "WIND_S_SNAPSHOT": {
+          "key": "WIND_S_SNAPSHOT",
+          "id": "bfcb7868-abc5-43e4-96bc-85d19e29680f",
+          "code": "RFI-WTG-Mandvi-MP738-CIV-1301",
+          "purpose": "Family S — rewrite WAM afterwards (CR6), record must keep its original assignees",
+          "mutated": true,
+          "project": "wind",
+          "ground": {
+            "profileKey": "wind-e2e",
+            "projectType": "WIND",
+            "cluster": "Gujarat",
+            "site": "Mandvi",
+            "workLocation": "WTG-Mandvi",
+            "workArea": "MP738",
+            "package": "Civil"
+          },
+          "createdBy": {
+            "key": "WIND_CI_1",
+            "name": "RAWINDCI115134229",
+            "email": "rawindci115134229@adani.com"
+          },
+          "recordedAt": "2026-11-25T14:18:33.516Z"
+        },
+        "WIND_I_INTEGRITY": {
+          "key": "WIND_I_INTEGRITY",
+          "id": "4e4b1406-1a9f-42d6-baf8-f6a3b14f36eb",
+          "code": "RFI-WTG-Mandvi-MP738-CIV-1302",
+          "purpose": "Family I — version and fields unchanged across a swap",
+          "mutated": true,
+          "project": "wind",
+          "ground": {
+            "profileKey": "wind-e2e",
+            "projectType": "WIND",
+            "cluster": "Gujarat",
+            "site": "Mandvi",
+            "workLocation": "WTG-Mandvi",
+            "workArea": "MP738",
+            "package": "Civil"
+          },
+          "createdBy": {
+            "key": "WIND_CI_1",
+            "name": "RAWINDCI115134229",
+            "email": "rawindci115134229@adani.com"
+          },
+          "recordedAt": "2026-11-25T14:22:51.697Z"
+        },
+        "WIND_H_FUTURE_QI": {
+          "key": "WIND_H_FUTURE_QI",
+          "id": "7afd7571-6082-4eae-a84f-ef79c33a237e",
+          "code": "RFI-WTG-Mandvi-MP738-CIV-1303",
+          "purpose": "Family H2 — reassign the QI while the record is still with the EE",
+          "mutated": true,
+          "project": "wind",
+          "ground": {
+            "profileKey": "wind-e2e",
+            "projectType": "WIND",
+            "cluster": "Gujarat",
+            "site": "Mandvi",
+            "workLocation": "WTG-Mandvi",
+            "workArea": "MP738",
+            "package": "Civil"
+          },
+          "createdBy": {
+            "key": "WIND_CI_1",
+            "name": "RAWINDCI115134229",
+            "email": "rawindci115134229@adani.com"
+          },
+          "recordedAt": "2026-11-25T14:26:31.956Z"
+        },
+        "WIND_I_CONTENT": {
+          "key": "WIND_I_CONTENT",
+          "id": "40c70979-6cb4-425e-ace9-54cef5c0b367",
+          "code": "RFI-WTG-Mandvi-MP738-CIV-1304",
+          "purpose": "Family I2 — observations and the attached photo unchanged across a swap",
+          "mutated": true,
+          "project": "wind",
+          "ground": {
+            "profileKey": "wind-e2e",
+            "projectType": "WIND",
+            "cluster": "Gujarat",
+            "site": "Mandvi",
+            "workLocation": "WTG-Mandvi",
+            "workArea": "MP738",
+            "package": "Civil"
+          },
+          "observation": "I2 content marker",
+          "photos": 1,
+          "createdBy": {
+            "key": "WIND_CI_1",
+            "name": "RAWINDCI115134229",
+            "email": "rawindci115134229@adani.com"
+          },
+          "recordedAt": "2026-11-25T14:34:15.210Z"
+        },
+        "WIND_I_LINKED_NC": {
+          "key": "WIND_I_LINKED_NC",
+          "id": "f50adb9b-7a2a-4ffa-bbdd-ccfc18a7e523",
+          "code": "RFI-WTG-Mandvi-MP738-CIV-1305",
+          "purpose": "Family I4 — a linked NC raised AFTER the CI was reassigned goes to the NEW CI",
+          "mutated": true,
+          "project": "wind",
+          "ground": {
+            "profileKey": "wind-e2e",
+            "projectType": "WIND",
+            "cluster": "Gujarat",
+            "site": "Mandvi",
+            "workLocation": "WTG-Mandvi",
+            "workArea": "MP738",
+            "package": "Civil"
+          },
+          "createdBy": {
+            "key": "WIND_CI_1",
+            "name": "RAWINDCI115134229",
+            "email": "rawindci115134229@adani.com"
+          },
+          "recordedAt": "2026-11-25T14:34:28.932Z"
+        },
+        "WIND_S_SNAPSHOT_EE_QI": {
+          "key": "WIND_S_SNAPSHOT_EE_QI",
+          "id": "6c01630c-8b83-4f4f-81c1-0e9feb4196d9",
+          "code": "RFI-WTG-Mandvi-MP738-CIV-1306",
+          "purpose": "Family S5 — remap the area's EE and QI, record must keep its own",
+          "mutated": true,
+          "project": "wind",
+          "ground": {
+            "profileKey": "wind-e2e",
+            "projectType": "WIND",
+            "cluster": "Gujarat",
+            "site": "Mandvi",
+            "workLocation": "WTG-Mandvi",
+            "workArea": "MP738",
+            "package": "Civil"
+          },
+          "createdBy": {
+            "key": "WIND_CI_1",
+            "name": "RAWINDCI115134229",
+            "email": "rawindci115134229@adani.com"
+          },
+          "recordedAt": "2026-11-25T14:35:32.415Z"
+        },
+        "SOLAR_H_COMPLETE_EE": {
+          "key": "SOLAR_H_COMPLETE_EE",
+          "id": "e7db0bf6-9bbb-4ab6-b33b-a4a29fa2b6b9",
+          "code": "RFI-S05b-BL03-CIV-144",
+          "purpose": "drive-to-completion — reassign the EE, then let the swapped-in EE and the original QI carry the record all the way to Approved",
+          "mutated": true,
+          "project": "solar",
+          "ground": {
+            "profileKey": "solar-e2e",
+            "projectType": "SOLAR",
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "S05b",
+            "workArea": "BL03",
+            "package": "Civil"
+          },
+          "createdBy": {
+            "key": "SOLAR_CI_1",
+            "name": "RASOLARCI198728518",
+            "email": "rasolarci198728518@adani.com"
+          },
+          "recordedAt": "2026-11-25T17:07:48.378Z"
+        },
+        "SOLAR_H_COMPLETE_QI": {
+          "key": "SOLAR_H_COMPLETE_QI",
+          "id": "9e0af3d8-73f8-4c34-a967-a39b0f75ef82",
+          "code": "RFI-S05b-BL03-CIV-145",
+          "purpose": "drive-to-completion — reassign the QI once the record reaches it, then let the swapped-in QI carry the record to Approved",
+          "mutated": true,
+          "project": "solar",
+          "ground": {
+            "profileKey": "solar-e2e",
+            "projectType": "SOLAR",
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "S05b",
+            "workArea": "BL03",
+            "package": "Civil"
+          },
+          "createdBy": {
+            "key": "SOLAR_CI_1",
+            "name": "RASOLARCI198728518",
+            "email": "rasolarci198728518@adani.com"
+          },
+          "recordedAt": "2026-11-25T17:08:05.343Z"
+        },
+        "WIND_H_PAST_CI": {
+          "key": "WIND_H_PAST_CI",
+          "id": "dd51832b-b5a3-44a4-a455-7f01d0028c9e",
+          "code": "RFI-WTG-Mandvi-MP738-CIV-1307",
+          "purpose": "Family H3 — reassign the CI while the record is with the QI; the rejection must land on the NEW CI",
+          "mutated": true,
+          "project": "wind",
+          "ground": {
+            "profileKey": "wind-e2e",
+            "projectType": "WIND",
+            "cluster": "Gujarat",
+            "site": "Mandvi",
+            "workLocation": "WTG-Mandvi",
+            "workArea": "MP738",
+            "package": "Civil"
+          },
+          "createdBy": {
+            "key": "WIND_CI_1",
+            "name": "RAWINDCI115134229",
+            "email": "rawindci115134229@adani.com"
+          },
+          "recordedAt": "2026-11-25T17:10:58.823Z"
+        },
+        "WIND_H_COMPLETE_EE": {
+          "key": "WIND_H_COMPLETE_EE",
+          "id": "ea40aaa3-ed85-431c-a524-49505333badc",
+          "code": "RFI-WTG-Mandvi-MP738-CIV-1308",
+          "purpose": "drive-to-completion — reassign the EE, then let the swapped-in EE and the original QI carry the record all the way to Approved",
+          "mutated": true,
+          "project": "wind",
+          "ground": {
+            "profileKey": "wind-e2e",
+            "projectType": "WIND",
+            "cluster": "Gujarat",
+            "site": "Mandvi",
+            "workLocation": "WTG-Mandvi",
+            "workArea": "MP738",
+            "package": "Civil"
+          },
+          "createdBy": {
+            "key": "WIND_CI_1",
+            "name": "RAWINDCI115134229",
+            "email": "rawindci115134229@adani.com"
+          },
+          "recordedAt": "2026-11-25T17:14:30.726Z"
+        }
+      },
+      "nc": {
+        "SOLAR_R_READ_NC": {
+          "key": "SOLAR_R_READ_NC",
+          "id": "03991700-0f52-43aa-a552-74c0b1fe3773",
+          "code": "NC-S05b-BL03-CIV-45",
+          "purpose": "Family R — the NC half of the modal-reading pass",
+          "mutated": false,
+          "project": "solar",
+          "ground": {
+            "profileKey": "solar-e2e",
+            "projectType": "SOLAR",
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "S05b",
+            "workArea": "BL03",
+            "package": "Civil"
+          },
+          "description": "Reassignment pool SOLAR_R_READ_NC - Family R — the NC half of the modal-reading pass",
+          "workSections": [
+            "R01-T01",
+            "R01-T02"
+          ],
+          "createdBy": {
+            "key": "SOLAR_QI_1",
+            "name": "RASOLARQI109629450",
+            "email": "rasolarqi109629450@adani.com"
+          },
+          "recordedAt": "2026-11-25T17:22:23.152Z"
+        },
+        "SOLAR_H_HANDOFF_NC": {
+          "key": "SOLAR_H_HANDOFF_NC",
+          "id": "b595950a-f8ab-477c-8b1f-bb89b731736d",
+          "code": "NC-S05b-BL03-CIV-46",
+          "purpose": "Family H — reassign an NC and watch both queues",
+          "mutated": true,
+          "project": "solar",
+          "ground": {
+            "profileKey": "solar-e2e",
+            "projectType": "SOLAR",
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "S05b",
+            "workArea": "BL03",
+            "package": "Civil"
+          },
+          "description": "Reassignment pool SOLAR_H_HANDOFF_NC - Family H — reassign an NC and watch both queues",
+          "workSections": [
+            "R01-T01",
+            "R01-T02"
+          ],
+          "createdBy": {
+            "key": "SOLAR_QI_1",
+            "name": "RASOLARQI109629450",
+            "email": "rasolarqi109629450@adani.com"
+          },
+          "recordedAt": "2026-11-25T17:22:46.969Z"
+        },
+        "SOLAR_B_CLOSED_NC": {
+          "key": "SOLAR_B_CLOSED_NC",
+          "id": "7f47abe5-77ba-4920-b1ea-832f7dc224f9",
+          "code": "NC-S05b-BL03-CIV-47",
+          "purpose": "Family B2 — closed by a full NC cycle, then must NOT be reassignable",
+          "mutated": true,
+          "project": "solar",
+          "ground": {
+            "profileKey": "solar-e2e",
+            "projectType": "SOLAR",
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "S05b",
+            "workArea": "BL03",
+            "package": "Civil"
+          },
+          "description": "Reassignment pool SOLAR_B_CLOSED_NC - Family B2 — closed by a full NC cycle, then must NOT be reassignable",
+          "workSections": [
+            "R01-T01",
+            "R01-T02"
+          ],
+          "createdBy": {
+            "key": "SOLAR_QI_1",
+            "name": "RASOLARQI109629450",
+            "email": "rasolarqi109629450@adani.com"
+          },
+          "recordedAt": "2026-11-25T17:23:13.937Z"
+        },
+        "SOLAR_H_COMPLETE_NC": {
+          "key": "SOLAR_H_COMPLETE_NC",
+          "id": "b024200f-0c98-4a51-b251-45b3a1dd5e1d",
+          "code": "NC-S05b-BL03-CIV-48",
+          "purpose": "drive-to-completion — reassign the CI, then let the full CI response -> EE -> QI cycle close the NC",
+          "mutated": true,
+          "project": "solar",
+          "ground": {
+            "profileKey": "solar-e2e",
+            "projectType": "SOLAR",
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "S05b",
+            "workArea": "BL03",
+            "package": "Civil"
+          },
+          "description": "Reassignment pool SOLAR_H_COMPLETE_NC - drive-to-completion — reassign the CI, then let the full CI response -> EE -> QI cycle close the NC",
+          "workSections": [
+            "R01-T01",
+            "R01-T02"
+          ],
+          "createdBy": {
+            "key": "SOLAR_QI_1",
+            "name": "RASOLARQI109629450",
+            "email": "rasolarqi109629450@adani.com"
+          },
+          "recordedAt": "2026-11-25T17:23:42.099Z"
+        }
+      }
     }
   }
 }

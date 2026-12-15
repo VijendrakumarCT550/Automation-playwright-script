@@ -23,7 +23,7 @@ test('INSPECT: does Cancel + confirming the popup release a consumed Work Sectio
     await rfiCreate.selectOption(rfiCreate.workLocationDropdown, 'A-06c');
     await rfiCreate.selectOption(rfiCreate.workAreaDropdown, 'BL09');
     await rfiCreate.selectOption(rfiCreate.packageDropdown, 'Civil');
-    await rfiCreate.selectOption(rfiCreate.subPackageDropdown, 'Piling (MMS, Inverter, LT Cable Hangers) + IDT Civil & Structural');
+    await rfiCreate.selectOption(rfiCreate.subPackageDropdown, 'Piling (MMS, Inverter, LT Cable Hangers)');
     await rfiCreate.selectOption(rfiCreate.activityDropdown, 'IDT Civil & Structural');
     await rfiCreate.selectOption(rfiCreate.subActivityDropdown, 'IDT Civil & Structural - Cable Rack');
     await rfiCreate.selectOption(rfiCreate.inspectionCheckpointDropdown, checkpoint);

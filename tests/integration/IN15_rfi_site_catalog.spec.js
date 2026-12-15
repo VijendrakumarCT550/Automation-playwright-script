@@ -108,7 +108,7 @@ for (const pkg of PACKAGES) {
     for (const r of ROLES) expect(users[r], `${r} not recorded - run IN01 first`).toBeTruthy();
     const loginAs = (p, role) => loginAsFlowUser(p, users[role].email, PASSWORD);
 
-    const fixture = resolveRfiFixture({ ...profile, rfi: rfiFor(t) });
+    const fixture = resolveRfiFixture({ ...profile, rfi: rfiFor(t) }, { users });
     const context = await browser.newContext({
       permissions: ['geolocation', 'camera'],
       geolocation: { latitude: 23.0225, longitude: 72.5714 },

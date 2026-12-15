@@ -1,7 +1,7 @@
 const { test, expect } = require('@playwright/test');
-const { adminFreshLogin } = require('../utils/helpers');
 const { nextBatchNumber } = require('../utils/user-counter-utils');
 const { createSmokeUser } = require('../utils/smoke-user-factory');
+const { openUserManagement } = require('../utils/drs-wam');
 const { profileForSpec, requireAvailable, recordPulse, recordedPulse, drsUsers, packageProfile } = require('./drs-profile');
 
 // ===========================================================================
@@ -14,10 +14,14 @@ const { profileForSpec, requireAvailable, recordPulse, recordedPulse, drsUsers, 
 // DRS project brings a fresh Work Location. So each project gets its own three
 // users, created once and reused by every later run against that project.
 //
-// Created through Pulse's own Add User (app owner), by the same
-// createSmokeUser the smoke chain uses — its cascade assertions (cluster →
-// site → project type → work location actually landed) apply here too. The
-// CI is a VENDOR user of our DRS vendor.
+// MIGRATED 2026-11-27 (CR set 2026-10-27, docs/cr-drs-user-management-and-
+// assignment-model.md): Pulse's own Add User screen is gone, so this now
+// creates through DRS User Management instead - the same createSmokeUser the
+// smoke chain uses (tests/utils/smoke-user-factory.js). Creation no longer
+// does any role/place cascade (DRS's Add User has no role or location field at
+// all) - a user is placeless and roleless until IN02 grants it, via
+// ensureWorkAreaMapping (tests/utils/smoke-prereqs.js, already on this model).
+// The CI is a VENDOR user of our DRS vendor.
 //
 // Run: PULSE_ENV=uat npx playwright test --project=integration tests/integration/IN01_users.spec.js
 // ===========================================================================
@@ -47,14 +51,14 @@ test(`IN01. CI / EE / QI exist for ${profile.drs.project.name}`, async ({ browse
   }
 
   const batch = nextBatchNumber();
-  const { context, page, dashboard } = await adminFreshLogin(browser);
+  const { context, um } = await openUserManagement(browser);
   try {
     for (const roleKey of missing) {
-      console.log(`  creating ${roleKey} (batch ${batch}) scoped to ${profile.workLocations[0]} …`);
+      console.log(`  creating ${roleKey} (batch ${batch}) …`);
       // CIE is the ELECTRICAL vendor's CI (DRS: one vendor + SO per package), so it is
       // created against that vendor; every other role uses the Civil profile.
       const asProfile = roleKey === 'CIE' ? packageProfile(profile, 'Electrical') : profile;
-      const { entry } = await createSmokeUser(page, dashboard, asProfile, roleKey, batch);
+      const { entry } = await createSmokeUser(um, asProfile, roleKey, batch);
       // Recorded per user, the moment it exists — a user has no delete.
       recordPulse(profile, {
         users: { ...(recordedPulse(profile).users || {}), [roleKey]: {

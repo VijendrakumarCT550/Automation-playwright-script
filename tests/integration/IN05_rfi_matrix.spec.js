@@ -45,7 +45,7 @@ test(`IN05. RFI matrix on ${profile.matrix.rfi.join(', ')}`, async ({ browser })
   prepareRun(tracker);
 
   const { sessions, close } = await loginFlowSessions(browser, users, ROLES, PASSWORD);
-  const ctx = makeRfiContext({ profile, tracker, pool, viewport: VIEWPORT });
+  const ctx = makeRfiContext({ profile, tracker, pool, viewport: VIEWPORT, users });
   let roundsRun = 0;
   try {
     for (let round = 1; round <= MAX_ROUNDS; round += 1) {

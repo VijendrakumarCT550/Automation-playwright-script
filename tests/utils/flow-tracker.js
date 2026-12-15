@@ -177,7 +177,9 @@ function createFlowTracker({
   // All fields beyond `reason` are optional and additive. Spec 21 guards every
   // one of them with a truthiness check and spec 22 reads only failureReason, so
   // writing them for both flows changes no report.
-  function markFailed(tracker, tcId, reason, { stage, scenario, screenshotPath, htmlPath, url } = {}) {
+  // `detail` (optional): structured evidence for a data check, e.g. the
+  // per-question mismatches of a checklist answer / image check.
+  function markFailed(tracker, tcId, reason, { stage, scenario, screenshotPath, htmlPath, url, detail } = {}) {
     tracker[tcId].status = "failed";
     tracker[tcId].failureReason = reason;
     tracker[tcId].failureStage = stage || null;
@@ -185,6 +187,15 @@ function createFlowTracker({
     tracker[tcId].failureScreenshot = screenshotPath || null;
     tracker[tcId].failureHtml = htmlPath || null;
     tracker[tcId].failureUrl = url || null;
+    tracker[tcId].failureDetail = detail || null;
+    save(tracker);
+  }
+
+  // Positive evidence: every data check that PASSED for a TC (who, version,
+  // what was compared), so a green run also shows in the tracker what it proved.
+  function recordCheck(tracker, tcId, entry) {
+    const tc = tracker[tcId];
+    tc.checks = [...(tc.checks || []), { at: new Date().toISOString(), ...entry }];
     save(tracker);
   }
 
@@ -208,7 +219,7 @@ function createFlowTracker({
   return {
     trackerPath, seed, idField, codeField, createActor,
     load, save, reset, getPendingStepsForActor,
-    setId, setCode, advanceStep, markFailed,
+    setId, setCode, advanceStep, markFailed, recordCheck,
     getLastRejectStep, getLastRejectPage,
   };
 }

@@ -26,7 +26,7 @@ test('INSPECT: IDT Civil - HT / LT Platform checkpoint/checklist/Work Section sh
   await rfiCreate.selectOption(rfiCreate.workLocationDropdown, 'A-06c');
   await rfiCreate.selectOption(rfiCreate.workAreaDropdown, 'BL10');
   await rfiCreate.selectOption(rfiCreate.packageDropdown, 'Civil');
-  await rfiCreate.selectOption(rfiCreate.subPackageDropdown, 'Piling (MMS, Inverter, LT Cable Hangers) + IDT Civil & Structural');
+  await rfiCreate.selectOption(rfiCreate.subPackageDropdown, 'Piling (MMS, Inverter, LT Cable Hangers)');
   await rfiCreate.selectOption(rfiCreate.activityDropdown, 'IDT Civil & Structural');
   await rfiCreate.selectOption(rfiCreate.subActivityDropdown, 'IDT Civil - HT / LT Platform');
 

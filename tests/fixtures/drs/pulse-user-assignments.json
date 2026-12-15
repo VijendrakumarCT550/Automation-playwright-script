@@ -1,0 +1,321 @@
+{
+  "_readme": [
+    "WHO GETS WHICH PULSE ROLE WHERE - read by tests/specs/45_drs_user_assignments.spec.js.",
+    "Edit this file to map users to a new cluster / site / work location; no code change needed.",
+    "Keyed by DRS_ENV. Per env: `vendor` (who Vendor users work for) and `users`, keyed by the user's prefix in last-created-users.json (created by spec 56).",
+    "  vendor : the vendor spec 56 creates Contractor Incharge / Contractor Manager users under. It MUST be the vendor mapped at the places below - the 'Pick a user' list only offers vendor users of the place's vendor (S05b / A-06c: M S CHOUHAN INFRAVENTURES).",
+    "  role   : the Pulse role to grant (defaults to the role recorded by spec 56).",
+    "  email  : optional - map a different, existing user instead of the recorded one.",
+    "  places : one entry per place. Fill only the levels the role offers (round 32, drs-dev 2026-11-02):",
+    "    Admin / Super Admin              -> {}  (full access, no place)",
+    "    Cluster Admin                    -> { cluster }",
+    "    Site Admin / Site Head           -> { cluster, site }",
+    "    Plot Admin / Project Manager     -> { cluster, site, workLocation }",
+    "    CI / CM / EE / EL / QI / QL      -> { cluster, site, workLocation, exclude? }",
+    "  WORK AREA SCOPE (CI/CM/EE/EL/QI/QL) IS EXCLUSION-ONLY: with nothing set, the user covers EVERY Work Area of EVERY",
+    "  package on the work location (Civil, Electrical; Mechanical is WTG-only). Narrow it per place with ONE of:",
+    "  exclude: Work Areas to leave out, per package - e.g. { \"Civil\": [\"BL01\", \"BL02\"] }; everything else stays covered.",
+    "  only   : Work Areas to KEEP, per package - e.g. { \"Civil\": [\"BL01\"] } = Civil BL01 and nothing else: every other",
+    "           Civil area AND every area of a package not named here is excluded. Area names as the dropdown shows them.",
+    "S05b refusing the package roles ('no package has work there') is an APP BUG (app owner, 2026-11-02) - kept in the plan on purpose.",
+    "Only ACTIVE users can be mapped. A user already at a place is left as is.",
+    "Vendor-type users (spec 73/61, 2026-11-04): AGELuser* / SCuser* / TPIAuser* / TAuser* - package roles, PM, Plot Admin and Management User on A-06c; Site Admin / Site Head on Khavda; Cluster Admin on Gujarat; Admin / Super Admin full access.",
+    "DEFAULT SCOPE (2026-11-26): with no MAP_ONLY set, spec 45 maps ONLY spec 44's own *CR prefixes (its last-created batch), not this whole plan - the vendor-type users are a separate, slower-changing batch. Map only them with MAP_ONLY=\"^(AGEL|SC|TPIA|TA)user\"; map everything (both) with MAP_ONLY=\".\"."
+  ],
+  "dev": {
+    "vendor": "M S CHOUHAN INFRAVENTURES PVT LTD",
+    "users": {
+      "EECR": {
+        "places": [
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "S05b"
+          },
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "A-06c"
+          }
+        ]
+      },
+      "QICR": {
+        "places": [
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "S05b"
+          },
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "A-06c"
+          }
+        ]
+      },
+      "ELCR": {
+        "places": [
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "S05b"
+          },
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "A-06c"
+          }
+        ]
+      },
+      "QLCR": {
+        "places": [
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "S05b"
+          },
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "A-06c"
+          }
+        ]
+      },
+      "PMCR": {
+        "places": [
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "S05b"
+          },
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "A-06c"
+          }
+        ]
+      },
+      "PADCR": {
+        "places": [
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "S05b"
+          },
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "A-06c"
+          }
+        ]
+      },
+      "CICR": {
+        "places": [
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "S05b"
+          },
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "A-06c"
+          }
+        ]
+      },
+      "CMCR": {
+        "places": [
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "S05b"
+          },
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "A-06c"
+          }
+        ]
+      },
+      "SADCR": {
+        "places": [
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda"
+          }
+        ]
+      },
+      "CADCR": {
+        "places": [
+          {
+            "cluster": "Gujarat"
+          }
+        ]
+      },
+      "ADMCR": {
+        "places": [
+          {}
+        ]
+      },
+      "AGELuserEE": {
+        "places": [
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "A-06c"
+          }
+        ]
+      },
+      "AGELuserEL": {
+        "places": [
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "A-06c"
+          }
+        ]
+      },
+      "AGELuserQI": {
+        "places": [
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "A-06c"
+          }
+        ]
+      },
+      "AGELuserQL": {
+        "places": [
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "A-06c"
+          }
+        ]
+      },
+      "AGELuserPM": {
+        "places": [
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "A-06c"
+          }
+        ]
+      },
+      "AGELuserPAD": {
+        "places": [
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "A-06c"
+          }
+        ]
+      },
+      "AGELuserMU": {
+        "places": [
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "A-06c"
+          }
+        ]
+      },
+      "SCuserCIC": {
+        "places": [
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "A-06c"
+          }
+        ]
+      },
+      "SCuserCM": {
+        "places": [
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "A-06c"
+          }
+        ]
+      },
+      "TPIAuserEE": {
+        "places": [
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "A-06c"
+          }
+        ]
+      },
+      "TPIAuserEL": {
+        "places": [
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "A-06c"
+          }
+        ]
+      },
+      "TPIAuserQI": {
+        "places": [
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "A-06c"
+          }
+        ]
+      },
+      "TPIAuserQL": {
+        "places": [
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "A-06c"
+          }
+        ]
+      },
+      "TAuserQI": {
+        "places": [
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "A-06c"
+          }
+        ]
+      },
+      "AGELuserSAD": {
+        "places": [
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda"
+          }
+        ]
+      },
+      "AGELuserSH": {
+        "places": [
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda"
+          }
+        ]
+      },
+      "AGELuserCAD": {
+        "places": [
+          {
+            "cluster": "Gujarat"
+          }
+        ]
+      },
+      "AGELuserADM": {
+        "places": [
+          {}
+        ]
+      },
+      "AGELuserSUPADM": {
+        "places": [
+          {}
+        ]
+      }
+    }
+  }
+}

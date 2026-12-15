@@ -26,6 +26,24 @@ module.exports = {
     codePrefix: '99',
   },
 
+  // VENDOR TYPES (app owner, 2026-11-04): a vendor is a Service Contractor, a
+  // Third-Party Inspection Agency (TPIA) or a Testing Agency (TA), and its
+  // users may hold only that type's roles - SC: CI / CM; TPIA: EE / EL / QI /
+  // QL; TA: QI only. Our own TPIA and TA, created once by spec 72 (same
+  // find-or-create rule; dummy, format-valid GSTINs).
+  vendorTpia: {
+    name: 'AUTOMATION THIRD PARTY INSPECTION AGENCY',
+    category: 'Third-Party Inspection Agency',
+    gst: '24AABCA2468J1Z3',
+    codePrefix: '99',
+  },
+  vendorTa: {
+    name: 'AUTOMATION TESTING AGENCY',
+    category: 'Testing Agency',
+    gst: '24AABCA1357K1Z9',
+    codePrefix: '99',
+  },
+
   // D2 — the app owner's own SPV on drs-uat (2026-09-26: "use VIJESPV that I
   // created"). Found, or created once where the env has none (drs-dev, app owner
   // 2026-10-30: same find-or-create rule as the vendors).

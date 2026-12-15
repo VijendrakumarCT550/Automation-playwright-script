@@ -152,12 +152,19 @@ class NCListPage extends BasePage {
   // CIV-40 and CIV-41, so a substring filter resolved to 3 rows and the spec died
   // on a strict-mode violation (spec 51 I4, 2026-10-09). A code may be given as a
   // RegExp by a caller that already wants its own matching.
+  //
+  // NOT scoped to aria-colindex="1" (2026-11-24): a reserved/frozen placeholder
+  // column can sit at colindex 1 with NO visible content and no checkbox either
+  // - confirmed live on "NC Pending with me" (no bulk-select UI at all): its
+  // colindex=1 cell is EMPTY (`rdg-cell-frozen`, no text), while the NC ID
+  // renders at a higher index. Matching ANY gridcell by the code's own exact,
+  // anchored text is immune to wherever the ID column actually sits.
   getRowByCode(code) {
     const exact = code instanceof RegExp
       ? code
       : new RegExp('^\\s*' + String(code).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s*$');
     return this.grid.locator('.rdg-row[role="row"]').filter({
-      has: this.page.locator('[role="gridcell"][aria-colindex="1"]', { hasText: exact }),
+      has: this.page.locator('[role="gridcell"]', { hasText: exact }),
     });
   }
 
@@ -196,12 +203,17 @@ class NCListPage extends BasePage {
   // the column by dragging its header edge — so this does too, whenever the
   // first ID cell is visibly cut off.
   async widenIdColumnIfTruncated() {
-    const truncated = () => this.grid.evaluate((g) => {
-      const c = g.querySelector('.rdg-row [role="gridcell"][aria-colindex="1"]');
+    // Resolved by header TEXT, not a fixed index (2026-11-24) - see
+    // getRowByCode's comment: a reserved/frozen placeholder column can occupy
+    // aria-colindex 1 ahead of the real "NC ID" column.
+    const header = this.grid.locator('[role="columnheader"]').filter({ hasText: /^NC ID$/i }).first();
+    const colIndex = await header.getAttribute('aria-colindex').catch(() => null);
+    if (!colIndex) return;
+    const truncated = () => this.grid.evaluate((g, idx) => {
+      const c = g.querySelector(`.rdg-row [role="gridcell"][aria-colindex="${idx}"]`);
       return !!c && c.scrollWidth > c.clientWidth + 1;
-    }).catch(() => false);
+    }, colIndex).catch(() => false);
     if (!(await truncated())) return;
-    const header = this.grid.locator('[role="columnheader"][aria-colindex="1"]').first();
     const hb = await header.boundingBox().catch(() => null);
     if (!hb) return;
     const x = hb.x + hb.width - 2;
@@ -249,6 +261,86 @@ class NCListPage extends BasePage {
   }
 
 
+  // MOBILE CARD OPEN, SELF-HEALING ON PILE-UP (2026-12-15). Found live on
+  // PDS19's NC flow matrix: once CI's "Pending with me" queue grew past ~38
+  // cards, a single reviewBtn.click() started failing with "element was
+  // detached from the DOM, retrying" for the FULL 30s default actionability
+  // timeout and then throwing — the mobile card list's virtualizer re-mounts
+  // rows out from under a long-running click once the list is this big, so
+  // Playwright's own built-in retry (which keeps re-checking the SAME
+  // locator instance against a DOM that keeps mutating) never gets a stable
+  // moment inside one click() call.
+  //
+  // THE FIX IS TO RETRY AT THE SPEC LEVEL, NOT WAIT LONGER: each attempt
+  // re-resolves card/container/button FROM SCRATCH (so it cannot be holding
+  // a stale handle) and uses a SHORT per-step timeout, so a detach fails
+  // fast and the next attempt gets a fresh shot rather than one attempt
+  // burning the whole budget. This makes the open independent of how many
+  // records are piled up — it keeps re-trying until the list holds still
+  // for one attempt, rather than assuming a fixed queue size.
+  //
+  // A card already expanded by an earlier failed attempt is detected (the
+  // Review button already visible) and left alone — clicking an expanded
+  // card again TOGGLES it back shut, which would undo a step that actually
+  // worked.
+  async openCardAndReview(code, { maxAttempts = 5, stepTimeout = 8000 } = {}) {
+    let lastErr;
+    for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+      try {
+        // Scroll first — the list is virtualized, so a card further down does
+        // not exist in the DOM until it is scrolled into range.
+        const card = await this.scrollToCardByCode(code);
+        await card.waitFor({ state: 'visible', timeout: stepTimeout });
+
+        // Scope the Review button to THIS card. `div[data-index]` is the card
+        // root — verified to contain both the code and the button — so
+        // filtering it by the code gives exactly one card, rather than
+        // relying on generic ancestor-nesting order.
+        const container = this.page
+          .locator('div[data-index]')
+          .filter({ has: this.cardByCode(code) })
+          .first();
+        // getByRole is deliberate here rather than a CSS text match: it
+        // ignores the still-hidden copy, so this check genuinely gates on
+        // the expand having happened instead of resolving to a 0x0 element.
+        const reviewBtn = container.getByRole('button', { name: /^\s*review\s*$/i }).first();
+
+        const alreadyExpanded = await reviewBtn.isVisible({ timeout: 500 }).catch(() => false);
+        if (!alreadyExpanded) {
+          await card.scrollIntoViewIfNeeded().catch(() => {});
+          await card.click({ timeout: stepTimeout });
+          await reviewBtn.waitFor({ state: 'visible', timeout: stepTimeout });
+        }
+        await reviewBtn.click({ timeout: stepTimeout });
+
+        // BOUNDED networkidle, deliberately. On this PWA a bare
+        // waitForLoadState('networkidle') can fail to settle at all — a
+        // service worker plus polling keeps the network busy — and an
+        // unbounded one has already caused a multi-hour hang in this suite
+        // once (see the CI-login fix). The .catch() alone is NOT enough
+        // protection: it swallows the rejection but only AFTER the wait has
+        // run its course. The URL assertion below is the real confirmation
+        // that the click worked, so this wait is a courtesy and must be
+        // cheap.
+        await this.page.waitForLoadState('networkidle', { timeout: 10000 }).catch(() => {});
+
+        // Confirm we actually left the list. Without this a UI change that
+        // stops the button navigating would surface far away — the caller
+        // would parse the LIST page and report nulls or, worse, another
+        // card's values.
+        await this.page.waitForURL(/\/my-tasks\/nc\/[a-f0-9-]{8,}/i, { timeout: stepTimeout });
+        if (attempt > 1) {
+          console.log(`  [observe] CARD_OPEN_RECOVERED ${code}: succeeded on attempt ${attempt}/${maxAttempts}`);
+        }
+        return;
+      } catch (err) {
+        lastErr = err;
+        console.log(`  [observe] CARD_OPEN_RETRY ${code}: attempt ${attempt}/${maxAttempts} failed (${String(err.message).split('\n')[0]})`);
+      }
+    }
+    throw lastErr;
+  }
+
   // Finds the row by its visible code — scrolling down first, since newly
   // touched rows sort to the bottom (see scrollToRowByCode) — then scrolls
   // the grid right until the Actions column renders for THIS row (re-found
@@ -276,44 +368,7 @@ class NCListPage extends BasePage {
     // expands the card in place, which is the same behaviour RFIListPage
     // documents for RFI's mobile card.
     if ((await this.layoutFor(code)) === 'cards') {
-      // Scroll first — the list is virtualized, so a card further down does not
-      // exist in the DOM until it is scrolled into range.
-      const card = await this.scrollToCardByCode(code);
-      await card.waitFor({ state: 'visible', timeout: 15000 });
-      await card.scrollIntoViewIfNeeded().catch(() => {});
-      await card.click();
-
-      // Scope the Review button to THIS card. `div[data-index]` is the card
-      // root — verified to contain both the code and the button — so filtering
-      // it by the code gives exactly one card, rather than relying on generic
-      // ancestor-nesting order. (Note `[data-index]` also appears on unrelated
-      // <input> elements, which the code filter excludes.)
-      const container = this.page
-        .locator('div[data-index]')
-        .filter({ has: this.cardByCode(code) })
-        .first();
-
-      // getByRole is deliberate here rather than a CSS text match: it ignores
-      // the still-hidden copy, so this wait genuinely gates on the expand
-      // having happened instead of resolving to a 0x0 element.
-      const reviewBtn = container.getByRole('button', { name: /^\s*review\s*$/i }).first();
-      await reviewBtn.waitFor({ state: 'visible', timeout: 15000 });
-      await reviewBtn.click();
-      // BOUNDED networkidle, deliberately. On this PWA a bare
-      // waitForLoadState('networkidle') can fail to settle at all — a service
-      // worker plus polling keeps the network busy — and an unbounded one has
-      // already caused a multi-hour hang in this suite once (see the CI-login
-      // fix). The .catch() alone is NOT enough protection: it swallows the
-      // rejection but only AFTER the wait has run its course, which on a test
-      // with a two-hour timeout means up to two hours. The URL assertion below
-      // is the real confirmation that the click worked, so this wait is a
-      // courtesy and must be cheap.
-      await this.page.waitForLoadState('networkidle', { timeout: 10000 }).catch(() => {});
-
-      // Confirm we actually left the list. Without this a UI change that stops
-      // the button navigating would surface far away — the caller would parse
-      // the LIST page and report nulls or, worse, another card's values.
-      await this.page.waitForURL(/\/my-tasks\/nc\/[a-f0-9-]{8,}/i, { timeout: 20000 });
+      await this.openCardAndReview(code);
       return;
     }
 

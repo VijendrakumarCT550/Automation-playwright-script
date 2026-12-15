@@ -1,10 +1,10 @@
 {
   "TC-01": {
-    "rfiId": "b66c0888-122d-4e71-92d3-2d3a8fce73b1",
-    "rfiCode": "RFI-A-06c-BL01-CIV-5",
-    "currentStepIndex": 2,
-    "currentVersion": "v1",
-    "status": "done",
+    "rfiId": null,
+    "rfiCode": null,
+    "currentStepIndex": 0,
+    "currentVersion": "V1",
+    "status": "pending",
     "steps": [
       {
         "actor": "EE",
@@ -17,11 +17,11 @@
     ]
   },
   "TC-02": {
-    "rfiId": "f68aa73d-3476-4ef0-805e-5e2f8c69cd39",
-    "rfiCode": "RFI-A-06c-BL01-CIV-6",
-    "currentStepIndex": 4,
-    "currentVersion": "v2",
-    "status": "done",
+    "rfiId": null,
+    "rfiCode": null,
+    "currentStepIndex": 0,
+    "currentVersion": "V1",
+    "status": "pending",
     "steps": [
       {
         "actor": "EE",
@@ -43,11 +43,11 @@
     ]
   },
   "TC-03": {
-    "rfiId": "f9e622f2-a118-4859-bc95-4edfaa751fd4",
-    "rfiCode": "RFI-A-06c-BL01-CIV-7",
-    "currentStepIndex": 4,
-    "currentVersion": "v2",
-    "status": "done",
+    "rfiId": null,
+    "rfiCode": null,
+    "currentStepIndex": 0,
+    "currentVersion": "V1",
+    "status": "pending",
     "steps": [
       {
         "actor": "EE",
@@ -69,11 +69,11 @@
     ]
   },
   "TC-04": {
-    "rfiId": "5c2559e0-1926-487f-bfe7-44d83b759bd2",
-    "rfiCode": "RFI-A-06c-BL01-CIV-8",
-    "currentStepIndex": 5,
-    "currentVersion": "v2",
-    "status": "done",
+    "rfiId": null,
+    "rfiCode": null,
+    "currentStepIndex": 0,
+    "currentVersion": "V1",
+    "status": "pending",
     "steps": [
       {
         "actor": "EE",
@@ -99,11 +99,11 @@
     ]
   },
   "TC-05": {
-    "rfiId": "e7535c6f-3a3d-460a-b126-1ce62efc5654",
-    "rfiCode": "RFI-A-06c-BL01-CIV-9",
-    "currentStepIndex": 5,
-    "currentVersion": "v2",
-    "status": "done",
+    "rfiId": null,
+    "rfiCode": null,
+    "currentStepIndex": 0,
+    "currentVersion": "V1",
+    "status": "pending",
     "steps": [
       {
         "actor": "EE",
@@ -129,11 +129,11 @@
     ]
   },
   "TC-06": {
-    "rfiId": "f1eb3241-9502-44ce-ae7d-08633c92c4d0",
-    "rfiCode": "RFI-A-06c-BL01-CIV-10",
-    "currentStepIndex": 7,
-    "currentVersion": "v3",
-    "status": "done",
+    "rfiId": null,
+    "rfiCode": null,
+    "currentStepIndex": 0,
+    "currentVersion": "V1",
+    "status": "pending",
     "steps": [
       {
         "actor": "EE",
@@ -168,11 +168,11 @@
     ]
   },
   "TC-07": {
-    "rfiId": "9cae4f63-30d8-4292-820d-1e84cd171a50",
-    "rfiCode": "RFI-A-06c-BL01-CIV-11",
-    "currentStepIndex": 7,
-    "currentVersion": "v3",
-    "status": "done",
+    "rfiId": null,
+    "rfiCode": null,
+    "currentStepIndex": 0,
+    "currentVersion": "V1",
+    "status": "pending",
     "steps": [
       {
         "actor": "EE",
@@ -207,11 +207,11 @@
     ]
   },
   "TC-08": {
-    "rfiId": "983b5570-6445-435a-9ab3-ce299a3c0077",
-    "rfiCode": "RFI-A-06c-BL01-CIV-12",
-    "currentStepIndex": 7,
-    "currentVersion": "v3",
-    "status": "done",
+    "rfiId": null,
+    "rfiCode": null,
+    "currentStepIndex": 0,
+    "currentVersion": "V1",
+    "status": "pending",
     "steps": [
       {
         "actor": "EE",
@@ -246,11 +246,11 @@
     ]
   },
   "TC-09": {
-    "rfiId": "aa3f9445-d226-4e52-9682-9cc7cc39fe44",
-    "rfiCode": "RFI-A-06c-BL01-CIV-13",
-    "currentStepIndex": 7,
-    "currentVersion": "v3",
-    "status": "done",
+    "rfiId": null,
+    "rfiCode": null,
+    "currentStepIndex": 0,
+    "currentVersion": "V1",
+    "status": "pending",
     "steps": [
       {
         "actor": "EE",

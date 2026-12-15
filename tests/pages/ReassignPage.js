@@ -82,12 +82,18 @@ class ReassignPage extends BasePage {
     return this.grid.locator('.rdg-row[role="row"]').first();
   }
 
-  // Scopes to the data row whose ID column (aria-colindex="1") contains the
-  // given RFI/NC id — same div.d_grid-style `has:` row-scoping pattern used
-  // by SOMappingPage/WAMPage.
+  // Scopes to the data row whose ID shows the given RFI/NC id — same
+  // div.d_grid-style `has:` row-scoping pattern used by SOMappingPage/WAMPage.
+  //
+  // NOT scoped to aria-colindex="1" (2026-11-24): a reserved/frozen
+  // placeholder column can sit at colindex 1 with NO visible content -
+  // confirmed live on "NC Pending with me" (no bulk-select UI at all): its
+  // colindex=1 cell is EMPTY (`rdg-cell-frozen`, no text), while the ID
+  // renders at a higher index. Matching ANY gridcell is immune to wherever
+  // the ID column actually sits.
   getRowById(id) {
     return this.grid.locator('.rdg-row[role="row"]').filter({
-      has: this.page.locator('[role="gridcell"][aria-colindex="1"]', { hasText: id }),
+      has: this.page.locator('[role="gridcell"]', { hasText: id }),
     });
   }
 
@@ -95,8 +101,12 @@ class ReassignPage extends BasePage {
     return row.locator(`[role="gridcell"][aria-colindex="${colIndex}"]`);
   }
 
+  // NOT fixed to colindex 1 (2026-11-24, same reason as getRowById) - the ID
+  // is whichever cell in the row looks like one.
   async getRowId(row) {
-    return (await this.getCell(row, 1).innerText()).trim();
+    const texts = await row.locator('[role="gridcell"]').allInnerTexts();
+    const match = texts.map((t) => t.trim()).find((t) => /^(RFI|NC)-/.test(t));
+    return match || '';
   }
 
   // Rows survive horizontal scroll unchanged — only their cells virtualize
@@ -188,7 +198,7 @@ class ReassignPage extends BasePage {
   // the thing being concluded.
   //
   // WHY THIS EXISTS — a real failure, pulse-test 2026-09-20.
-  // 41_reassign_eligibility.spec.js's step 0 searched `listRowIds()` for a
+  // 31_reassign_eligibility.spec.js's step 0 searched `listRowIds()` for a
   // pending RFI in A-06c, found only S05b codes and reported that the
   // deployment had none. It had ELEVEN; they were simply below the fold, since
   // only rows near the current scrollTop are mounted. The test failed with a

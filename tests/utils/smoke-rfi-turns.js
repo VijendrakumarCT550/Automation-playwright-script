@@ -54,8 +54,21 @@ function patchTc(tracker, tcId, fields) {
 
 // Builds everything the turns need out of one profile plus the resolved pool, so
 // the spec stays thin and the two viewports cannot diverge in how they read it.
-function makeRfiContext({ profile, tracker, pool, viewport, log = console.log }) {
+function makeRfiContext({ profile, tracker, pool, viewport, users, log = console.log }) {
   const rfi = profile.rfi;
+
+  // THE CI PICKS ITS OWN EE / QI ON THE FORM (CR5, 2026-11-02) — rfi-dependency-
+  // flow.js's fillPageOne defaults to the .ENV flow's EE_NAME/QI_NAME whenever a
+  // caller names none. Found live 2026-11-25: with CR3 letting several users of a
+  // role hold one place at once, that silent default meant a smoke-created EE/QI
+  // never actually received anything — every RFI this stage created was picked
+  // for .env's standing EECR.../QICR... accounts instead, which also happen to
+  // be mapped on S05b (the long-standing regression ground this profile shares).
+  // `users` (ensureSmokeUsers' resolved {CI,EE,QI,...}) makes this stage name its
+  // OWN EE/QI explicitly, so the sessions already logged in here are the ones
+  // that actually receive each RFI — exactly the session model this stage is
+  // built around.
+  const assignees = users ? { EE: users.EE.name, QI: users.QI.name } : undefined;
 
   // Page-1 data for one checkpoint. subActivity varies PER CHECKPOINT (the
   // activity master's rows are 1:1 with (Sub-Activity, Checkpoint) pairs and the
@@ -79,6 +92,7 @@ function makeRfiContext({ profile, tracker, pool, viewport, log = console.log })
     rfiQuantity: rfi.rfiQuantity,
     unit: rfi.unit,
     subContractor: rfi.subContractor,
+    assignees,
   });
 
   // Work Section resolution differs FUNDAMENTALLY by project type, driven off the
@@ -330,7 +344,11 @@ async function resubmitFor(page, ctx, tcId) {
     // another TC already consumed. Falls back only if nothing was recorded.
     const section = tc.workSection || ctx.resolveWorkSection(tc.workArea);
     ctx.log('  ' + tcId + ': work section was cleared by the rejection; re-selecting "' + section + '"');
-    const picked = await createPage.selectWorkSection(section);
+    // 30s, not the 10s default (app owner, 2026-11-25, watching live: "too
+    // fast while resubmitting") — this re-select fires right after a reject,
+    // the one moment the app has been seen needing longer than usual to show
+    // the RFI's own section again.
+    const picked = await createPage.selectWorkSection(section, { timeoutMs: 30000 });
     if (tc.workSection && picked && String(picked).trim() !== String(tc.workSection).trim()) {
       sectionUnchanged = false;
       ctx.log(

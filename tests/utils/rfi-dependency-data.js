@@ -92,10 +92,10 @@ const PILING_ACTIVITY_CHAINS = [
 // live dropdown text — the "Min. Unit of RFI" column is "Block" here
 // though, not "Per Table"/"Per Inverter", which is WHY its Work Section
 // behaves differently (see below). Nested under the SAME sub-package as
-// the Piling activities, just with the longer combined name
-// "Piling (MMS, Inverter, LT Cable Hangers) + IDT Civil & Structural" —
-// COMMON's shorter "Piling (MMS, Inverter, LT Cable Hangers)" string
-// still matches it fine (selectOption() does a substring filter).
+// the Piling activities. It was once named "Piling (MMS, Inverter, LT
+// Cable Hangers) + IDT Civil & Structural"; the package renaming made it the
+// plain "Piling (MMS, Inverter, LT Cable Hangers)", the same sub-package as
+// COMMON's (app owner, 2026-11-03).
 //
 // Its Work Section granularity is at the whole WORK AREA level — exactly
 // ONE Work Section option, literally the Work Area's own name (confirmed
@@ -114,7 +114,7 @@ const PILING_ACTIVITY_CHAINS = [
 const SCARCE_WORK_SECTION_COMMON = {
   workLocation: 'A-06c',
   package: 'Civil',
-  subPackage: 'Piling (MMS, Inverter, LT Cable Hangers) + IDT Civil & Structural',
+  subPackage: 'Piling (MMS, Inverter, LT Cable Hangers)',
   activity: 'IDT Civil & Structural',
   // Same throwaway/real Work Area pair reused across every scarce-Work-
   // Section chain below — safe because consumption is scoped per
@@ -142,26 +142,29 @@ const IDT_CIVIL_STRUCTURAL_CABLE_RACK_CHAIN = {
   checkpoints: CHECKPOINTS,
 };
 
-// Sub-Activity "IDT Civil - HT / LT Platform" — a DIFFERENT, longer
-// 6-checkpoint chain per the spreadsheet (rows 21-26, codes B1.1.1-6),
-// not the same 3 as Cable Rack past checkpoint 2. Its first two
-// checkpoints' checklist column (R) reads as a CONDITIONAL choice ("If
-// Open Foundation: ... / If Micropiling Foundation: ...") — but confirmed
-// live (00_inspect_rfi_idt_ht_lt_platform.spec.js) that only ONE checklist
-// option ever renders in the actual dropdown (this environment/instance
-// consistently resolves to the "Micropiling Foundation" checklists) — so
-// despite the spreadsheet's conditional text, there's no real "pick any
-// one of several" UI choice to exercise here after all. Scoped to the
-// first 3 of its 6 checkpoints, matching the same "clean, unconditional,
-// single-checklist, linearly-dependent" selection principle used
-// elsewhere in this file — checkpoint 3 here is "Pre Pour Inspection for
-// Column & Slab - Cast-in-Situ" / "Pour Card" (NOT "Post Pour Inspection"
-// — confirmed via the spreadsheet's S column, row 23's Preceding =
-// B1.1.2, i.e. still directly depends on checkpoint 2 / Pile Cap).
+// Sub-Activity "IDT Civil - HT / LT Platform" — REDEFINED IN DRS (app owner,
+// 2026-11-03, DRS Packages Configurator, "All sites v1"): checkpoints
+// A2.1.1-A2.1.6, one LINEAR chain - A2.1.1 depends on nothing, each next one
+// on the one before. (Grouting is also a prerequisite of "HT Panel
+// Installation & Testing" in another sub-package; that link is not part of
+// this chain.) The old chain (Pre Pour Inspection - Pile -> Pile Cap -> Pre
+// Pour for Column & Slab) is no longer offered for this Sub-Activity.
+// Checklists as the form lists them (pulse-qa, read-only inspector
+// tests/specs/inspection/00_inspect_ht_lt_platform_checklists.spec.js):
+// A2.1.1 / A2.1.2 each offer two (open foundation vs Micropiling); the
+// Micropiling one is used, as this chain always did. The rest offer one.
+// Grouting's is "Grouting Works" (read from a live run's page snapshot; the
+// inspector's own Grouting row was wrong - its substring pick chose Canopy).
+// `option` pins the exact checkpoint where a plain substring would hit
+// another option first ("Grouting" also matches "...after grouting"). An
+// option's text carries a hidden check mark ("Grouting✓"), hence \W* not \s*.
 const IDT_CIVIL_HT_LT_PLATFORM_CHECKPOINTS = [
-  { name: 'Pre Pour Inspection - Pile', checklist: 'Micro Pile Checklist' },
-  { name: 'Pre Pour Inspection - Pile Cap', checklist: 'Micro Pile Cap Checklist' },
+  { name: 'Inspection - Up to NGL - Stage 1', checklist: 'Micro Pile Checklist' },
+  { name: 'Inspection - Up to NGL - stage 2', checklist: 'Micro Pile Cap Checklist' },
   { name: 'Pre Pour Inspection for Column & Slab - Cast-in-Situ', checklist: 'Pour Card' },
+  { name: 'Post Pour Inspection for Column & Slab - Cast-in-Situ', checklist: 'Post Pour Check' },
+  { name: 'Canopy Erection with Sheeting after grouting', checklist: 'Dimensional Assembly & Fitup Check Report' },
+  { name: 'Grouting', option: /^\s*Grouting\W*$/i, checklist: 'Grouting Works' },
 ];
 
 const IDT_CIVIL_HT_LT_PLATFORM_CHAIN = {

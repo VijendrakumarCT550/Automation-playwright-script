@@ -1,0 +1,44 @@
+{
+  "RACI": {
+    "name": "PSMKRACIrarUser305",
+    "email": "PSMKRACIrarUser305@adani.com",
+    "phone": "7353726483",
+    "number": 305,
+    "role": "Contractor Incharge",
+    "userType": "VENDOR",
+    "vendor": "M S CHOUHAN INFRAVENTURES PVT LTD",
+    "password": "Test@1234",
+    "baseUrl": "https://pulse-test.cfapps.ap11.hana.ondemand.com",
+    "createdIn": "drs-dev user management (Pulse-Smoke reassignment candidates)",
+    "mapped": true,
+    "createdAt": "2026-12-11T06:15:56.676Z"
+  },
+  "RAEE": {
+    "name": "PSMKRAEEyjyUser305",
+    "email": "PSMKRAEEyjyUser305@adani.com",
+    "phone": "8143513386",
+    "number": 305,
+    "role": "Execution Engineer",
+    "userType": "AGEL",
+    "vendor": null,
+    "password": "Test@1234",
+    "baseUrl": "https://pulse-test.cfapps.ap11.hana.ondemand.com",
+    "createdIn": "drs-dev user management (Pulse-Smoke reassignment candidates)",
+    "mapped": true,
+    "createdAt": "2026-12-11T06:16:01.304Z"
+  },
+  "RAQI": {
+    "name": "PSMKRAQIdsmUser305",
+    "email": "PSMKRAQIdsmUser305@adani.com",
+    "phone": "8802124614",
+    "number": 305,
+    "role": "Quality Inspector",
+    "userType": "AGEL",
+    "vendor": null,
+    "password": "Test@1234",
+    "baseUrl": "https://pulse-test.cfapps.ap11.hana.ondemand.com",
+    "createdIn": "drs-dev user management (Pulse-Smoke reassignment candidates)",
+    "mapped": true,
+    "createdAt": "2026-12-11T06:16:05.234Z"
+  }
+}

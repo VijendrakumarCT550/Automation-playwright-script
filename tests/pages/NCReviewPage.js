@@ -168,6 +168,26 @@ class NCReviewPage extends BasePage {
     await this.confirmIfPopup();
     await this._waitForReviewToComplete();
   }
+
+  // NC PRIOR-HISTORY (app owner, confirmed live 2026-12-01): ONLY the CI's
+  // Root Cause / Corrective Action responses carry history — NC's own form
+  // fields (Work Location/Area/Package/Defect Type/...) can never change
+  // after creation, so there is nothing to track there. A rejected-then-
+  // responded-again NC shows a "View all responses (n)" link below the
+  // current EE/QI verdict cards; expanding it lists older responses newest
+  // first, each tagged "V<n> · Rejected by <role>" with its timestamp, root
+  // cause, corrective actions and photos.
+  responseHistoryLink() {
+    return this.page.getByText(/view all responses|hide responses/i).first();
+  }
+
+  async openResponseHistory() {
+    const link = this.responseHistoryLink();
+    await link.waitFor({ state: 'visible', timeout: 15000 });
+    await link.click();
+    await this.page.waitForTimeout(500);
+    return (await this.page.locator('body').innerText()).trim();
+  }
 }
 
 module.exports = NCReviewPage;

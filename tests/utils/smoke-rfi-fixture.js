@@ -20,7 +20,7 @@ const { expect } = require('@playwright/test');
 // NOTE ON SM08: it has its own inlined copy of this construction. Deliberately
 // left alone — it is live-verified, and de-duplicating a working file for
 // tidiness is how verified things break.
-function resolveRfiFixture(profile, { workArea } = {}) {
+function resolveRfiFixture(profile, { workArea, users } = {}) {
   const rfi = profile.rfi;
   expect(
     rfi,
@@ -32,6 +32,16 @@ function resolveRfiFixture(profile, { workArea } = {}) {
   ).toBeTruthy();
 
   const cp = rfi.checkpointChain[0];
+  // THE CI PICKS ITS OWN EE / QI ON THE FORM (CR5) — without an explicit
+  // `assignees`, rfi-dependency-flow.js's fillPageOne defaults to the .env
+  // flow's EE_NAME/QI_NAME. Found live 2026-11-25 (spec 35): a caller that
+  // resolved its OWN users (e.g. a smoke profile's CI/EE/QI) but never passed
+  // `users` here got its RFI silently assigned to the .env accounts instead —
+  // the EE session it actually logged in as never saw it
+  // ("RFI_NOT_VISIBLE_TO_ACTOR"). Only set when the caller passes `users`
+  // (resolveSmokeUsers/ensureSmokeUsers' shape); omitted otherwise so existing
+  // callers that rely on the .env default keep doing so unchanged.
+  const assignees = users ? { EE: users.EE.name, QI: users.QI.name } : undefined;
   const baseData = {
     workLocation: rfi.workLocation,
     // The override. Falls back to the profile's own area only when a caller
@@ -44,6 +54,7 @@ function resolveRfiFixture(profile, { workArea } = {}) {
     rfiQuantity: rfi.rfiQuantity,
     unit: rfi.unit,
     subContractor: rfi.subContractor,
+    assignees,
   };
 
   return {

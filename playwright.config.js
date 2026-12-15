@@ -11,21 +11,50 @@ const { getProfile } = require('./tests/config/projects');
 const TARGET_ENV = applyEnvironment();
 console.log(`[pulse] target environment: ${TARGET_ENV.key} -> ${TARGET_ENV.baseUrl}`);
 
+// pulse-smoke and pulse-drs-smoke are run from separate terminals at the same
+// time (each its own DRS_ENV/PULSE_ENV), but the html reporter and outputDir
+// below are process-wide — without this, two concurrent runs write into the
+// same playwright-report/ and test-results/ folders, so traces/screenshots
+// can get mixed between runs and whichever run finishes last overwrites the
+// other's HTML report. Auto-detect which of the two suites `--project` asked
+// for and give it its own report/output subfolder; everything else (including
+// a run with no --project, or any other project) keeps the original shared
+// folders untouched.
+const REQUESTED_PROJECTS = process.argv.flatMap((arg, i) => {
+  if (arg === '--project') return [process.argv[i + 1]];
+  if (arg.startsWith('--project=')) return [arg.slice('--project='.length)];
+  return [];
+});
+const SUITE_REPORT_SUBDIR = REQUESTED_PROJECTS.includes('pulse-smoke') ? 'pulse-smoke'
+  : REQUESTED_PROJECTS.includes('pulse-drs-smoke') ? 'pulse-drs-smoke'
+  : REQUESTED_PROJECTS.includes('catalog-release') ? 'catalog-release'
+  : null;
+
 // RFI flow spec files — run only via the dependency-chained ci/ee/qi-pass-N
 // projects below, never directly under `chromium` (see testIgnore there).
+//
+// REPOINTED 2026-11-26 to the v2 specs (new assignment model: DRS users,
+// assignee pickers, RFI per-question images) — the old (pre-v2) 08/09/10 and
+// 15/16/17 spec files were deleted as superseded, and the separate
+// v2-ci-pass-*/v2-nc-*-pass-* project blocks that used to run these same v2
+// files under their own names were removed as redundant duplicates.
+//
+// RENUMBERED 2026-11-26 (whole tests/specs/ folder renumbered 00-75 to close
+// gaps left by deleted old specs, and "_v2" dropped since no v1 survives to
+// disambiguate from): 08/09/10 -> 06/07/08, 15/16/17 -> 10/11/12.
 const RFI_FLOW_SPECS = [
-  /08_rfi_flow_ci\.spec\.js/,
-  /09_rfi_flow_ee\.spec\.js/,
-  /10_rfi_flow_qi\.spec\.js/,
+  /06_rfi_flow_ci\.spec\.js/,
+  /07_rfi_flow_ee\.spec\.js/,
+  /08_rfi_flow_qi\.spec\.js/,
 ];
 
 // NC flow spec files — same dependency-chain reasoning as RFI_FLOW_SPECS
 // above, kept as a fully separate chain/tracker per the app owner's
 // instruction to never mix NC and RFI automation together.
 const NC_FLOW_SPECS = [
-  /15_nc_flow_qi\.spec\.js/,
-  /16_nc_flow_ci\.spec\.js/,
-  /17_nc_flow_ee\.spec\.js/,
+  /10_nc_flow_qi\.spec\.js/,
+  /11_nc_flow_ci\.spec\.js/,
+  /12_nc_flow_ee\.spec\.js/,
 ];
 
 // Builds one ordered project per smoke stage for a given profile. Stages are
@@ -506,7 +535,10 @@ module.exports = defineConfig({
   retries: process.env.CI ? 2 : 0,
   workers: process.env.CI ? 1 : undefined,
   reporter: [
-    ['html', { outputFolder: 'playwright-report', open: 'never' }],
+    ['html', {
+      outputFolder: SUITE_REPORT_SUBDIR ? `playwright-report/${SUITE_REPORT_SUBDIR}` : 'playwright-report',
+      open: 'never',
+    }],
     ['list'],
   ],
   use: {
@@ -558,6 +590,11 @@ module.exports = defineConfig({
         // The onboarding suite (tests/onboarding/) writes permanent DRS records;
         // it runs only through `npm run onboarding:uat`.
         /[\\/]onboarding[\\/]/, /[\\/]onboarding-smoke[\\/]/,
+        // Pulse-Smoke / Pulse+DRS_Smoke (app owner, 2026-12-01): each is its
+        // own ordered stage chain (login -> SO mapping report -> WAM report
+        // -> ... ), driven by its own dedicated project below — excluded here
+        // so `chromium` never runs its stages unordered.
+        /[\\/]Pulse-Smoke[\\/]/, /[\\/]Pulse\+DRS_Smoke[\\/]/,
       ],
     },
 
@@ -596,6 +633,35 @@ module.exports = defineConfig({
       name: 'drs-setting',
       use: { ...devices['Desktop Chrome'] },
       testMatch: /[\\/]drs-setting[\\/].*\.spec\.js$/,
+    },
+
+    // Pulse-Smoke (app owner, 2026-12-01): DRS-independent smoke tier, reuses
+    // existing ground instead of provisioning anything in DRS first. One
+    // project so its stage files (PS01, PS02, ...) run in declaration order
+    // under a single worker - run with --workers=1.
+    {
+      name: 'pulse-smoke',
+      use: { ...devices['Desktop Chrome'] },
+      testMatch: /[\\/]Pulse-Smoke[\\/].*\.spec\.js$/,
+    },
+    // Pulse+DRS_Smoke: fresh full chain starting from DRS (project/catalog/user/WAM
+    // setup) through Pulse RFI/NC flows. Not yet built - project wired ahead of time
+    // so its first stage file picks this up automatically, same as pulse-smoke above.
+    {
+      name: 'pulse-drs-smoke',
+      use: { ...devices['Desktop Chrome'] },
+      testMatch: /[\\/]Pulse\+DRS_Smoke[\\/].*\.spec\.js$/,
+    },
+
+    // Catalog-Release: Package Configurator Release 1 & 2 automation
+    // (tests/Catalog-Release/, cat-data.js/cat-state.js - app owner,
+    // 2026-12-15). Its own site/project/state key per run, its own
+    // report/output subfolder (SUITE_REPORT_SUBDIR above) - designed to run
+    // in its own terminal at the same time as pulse-smoke / pulse-drs-smoke.
+    {
+      name: 'catalog-release',
+      use: { ...devices['Desktop Chrome'] },
+      testMatch: /[\\/]Catalog-Release[\\/].*\.spec\.js$/,
     },
 
     // Phase 2 of the DRS → Pulse integration: Pulse users, WAM and the RFI/NC
@@ -673,5 +739,9 @@ module.exports = defineConfig({
   // PLAYWRIGHT_OUTPUT_DIR: the onboarding runners give each parallel version chain
   // its own folder - every invocation empties its outputDir when it starts, which
   // deleted the other running chains' failure screenshots (2026-10-22).
-  outputDir: process.env.PLAYWRIGHT_OUTPUT_DIR || 'test-results/',
+  // SUITE_REPORT_SUBDIR (see top of file) does the same thing automatically for
+  // pulse-smoke / pulse-drs-smoke, so the two can run in parallel without either
+  // env var set; an explicit PLAYWRIGHT_OUTPUT_DIR still wins if both are set.
+  outputDir: process.env.PLAYWRIGHT_OUTPUT_DIR
+    || (SUITE_REPORT_SUBDIR ? `test-results/${SUITE_REPORT_SUBDIR}/` : 'test-results/'),
 });

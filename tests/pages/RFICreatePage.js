@@ -32,6 +32,13 @@ class RFICreatePage extends BasePage {
     this.rfiQuantityInput   = page.getByRole('spinbutton', { name: 'RFI Quantity' });
     this.subContractorInput = page.getByRole('textbox',    { name: 'Sub-Contractor Name' });
 
+    // Remark (app owner, 2026-12-09): new optional free-text field on Page 1,
+    // confirmed live via DOM inspection (tests/specs/inspection/00_inspect_rfi_remark_pdms_link.spec.js)
+    // - a <textarea>, placeholder "Enter remark (optional)". It persists onto
+    // the checklist page too, but renders DISABLED there (entered once, on
+    // Page 1, read-only afterward) - so this locator is only ever filled here.
+    this.remarkInput = page.getByPlaceholder('Enter remark (optional)');
+
     this.proceedButton   = page.getByRole('button', { name: 'Proceed' });
     this.saveDraftButton = page.getByRole('button', { name: 'Draft' });
     this.cancelButton    = page.getByRole('button', { name: 'Cancel' });
@@ -83,10 +90,46 @@ class RFICreatePage extends BasePage {
     // Options are plain <div role="option"> elements — not <a> links, safe to click.
     // filter({ hasText }) is a plain substring match, safe for special chars like ()+
     const option = listbox.locator('[role="option"]').filter({ hasText: optionText }).first();
+    // A long option list (e.g. 13 Work Areas) is a real scrollable list, not a
+    // virtualized window - every option exists in the DOM at once, just
+    // clipped by the scroll container, so a deep one is present but
+    // off-screen and Playwright's visibility check on it times out until it
+    // is scrolled into view first (same fix already proven in
+    // selectWorkSection - round 2026-11-27, live: "BL11" of 13 areas).
+    await option.scrollIntoViewIfNeeded().catch(() => {});
     const found = await this.pollUntil(() => option.isVisible({ timeout: 300 }));
     if (!found) await option.waitFor({ state: 'visible', timeout: 500 }); // real error
-    await option.click({ timeout: 1500 }).catch(() => option.click());
+    await option.click({ timeout: 1500 }).catch(async () => {
+      // Seen twice on pulse-qa (30 v2, 2026-11-03, Package "Civil" right after
+      // a blocked-attempt form): the first click DID select and the listbox
+      // closed, but reported a timeout, and the retry below then waited its
+      // full 30s for an option in a listbox that no longer exists. Selected
+      // already (listbox gone, field shows the option) = done; else retry.
+      const closed = !(await listbox.isVisible().catch(() => false));
+      const shown = (await dropdown.innerText().catch(() => '')).replace(/\s+/g, ' ').trim();
+      const matches = optionText instanceof RegExp ? optionText.test(shown) : shown.toLowerCase().includes(String(optionText).toLowerCase());
+      if (closed && matches) return;
+      await option.click();
+    });
     await this.page.waitForTimeout(100);
+  }
+
+  // Picks the option at `index` (wrapping round the list, same contract as
+  // NCCreatePage.selectDefectType's numeric form) and returns its trimmed
+  // label — for rotating a dropdown to a GENUINELY DIFFERENT value across
+  // rounds when the option labels aren't known ahead of time (e.g. Work
+  // Area at a given Work Location). index 0 = first option, 1 = second, etc.
+  async selectOptionByIndex(dropdown, index) {
+    const listbox = await this._openDropdown(dropdown);
+    const options = listbox.locator('[role="option"]');
+    const count = await options.count();
+    if (!count) throw new Error('selectOptionByIndex: the dropdown offered no options');
+    const target = options.nth(index % count);
+    await target.scrollIntoViewIfNeeded().catch(() => {});
+    const label = (await target.innerText()).trim();
+    await target.click({ timeout: 1500 }).catch(() => target.click());
+    await this.page.waitForTimeout(100);
+    return label;
   }
 
   async selectFirstAvailable(dropdown) {
@@ -131,7 +174,7 @@ class RFICreatePage extends BasePage {
   // raising several RFIs in the same (work area, checkpoint) must therefore
   // remember what it has already been rejected for and pass it here, or it picks
   // the same section forever. See rfi-smoke-walk.js.
-  async selectWorkSection(label, { exclude = [] } = {}) {
+  async selectWorkSection(label, { exclude = [], timeoutMs } = {}) {
     const listbox = await this._openDropdown(this.workSectionToggle);
     // This list is a real scrollable list (also has a "Select All (N)"
     // control at the top — the app owner's other suggested strategy), NOT
@@ -177,7 +220,14 @@ class RFICreatePage extends BasePage {
     }
     await option.scrollIntoViewIfNeeded().catch(() => {});
     await this.page.waitForTimeout(150);
-    const found = await this.pollUntil(() => option.isVisible({ timeout: 300 }));
+    // `timeoutMs` (2026-11-25): a resubmit re-selecting a label the rejection
+    // just cleared is the one caller that needs longer than pollUntil's 10s
+    // default — the app owner watched this fail live from being polled too
+    // fast ("too fast while resubmitting"), the field momentarily empty while
+    // the just-rejected RFI's own section re-settles. The fresh-pick callers
+    // (no label, or `__random__`) keep the short default; only a caller that
+    // already knows exactly which label it expects should wait longer for it.
+    const found = await this.pollUntil(() => option.isVisible({ timeout: 300 }), timeoutMs ? { timeoutMs } : undefined);
     if (!found) {
       const err = new Error(`WORK_SECTION_NOT_FOUND: option matching "${label}" not visible in the Work Section list after polling`);
       err.workSectionNotFound = true;
@@ -214,8 +264,16 @@ class RFICreatePage extends BasePage {
     };
 
     await pick(this.workLocationDropdown,         data.workLocation);
-    await pick(this.workAreaDropdown,             data.workArea);
-    await pick(this.packageDropdown,              data.package);
+    // CR5 form (2026-11-02): Package before Work Area, then the user pickers
+    // (see BasePage.selectAssignees). Old-model forms keep the old order.
+    if (await this.isPackageBeforeWorkArea(this.packageDropdown, this.workAreaDropdown)) {
+      await pick(this.packageDropdown,            data.package);
+      await pick(this.workAreaDropdown,           data.workArea);
+    } else {
+      await pick(this.workAreaDropdown,           data.workArea);
+      await pick(this.packageDropdown,            data.package);
+    }
+    this.pickedAssignees = await this.selectAssignees(data.assignees);
     await pick(this.subPackageDropdown,           data.subPackage);
     await pick(this.activityDropdown,             data.activity);
     await pick(this.subActivityDropdown,          data.subActivity);
@@ -234,6 +292,14 @@ class RFICreatePage extends BasePage {
       await this.subContractorInput.waitFor({ state: 'visible' });
       await this.subContractorInput.click({ clickCount: 3 });
       await this.subContractorInput.pressSequentially(data.subContractor, { delay: 40 });
+      await this.page.keyboard.press('Tab');
+      await this.page.waitForTimeout(30);
+    }
+
+    if (data.remark) {
+      await this.remarkInput.waitFor({ state: 'visible' });
+      await this.remarkInput.click({ clickCount: 3 });
+      await this.remarkInput.pressSequentially(data.remark, { delay: 40 });
       await this.page.keyboard.press('Tab');
       await this.page.waitForTimeout(30);
     }

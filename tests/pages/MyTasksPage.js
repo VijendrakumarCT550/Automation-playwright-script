@@ -95,9 +95,33 @@ class MyTasksPage extends BasePage {
   // Returns the count number displayed in the tile card.
   // First looks for a child element whose text is only digits (the count number).
   // Falls back to parsing any digit from the tile's full text content.
-  async getTileCount(tile) {
+  // REFRESH FIRST (app owner, 2026-11-02): tile counts and the RFI / NC lists
+  // are no longer kept locally, so a count read without reloading can be stale
+  // (pulse-qa read "Pending with others: 0" both before and after a submit).
+  // `refresh: false` keeps the old read-in-place for a caller that must not
+  // reload.
+  async getTileCount(tile, { refresh = true } = {}) {
+    if (refresh) {
+      await this.page.reload({ waitUntil: 'networkidle' }).catch(() => {});
+      await this.waitForLoad().catch(() => {});
+    }
     // Small wait for API-loaded tile counts to render after page navigation
     await this.page.waitForTimeout(1000);
+    // THE COUNT IS A <number-flow-react> WEB COMPONENT (pulse-qa, 2026-11-02,
+    // tests/specs/inspection/00_inspect_tile_markup): its digits live in the
+    // component's shadow DOM, so the tile's innerText is just "Pending with
+    // others" and every text read below gave 0. Each digit is a 0-9 wheel
+    // (`[part~="digit"]`) whose style holds the digit SHOWN as `--current: N`
+    // (that `.digit__num` is the one not `inert`). Join the integer digits.
+    const fromFlow = await tile.evaluate((el) => {
+      const flow = el.querySelector('number-flow-react, number-flow');
+      if (!flow || !flow.shadowRoot) return null;
+      const digits = [...flow.shadowRoot.querySelectorAll('[part~="integer-digit"]')];
+      if (!digits.length) return null;
+      const shown = digits.map((d) => d.style.getPropertyValue('--current').trim());
+      return shown.every((v) => /^\d$/.test(v)) ? Number(shown.join('')) : null;
+    }).catch(() => null);
+    if (fromFlow !== null) return fromFlow;
     try {
       const numEl = tile.locator('text=/^\\d+$/').first();
       if (await numEl.isVisible({ timeout: 3000 }).catch(() => false)) {

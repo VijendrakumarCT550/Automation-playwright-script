@@ -321,9 +321,19 @@ class NCCreatePage extends BasePage {
     };
 
     await pick(this.workLocationDropdown, data.workLocation);
-    await pick(this.workAreaDropdown,     data.workArea);
-    await pick(this.vendorNameDropdown,   data.vendorName);
-    await pick(this.packageDropdown,      data.package);
+    // CR5 form (2026-11-02): Package before Work Area, then Vendor Name, then
+    // the user pickers (see BasePage.selectAssignees). Old-model forms keep the
+    // old Area -> Vendor -> Package order.
+    if (await this.isPackageBeforeWorkArea(this.packageDropdown, this.workAreaDropdown)) {
+      await pick(this.packageDropdown,    data.package);
+      await pick(this.workAreaDropdown,   data.workArea);
+      await pick(this.vendorNameDropdown, data.vendorName);
+    } else {
+      await pick(this.workAreaDropdown,   data.workArea);
+      await pick(this.vendorNameDropdown, data.vendorName);
+      await pick(this.packageDropdown,    data.package);
+    }
+    this.pickedAssignees = await this.selectAssignees(data.assignees);
     await pick(this.activityDropdown,     data.activity);
     await pick(this.subActivityDropdown,  data.subActivity);
 

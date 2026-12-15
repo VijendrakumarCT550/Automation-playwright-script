@@ -1,21 +1,5 @@
 const { expect } = require('@playwright/test');
-const { adminFreshLogin, loginAsUser, loginAsFlowUser } = require('./helpers');
-const { openAssignmentDialog, assignAndProve } = require('./smoke-wam');
-
-// ADMIN SCREENS ARE DESKTOP (2026-09-26). Playwright applies the PROJECT's
-// device settings even to a context a test creates itself, so from a mobile
-// flow stage (Pixel 7) this Admin session opened WAM in the phone layout and
-// the desktop dialog clicks timed out: 'WAM dialog not usable — locator.click:
-// Timeout 30000ms' x3, failing smoke-*-rfi-mobile and -nc-mobile before any
-// flow work. Admin's WAM / Users screens are always driven at desktop size.
-const { devices: __devices } = require('@playwright/test');
-const ADMIN_DESKTOP_CONTEXT = {
-  viewport: { width: 1600, height: 1000 },
-  isMobile: false,
-  hasTouch: false,
-  deviceScaleFactor: 1,
-  userAgent: __devices['Desktop Chrome'].userAgent,
-};
+const { loginAsUser, loginAsFlowUser } = require('./helpers');
 
 // STAGE PREREQUISITES — each stage provisions what it needs instead of hoping an
 // earlier stage left it behind.
@@ -41,32 +25,26 @@ const ADMIN_DESKTOP_CONTEXT = {
 // ---------------------------------------------------------------------------
 // 1. ensureWorkAreaMapping — "is my own actor mapped on my own ground?"
 // ---------------------------------------------------------------------------
-// Admin reads each role's work-area rows and assigns only what is missing, then
-// proves it with the usual close-reopen-reverify (assignAndProve). A row that
-// already holds the user is left alone, so on a healthy chain this is a READ:
-// one Admin login plus one dialog per role, ~15 s each on qa.
+// REWORKED 2026-11-25 (CR set 2026-10-27): grants each role's place in DRS's
+// "Pulse -> User Assignments" screen (drs-wam.js's ensureMapped, the same
+// helper the WAM specs use) rather than Admin's old Pulse WAM dialog, which no
+// longer exists. A row that already holds the user is left alone (ensureMapped
+// is idempotent), so on a healthy chain this is a READ: one DRS Super Admin
+// login plus one user-modal open per role.
 //
-// Work-area rows are SINGLE-assignee for every role that has them (SM03 and SM13
-// both assign them that way), so an assign replaces the incumbent. Only ever
-// point this at the stage's own declared ground — the same ground lanes.js
-// already records it as owning — so what gets replaced is this chain's own row.
+// GRANULARITY CHANGED WITH IT. The old dialog assigned one WORK AREA row at a
+// time (single-assignee, so an assign replaced the incumbent); CR2 makes a
+// role cover every Work Area of every package at a Work Location unless
+// explicitly excluded, so there is no per-area row any more — one grant at
+// profile.workLocations[0] already covers every `areas` entry the caller
+// named. `areas` is kept as a parameter for every call site's own
+// documentation/logging of WHICH areas it actually needs covered, and this
+// still fails loudly if none are given, but the grant itself no longer
+// iterates them. The old Project-Manager special case (its row was a WORK
+// LOCATION, not a work area) is gone for the same reason — every role is
+// now mapped at the work-location granularity.
 //
 // SMOKE_GROUND_GUARD=0 turns it off, for a run that must not touch WAM at all.
-function wamFiltersFor(profile, user) {
-  return {
-    role: user.role,
-    cluster: profile.cluster,
-    site: profile.site,
-    workLocation: profile.workLocations[0],
-    package: profile.packages[0],
-    // Precise SO string first, vendor name as fallback — a vendor can hold
-    // several SOs, exactly as SM03 does it.
-    serviceOrder: user.userType === 'VENDOR'
-      ? [profile.vendor.serviceOrder, profile.vendor.name]
-      : null,
-  };
-}
-
 async function ensureWorkAreaMapping(browser, profile, users, { roles, areas, label = 'prereq' }) {
   const wanted = (areas || []).filter(Boolean);
   if (!wanted.length) throw new Error(`${label}: ensureWorkAreaMapping was given no work areas`);
@@ -79,50 +57,39 @@ async function ensureWorkAreaMapping(browser, profile, users, { roles, areas, la
     return { assigned: [] };
   }
 
-  console.log(`\n--- ${label}: checking WAM for ${roles.join(', ')} on ${wanted.join(', ')} ---`);
+  const { openUserManagement, ensureMappedAnyCluster } = require('./drs-wam');
+  const { requireDrsPulsePairing } = require('./smoke-users');
+  requireDrsPulsePairing();
+
+  console.log(`\n--- ${label}: checking WAM for ${roles.join(', ')} covers ${wanted.join(', ')} (via Work Location, CR2) ---`);
   const assigned = [];
-  const { context, page, dashboard } = await adminFreshLogin(browser, ADMIN_DESKTOP_CONTEXT);
+  const { context, ua } = await openUserManagement(browser);
   try {
     for (const roleKey of roles) {
       const user = users[roleKey];
-      const filters = wamFiltersFor(profile, user);
-      const wam = await openAssignmentDialog(page, dashboard, filters);
-
-      // Project Manager's WAM rows are WORK LOCATIONS, not work areas (SM04 /
-      // docs §3.6), so mapping a PM "onto a work area" means mapping it onto the
-      // work location that contains the area. Single-select, like CI/QI/EE, so
-      // the same assign path applies. Needed since NC creation opened up to the
-      // PM (2026-10-08).
-      const rowsForRole = roleKey === 'PM' ? [profile.workLocations[0]] : wanted;
-      const rowKind = roleKey === 'PM' ? 'work location' : 'work area';
-
-      const missing = [];
-      for (const row of rowsForRole) {
-        const current = await wam.getWorkAreaUserValue(row).catch((err) => {
-          throw new Error(
-            `${label}: ${rowKind} "${row}" is not a row in Admin's WAM dialog for ${user.role} ` +
-            `(${JSON.stringify(filters)}). ${err.message.split('\n')[0]}`
-          );
-        });
-        if (!current.includes(user.name)) missing.push({ row, current });
+      // The place cascade DEPTH is fixed per role (tests/fixtures/drs/
+      // pulse-user-assignments.json's own readme): Cluster Admin -> { cluster }
+      // only; Site Admin / Site Head -> { cluster, site }; every other role
+      // (Plot Admin, Project Manager, CI/CM/EE/EL/QI/QL) -> the full
+      // { cluster, site, workLocation }. Passing the full triple to a
+      // Cluster/Site-only role stages the WRONG place entirely - the app
+      // simply never shows those deeper fields for that role, so the place
+      // card that appears is titled by the SHALLOWER value the role actually
+      // got, and addPlace()'s own card-visibility check (looking for the
+      // deeper label) times out instead of finding it.
+      const place = /^Cluster Admin$/.test(user.role)
+        ? { cluster: profile.cluster }
+        : /^Site (Admin|Head)$/.test(user.role)
+          ? { cluster: profile.cluster, site: profile.site }
+          : { cluster: profile.cluster, site: profile.site, workLocation: profile.workLocations[0] };
+      const where = [place.cluster, place.site, place.workLocation].filter(Boolean).join(' > ');
+      const changed = await ensureMappedAnyCluster(ua, user, place);
+      if (changed) {
+        assigned.push(roleKey);
+        console.log(`    ${roleKey} "${user.name}": mapped @ ${where}`);
+      } else {
+        console.log(`    ${roleKey} "${user.name}": already mapped @ ${where}`);
       }
-
-      if (!missing.length) {
-        console.log(`    ${roleKey} "${user.name}": already on ${rowsForRole.join(', ')}`);
-        await wam.closeDialog();
-        continue;
-      }
-
-      for (const m of missing) {
-        console.log(`    ${roleKey} "${user.name}": NOT on ${m.row} (row holds "${m.current || 'nobody'}") — assigning`);
-      }
-      await assignAndProve(wam, {
-        filters,
-        entries: missing.map((m) => ({ row: m.row, userName: user.name })),
-        multi: false,
-        label: `${label} ${roleKey}`,
-      });
-      assigned.push(...missing.map((m) => `${roleKey}@${m.row}`));
     }
   } finally {
     await context.close();
@@ -223,7 +190,6 @@ async function createSeedNc(browser, profile, qi, password, workArea, descriptio
 }
 
 module.exports = {
-  wamFiltersFor,
   ensureWorkAreaMapping,
   readDashboardTotals,
   createSeedRfi,

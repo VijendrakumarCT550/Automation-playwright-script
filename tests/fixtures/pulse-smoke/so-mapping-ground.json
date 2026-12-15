@@ -1,0 +1,15 @@
+{
+  "_comment": "Reference SO mapping ground for Pulse-Smoke (app owner, 2026-12-09). Each Work Location maps BOTH its Civil and Electrical package to the SAME vendor (MS Chouhan), but a DIFFERENT Service Order per package. This is the EXPECTED state for future DRS-side mapping validation + its Pulse-report visibility check (not yet built) - PS03 logs actual vs this reference as information, and only hard-fails on the real blocking condition: no Service Order mapped at all for a package.",
+  "vendorCode": "270319",
+  "vendor": "M S Chouhan Infraventures Pvt Ltd",
+  "workLocations": {
+    "S05b": {
+      "Civil": { "serviceOrder": "4810023149" },
+      "Electrical": { "serviceOrder": "4810023552" }
+    },
+    "A-06c": {
+      "Civil": { "serviceOrder": "4810024058" },
+      "Electrical": { "serviceOrder": "4810025226" }
+    }
+  }
+}

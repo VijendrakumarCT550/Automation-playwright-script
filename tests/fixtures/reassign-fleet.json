@@ -583,143 +583,740 @@
       }
     },
     "dev": {
-      "RA_EL": {
-        "key": "RA_EL",
-        "role": "Execution Lead",
-        "userType": "AGEL",
-        "email": "rarael60487185@adani.com",
-        "name": "RARAEL60487185",
-        "phone": "9604871851",
-        "workLocations": [
-          "A-06c",
-          "S05b"
-        ],
-        "provisioned": {
-          "cluster": [
-            "Gujarat"
-          ],
-          "sites": [
-            "Khavda"
-          ],
-          "projectType": [
-            "SOLAR"
-          ],
-          "workLocations": [
-            "A-06c",
-            "S05b"
-          ]
-        },
-        "wam": {
-          "workLocation": "A-06c",
-          "package": "Civil",
-          "workArea": "BL07"
-        },
-        "wamApplied": true,
-        "wamDetail": {
-          "row": "BL07",
-          "filters": "A-06c/Civil"
-        },
-        "probes": null,
-        "createdAt": "2026-09-16T13:50:29.100Z"
-      },
-      "RA_PM": {
-        "key": "RA_PM",
-        "role": "Project Manager",
-        "userType": "AGEL",
-        "email": "rarapm69684394@adani.com",
-        "name": "RARAPM69684394",
-        "phone": "9696843945",
-        "workLocations": [
-          "A-06c",
-          "S05b"
-        ],
-        "provisioned": {
-          "cluster": [
-            "Gujarat"
-          ],
-          "sites": [
-            "Khavda"
-          ],
-          "projectType": [
-            "SOLAR"
-          ]
-        },
-        "wam": {
-          "workLocation": "A-06c",
+      "SOLAR_CI_1": {
+        "key": "SOLAR_CI_1",
+        "project": "solar",
+        "role": "Contractor Incharge",
+        "roleKey": "CI",
+        "userType": "VENDOR",
+        "email": "rasolarci198728518@adani.com",
+        "name": "RASOLARCI198728518",
+        "phone": "9987285188",
+        "ground": {
+          "profileKey": "solar-e2e",
+          "projectType": "SOLAR",
+          "cluster": "Gujarat",
+          "site": "Khavda",
+          "workLocation": "S05b",
+          "workArea": "BL03",
           "package": "Civil"
         },
         "wamApplied": true,
         "wamDetail": {
-          "row": "A-06c",
-          "filters": "A-06c/Civil"
+          "place": {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "S05b"
+          },
+          "changed": true
         },
-        "probes": null,
-        "createdAt": "2026-09-16T13:52:02.588Z"
+        "createdAt": "2026-11-25T12:49:51.949Z"
       },
-      "CI_A": {
-        "key": "CI_A",
+      "SOLAR_CI_2": {
+        "key": "SOLAR_CI_2",
+        "project": "solar",
         "role": "Contractor Incharge",
+        "roleKey": "CI",
         "userType": "VENDOR",
-        "email": "racia74135449@adani.com",
-        "name": "RACIA74135449",
-        "phone": "9741354497",
-        "workLocations": [
-          "A-06c"
-        ],
-        "provisioned": {
-          "cluster": [
-            "Gujarat"
-          ],
-          "sites": [
-            "Khavda"
-          ],
-          "projectType": [
-            "SOLAR"
-          ],
-          "workLocations": [
-            "A-06c"
-          ]
-        },
-        "wam": null,
-        "wamApplied": true,
-        "wamDetail": null,
-        "probes": "init-only, same work location",
-        "createdAt": "2026-09-16T13:52:47.360Z"
-      },
-      "CI_B": {
-        "key": "CI_B",
-        "role": "Contractor Incharge",
-        "userType": "VENDOR",
-        "email": "racib76736273@adani.com",
-        "name": "RACIB76736273",
-        "phone": "9767362738",
-        "workLocations": [
-          "A-06c",
-          "S05b"
-        ],
-        "provisioned": {
-          "cluster": [
-            "Gujarat"
-          ],
-          "sites": [
-            "Khavda"
-          ],
-          "projectType": [
-            "SOLAR"
-          ],
-          "workLocations": [
-            "A-06c",
-            "S05b"
-          ]
-        },
-        "wam": {
+        "email": "rasolarci201538167@adani.com",
+        "name": "RASOLARCI201538167",
+        "phone": "9015381679",
+        "ground": {
+          "profileKey": "solar-e2e",
+          "projectType": "SOLAR",
+          "cluster": "Gujarat",
+          "site": "Khavda",
           "workLocation": "S05b",
-          "package": "Electrical"
+          "workArea": "BL03",
+          "package": "Civil"
         },
-        "wamApplied": false,
-        "wamDetail": null,
-        "probes": "THE HEADLINE CASE — eligible via WL_A, but every mapping is in WL_B/Electrical",
-        "createdAt": "2026-09-16T13:53:13.945Z"
+        "wamApplied": true,
+        "wamDetail": {
+          "place": {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "S05b"
+          },
+          "changed": true
+        },
+        "createdAt": "2026-11-25T12:50:19.808Z"
+      },
+      "SOLAR_EE_1": {
+        "key": "SOLAR_EE_1",
+        "project": "solar",
+        "role": "Execution Engineer",
+        "roleKey": "EE",
+        "userType": "AGEL",
+        "email": "rasolaree104334076@adani.com",
+        "name": "RASOLAREE104334076",
+        "phone": "9043340765",
+        "ground": {
+          "profileKey": "solar-e2e",
+          "projectType": "SOLAR",
+          "cluster": "Gujarat",
+          "site": "Khavda",
+          "workLocation": "S05b",
+          "workArea": "BL03",
+          "package": "Civil"
+        },
+        "wamApplied": true,
+        "wamDetail": {
+          "place": {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "S05b"
+          },
+          "changed": true
+        },
+        "createdAt": "2026-11-25T12:50:46.933Z"
+      },
+      "SOLAR_EE_2": {
+        "key": "SOLAR_EE_2",
+        "project": "solar",
+        "role": "Execution Engineer",
+        "roleKey": "EE",
+        "userType": "AGEL",
+        "email": "rasolaree206989127@adani.com",
+        "name": "RASOLAREE206989127",
+        "phone": "9069891279",
+        "ground": {
+          "profileKey": "solar-e2e",
+          "projectType": "SOLAR",
+          "cluster": "Gujarat",
+          "site": "Khavda",
+          "workLocation": "S05b",
+          "workArea": "BL03",
+          "package": "Civil"
+        },
+        "wamApplied": true,
+        "wamDetail": {
+          "place": {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "S05b"
+          },
+          "changed": true
+        },
+        "createdAt": "2026-11-25T12:51:13.466Z"
+      },
+      "SOLAR_QI_1": {
+        "key": "SOLAR_QI_1",
+        "project": "solar",
+        "role": "Quality Inspector",
+        "roleKey": "QI",
+        "userType": "AGEL",
+        "email": "rasolarqi109629450@adani.com",
+        "name": "RASOLARQI109629450",
+        "phone": "9096294508",
+        "ground": {
+          "profileKey": "solar-e2e",
+          "projectType": "SOLAR",
+          "cluster": "Gujarat",
+          "site": "Khavda",
+          "workLocation": "S05b",
+          "workArea": "BL03",
+          "package": "Civil"
+        },
+        "wamApplied": true,
+        "wamDetail": {
+          "place": {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "S05b"
+          },
+          "changed": true
+        },
+        "createdAt": "2026-11-25T12:51:40.642Z"
+      },
+      "SOLAR_QI_2": {
+        "key": "SOLAR_QI_2",
+        "project": "solar",
+        "role": "Quality Inspector",
+        "roleKey": "QI",
+        "userType": "AGEL",
+        "email": "rasolarqi212449427@adani.com",
+        "name": "RASOLARQI212449427",
+        "phone": "9124494278",
+        "ground": {
+          "profileKey": "solar-e2e",
+          "projectType": "SOLAR",
+          "cluster": "Gujarat",
+          "site": "Khavda",
+          "workLocation": "S05b",
+          "workArea": "BL03",
+          "package": "Civil"
+        },
+        "wamApplied": true,
+        "wamDetail": {
+          "place": {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "S05b"
+          },
+          "changed": true
+        },
+        "createdAt": "2026-11-25T12:52:07.963Z"
+      },
+      "WIND_CI_1": {
+        "key": "WIND_CI_1",
+        "project": "wind",
+        "role": "Contractor Incharge",
+        "roleKey": "CI",
+        "userType": "VENDOR",
+        "email": "rawindci115134229@adani.com",
+        "name": "RAWINDCI115134229",
+        "phone": "9151342299",
+        "ground": {
+          "profileKey": "wind-e2e",
+          "projectType": "WIND",
+          "cluster": "Gujarat",
+          "site": "Mandvi",
+          "workLocation": "WTG-Mandvi",
+          "workArea": "MNP29",
+          "package": "Civil"
+        },
+        "wamApplied": true,
+        "wamDetail": {
+          "place": {
+            "cluster": "Gujarat",
+            "site": "Mandvi",
+            "workLocation": "WTG-Mandvi"
+          },
+          "changed": true
+        },
+        "createdAt": "2026-11-25T12:52:35.631Z"
+      },
+      "WIND_CI_2": {
+        "key": "WIND_CI_2",
+        "project": "wind",
+        "role": "Contractor Incharge",
+        "roleKey": "CI",
+        "userType": "VENDOR",
+        "email": "rawindci217960689@adani.com",
+        "name": "RAWINDCI217960689",
+        "phone": "9179606896",
+        "ground": {
+          "profileKey": "wind-e2e",
+          "projectType": "WIND",
+          "cluster": "Gujarat",
+          "site": "Mandvi",
+          "workLocation": "WTG-Mandvi",
+          "workArea": "MNP29",
+          "package": "Civil"
+        },
+        "wamApplied": true,
+        "wamDetail": {
+          "place": {
+            "cluster": "Gujarat",
+            "site": "Mandvi",
+            "workLocation": "WTG-Mandvi"
+          },
+          "changed": true
+        },
+        "createdAt": "2026-11-25T12:53:04.439Z"
+      },
+      "WIND_EE_1": {
+        "key": "WIND_EE_1",
+        "project": "wind",
+        "role": "Execution Engineer",
+        "roleKey": "EE",
+        "userType": "AGEL",
+        "email": "rawindee120868910@adani.com",
+        "name": "RAWINDEE120868910",
+        "phone": "9208689101",
+        "ground": {
+          "profileKey": "wind-e2e",
+          "projectType": "WIND",
+          "cluster": "Gujarat",
+          "site": "Mandvi",
+          "workLocation": "WTG-Mandvi",
+          "workArea": "MNP29",
+          "package": "Civil"
+        },
+        "wamApplied": true,
+        "wamDetail": {
+          "place": {
+            "cluster": "Gujarat",
+            "site": "Mandvi",
+            "workLocation": "WTG-Mandvi"
+          },
+          "changed": true
+        },
+        "createdAt": "2026-11-25T12:53:32.152Z"
+      },
+      "WIND_EE_2": {
+        "key": "WIND_EE_2",
+        "project": "wind",
+        "role": "Execution Engineer",
+        "roleKey": "EE",
+        "userType": "AGEL",
+        "email": "rawindee223550723@adani.com",
+        "name": "RAWINDEE223550723",
+        "phone": "9235507239",
+        "ground": {
+          "profileKey": "wind-e2e",
+          "projectType": "WIND",
+          "cluster": "Gujarat",
+          "site": "Mandvi",
+          "workLocation": "WTG-Mandvi",
+          "workArea": "MNP29",
+          "package": "Civil"
+        },
+        "wamApplied": true,
+        "wamDetail": {
+          "place": {
+            "cluster": "Gujarat",
+            "site": "Mandvi",
+            "workLocation": "WTG-Mandvi"
+          },
+          "changed": true
+        },
+        "createdAt": "2026-11-25T12:53:59.068Z"
+      },
+      "WIND_QI_1": {
+        "key": "WIND_QI_1",
+        "project": "wind",
+        "role": "Quality Inspector",
+        "roleKey": "QI",
+        "userType": "AGEL",
+        "email": "rawindqi126310652@adani.com",
+        "name": "RAWINDQI126310652",
+        "phone": "9263106523",
+        "ground": {
+          "profileKey": "wind-e2e",
+          "projectType": "WIND",
+          "cluster": "Gujarat",
+          "site": "Mandvi",
+          "workLocation": "WTG-Mandvi",
+          "workArea": "MNP29",
+          "package": "Civil"
+        },
+        "wamApplied": true,
+        "wamDetail": {
+          "place": {
+            "cluster": "Gujarat",
+            "site": "Mandvi",
+            "workLocation": "WTG-Mandvi"
+          },
+          "changed": true
+        },
+        "createdAt": "2026-11-25T12:54:26.848Z"
+      },
+      "WIND_QI_2": {
+        "key": "WIND_QI_2",
+        "project": "wind",
+        "role": "Quality Inspector",
+        "roleKey": "QI",
+        "userType": "AGEL",
+        "email": "rawindqi229024998@adani.com",
+        "name": "RAWINDQI229024998",
+        "phone": "9290249989",
+        "ground": {
+          "profileKey": "wind-e2e",
+          "projectType": "WIND",
+          "cluster": "Gujarat",
+          "site": "Mandvi",
+          "workLocation": "WTG-Mandvi",
+          "workArea": "MNP29",
+          "package": "Civil"
+        },
+        "wamApplied": true,
+        "wamDetail": {
+          "place": {
+            "cluster": "Gujarat",
+            "site": "Mandvi",
+            "workLocation": "WTG-Mandvi"
+          },
+          "changed": true
+        },
+        "createdAt": "2026-11-25T12:54:54.497Z"
+      },
+      "SOLAR_CM": {
+        "key": "SOLAR_CM",
+        "project": "solar",
+        "role": "Contractor Manager",
+        "roleKey": "CM",
+        "userType": "VENDOR",
+        "email": "rasolarcm74213362@adani.com",
+        "name": "RASOLARCM74213362",
+        "phone": "9742133626",
+        "ground": {
+          "profileKey": "solar-e2e",
+          "projectType": "SOLAR",
+          "cluster": "Gujarat",
+          "site": "Khavda",
+          "workLocation": "S05b",
+          "workArea": "BL03",
+          "package": "Civil"
+        },
+        "wamApplied": true,
+        "wamDetail": {
+          "place": {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "S05b"
+          },
+          "changed": true
+        },
+        "createdAt": "2026-11-25T14:42:26.862Z"
+      },
+      "SOLAR_EL": {
+        "key": "SOLAR_EL",
+        "project": "solar",
+        "role": "Execution Lead",
+        "roleKey": "EL",
+        "userType": "AGEL",
+        "email": "rasolarel80707926@adani.com",
+        "name": "RASOLAREL80707926",
+        "phone": "9807079265",
+        "ground": {
+          "profileKey": "solar-e2e",
+          "projectType": "SOLAR",
+          "cluster": "Gujarat",
+          "site": "Khavda",
+          "workLocation": "S05b",
+          "workArea": "BL03",
+          "package": "Civil"
+        },
+        "wamApplied": true,
+        "wamDetail": {
+          "place": {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "S05b"
+          },
+          "changed": true
+        },
+        "createdAt": "2026-11-25T14:43:30.881Z"
+      },
+      "SOLAR_QL": {
+        "key": "SOLAR_QL",
+        "project": "solar",
+        "role": "Quality Lead",
+        "roleKey": "QL",
+        "userType": "AGEL",
+        "email": "rasolarql87105887@adani.com",
+        "name": "RASOLARQL87105887",
+        "phone": "9871058874",
+        "ground": {
+          "profileKey": "solar-e2e",
+          "projectType": "SOLAR",
+          "cluster": "Gujarat",
+          "site": "Khavda",
+          "workLocation": "S05b",
+          "workArea": "BL03",
+          "package": "Civil"
+        },
+        "wamApplied": true,
+        "wamDetail": {
+          "place": {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "S05b"
+          },
+          "changed": true
+        },
+        "createdAt": "2026-11-25T14:44:34.735Z"
+      },
+      "SOLAR_PM": {
+        "key": "SOLAR_PM",
+        "project": "solar",
+        "role": "Project Manager",
+        "roleKey": "PM",
+        "userType": "AGEL",
+        "email": "rasolarpm93491762@adani.com",
+        "name": "RASOLARPM93491762",
+        "phone": "9934917624",
+        "ground": {
+          "profileKey": "solar-e2e",
+          "projectType": "SOLAR",
+          "cluster": "Gujarat",
+          "site": "Khavda",
+          "workLocation": "S05b",
+          "workArea": "BL03",
+          "package": "Civil"
+        },
+        "wamApplied": true,
+        "wamDetail": {
+          "place": {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "S05b"
+          },
+          "changed": true
+        },
+        "createdAt": "2026-11-25T14:45:38.569Z"
+      },
+      "WIND_CM": {
+        "key": "WIND_CM",
+        "project": "wind",
+        "role": "Contractor Manager",
+        "roleKey": "CM",
+        "userType": "VENDOR",
+        "email": "rawindcm99875485@adani.com",
+        "name": "RAWINDCM99875485",
+        "phone": "9998754853",
+        "ground": {
+          "profileKey": "wind-e2e",
+          "projectType": "WIND",
+          "cluster": "Gujarat",
+          "site": "Mandvi",
+          "workLocation": "WTG-Mandvi",
+          "workArea": "MP738",
+          "package": "Civil"
+        },
+        "wamApplied": true,
+        "wamDetail": {
+          "place": {
+            "cluster": "Gujarat",
+            "site": "Mandvi",
+            "workLocation": "WTG-Mandvi"
+          },
+          "changed": true
+        },
+        "createdAt": "2026-11-25T14:46:43.084Z"
+      },
+      "WIND_EL": {
+        "key": "WIND_EL",
+        "project": "wind",
+        "role": "Execution Lead",
+        "roleKey": "EL",
+        "userType": "AGEL",
+        "email": "rawindel06326459@adani.com",
+        "name": "RAWINDEL06326459",
+        "phone": "9063264598",
+        "ground": {
+          "profileKey": "wind-e2e",
+          "projectType": "WIND",
+          "cluster": "Gujarat",
+          "site": "Mandvi",
+          "workLocation": "WTG-Mandvi",
+          "workArea": "MP738",
+          "package": "Civil"
+        },
+        "wamApplied": true,
+        "wamDetail": {
+          "place": {
+            "cluster": "Gujarat",
+            "site": "Mandvi",
+            "workLocation": "WTG-Mandvi"
+          },
+          "changed": true
+        },
+        "createdAt": "2026-11-25T14:47:46.831Z"
+      },
+      "WIND_QL": {
+        "key": "WIND_QL",
+        "project": "wind",
+        "role": "Quality Lead",
+        "roleKey": "QL",
+        "userType": "AGEL",
+        "email": "rawindql12702017@adani.com",
+        "name": "RAWINDQL12702017",
+        "phone": "9127020176",
+        "ground": {
+          "profileKey": "wind-e2e",
+          "projectType": "WIND",
+          "cluster": "Gujarat",
+          "site": "Mandvi",
+          "workLocation": "WTG-Mandvi",
+          "workArea": "MP738",
+          "package": "Civil"
+        },
+        "wamApplied": true,
+        "wamDetail": {
+          "place": {
+            "cluster": "Gujarat",
+            "site": "Mandvi",
+            "workLocation": "WTG-Mandvi"
+          },
+          "changed": true
+        },
+        "createdAt": "2026-11-25T14:48:50.666Z"
+      },
+      "WIND_PM": {
+        "key": "WIND_PM",
+        "project": "wind",
+        "role": "Project Manager",
+        "roleKey": "PM",
+        "userType": "AGEL",
+        "email": "rawindpm19084442@adani.com",
+        "name": "RAWINDPM19084442",
+        "phone": "9190844426",
+        "ground": {
+          "profileKey": "wind-e2e",
+          "projectType": "WIND",
+          "cluster": "Gujarat",
+          "site": "Mandvi",
+          "workLocation": "WTG-Mandvi",
+          "workArea": "MP738",
+          "package": "Civil"
+        },
+        "wamApplied": true,
+        "wamDetail": {
+          "place": {
+            "cluster": "Gujarat",
+            "site": "Mandvi",
+            "workLocation": "WTG-Mandvi"
+          },
+          "changed": true
+        },
+        "createdAt": "2026-11-25T14:49:54.577Z"
+      },
+      "CROSS_CI": {
+        "key": "CROSS_CI",
+        "role": "Contractor Incharge",
+        "roleKey": "CI",
+        "userType": "VENDOR",
+        "email": "racrossci27765719@adani.com",
+        "name": "RACROSSCI27765719",
+        "phone": "9277657194",
+        "grounds": {
+          "solar": {
+            "profileKey": "solar-e2e",
+            "projectType": "SOLAR",
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "S05b",
+            "workArea": "BL03",
+            "package": "Civil"
+          },
+          "wind": {
+            "projectType": "WIND",
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "WTG-Khavda",
+            "workArea": "KH 52",
+            "package": "Civil"
+          }
+        },
+        "wamApplied": {
+          "solar": true,
+          "wind": true
+        },
+        "wamDetail": {
+          "solar": {
+            "place": {
+              "cluster": "Gujarat",
+              "site": "Khavda",
+              "workLocation": "S05b"
+            },
+            "changed": true
+          },
+          "wind": {
+            "place": {
+              "cluster": "Gujarat",
+              "site": "Khavda",
+              "workLocation": "WTG-Khavda"
+            },
+            "changed": true
+          }
+        },
+        "createdAt": "2026-11-25T17:04:42.238Z"
+      },
+      "CROSS_EE": {
+        "key": "CROSS_EE",
+        "role": "Execution Engineer",
+        "roleKey": "EE",
+        "userType": "AGEL",
+        "email": "racrossee33070244@adani.com",
+        "name": "RACROSSEE33070244",
+        "phone": "9330702445",
+        "grounds": {
+          "solar": {
+            "profileKey": "solar-e2e",
+            "projectType": "SOLAR",
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "S05b",
+            "workArea": "BL03",
+            "package": "Civil"
+          },
+          "wind": {
+            "profileKey": "wind-e2e",
+            "projectType": "WIND",
+            "cluster": "Gujarat",
+            "site": "Mandvi",
+            "workLocation": "WTG-Mandvi",
+            "workArea": "MP738",
+            "package": "Civil"
+          }
+        },
+        "wamApplied": {
+          "solar": true,
+          "wind": true
+        },
+        "wamDetail": {
+          "solar": {
+            "place": {
+              "cluster": "Gujarat",
+              "site": "Khavda",
+              "workLocation": "S05b"
+            },
+            "changed": true
+          },
+          "wind": {
+            "place": {
+              "cluster": "Gujarat",
+              "site": "Mandvi",
+              "workLocation": "WTG-Mandvi"
+            },
+            "changed": true
+          }
+        },
+        "createdAt": "2026-11-25T17:05:34.539Z"
+      },
+      "CROSS_QI": {
+        "key": "CROSS_QI",
+        "role": "Quality Inspector",
+        "roleKey": "QI",
+        "userType": "AGEL",
+        "email": "racrossqi37956054@adani.com",
+        "name": "RACROSSQI37956054",
+        "phone": "9379560547",
+        "grounds": {
+          "solar": {
+            "profileKey": "solar-e2e",
+            "projectType": "SOLAR",
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "S05b",
+            "workArea": "BL03",
+            "package": "Civil"
+          },
+          "wind": {
+            "profileKey": "wind-e2e",
+            "projectType": "WIND",
+            "cluster": "Gujarat",
+            "site": "Mandvi",
+            "workLocation": "WTG-Mandvi",
+            "workArea": "MP738",
+            "package": "Civil"
+          }
+        },
+        "wamApplied": {
+          "solar": true,
+          "wind": true
+        },
+        "wamDetail": {
+          "solar": {
+            "place": {
+              "cluster": "Gujarat",
+              "site": "Khavda",
+              "workLocation": "S05b"
+            },
+            "changed": true
+          },
+          "wind": {
+            "place": {
+              "cluster": "Gujarat",
+              "site": "Mandvi",
+              "workLocation": "WTG-Mandvi"
+            },
+            "changed": true
+          }
+        },
+        "createdAt": "2026-11-25T17:06:23.263Z"
       }
     },
     "test": {

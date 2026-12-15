@@ -1,0 +1,134 @@
+{
+  "TC-01-QI": {
+    "ncId": "f9f8c270-0911-4555-9731-2aac2b64ee96",
+    "ncCode": "NC-CR-MVG-WL-30112026-VRB-MVGWA1-ELE-41",
+    "currentStepIndex": 3,
+    "currentVersion": "V1",
+    "status": "done",
+    "steps": [
+      {
+        "actor": "CI",
+        "action": "respond"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "approve"
+      }
+    ],
+    "creator": "QI",
+    "workArea": "MVGWA1"
+  },
+  "TC-02-QI": {
+    "ncId": "65cacc77-0ccf-497a-8289-e9f8967b3571",
+    "ncCode": "NC-CR-MVG-WL-30112026-VRB-MVGWA1-ELE-46",
+    "currentStepIndex": 5,
+    "currentVersion": "V1",
+    "status": "done",
+    "steps": [
+      {
+        "actor": "CI",
+        "action": "respond"
+      },
+      {
+        "actor": "EE",
+        "action": "reject"
+      },
+      {
+        "actor": "CI",
+        "action": "resubmit"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "approve"
+      }
+    ],
+    "creator": "QI",
+    "workArea": "MVGWA1"
+  },
+  "TC-03-QI": {
+    "ncId": "831bce2a-561c-4e17-8743-506a57666a08",
+    "ncCode": "NC-CR-MVG-WL-30112026-VRB-MVGWA1-ELE-51",
+    "currentStepIndex": 6,
+    "currentVersion": "V1",
+    "status": "done",
+    "steps": [
+      {
+        "actor": "CI",
+        "action": "respond"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "reject"
+      },
+      {
+        "actor": "CI",
+        "action": "resubmit"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "approve"
+      }
+    ],
+    "creator": "QI",
+    "workArea": "MVGWA1"
+  },
+  "TC-04-QI": {
+    "ncId": "580171ec-fbdb-4ef7-a5e5-f2dd23e05dbb",
+    "ncCode": "NC-CR-MVG-WL-30112026-VRB-MVGWA1-ELE-56",
+    "currentStepIndex": 8,
+    "currentVersion": "V1",
+    "status": "done",
+    "steps": [
+      {
+        "actor": "CI",
+        "action": "respond"
+      },
+      {
+        "actor": "EE",
+        "action": "reject"
+      },
+      {
+        "actor": "CI",
+        "action": "resubmit"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "reject"
+      },
+      {
+        "actor": "CI",
+        "action": "resubmit"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "approve"
+      }
+    ],
+    "creator": "QI",
+    "workArea": "MVGWA1"
+  }
+}

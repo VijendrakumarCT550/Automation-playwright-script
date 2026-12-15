@@ -162,8 +162,8 @@ So record creation is its own stage and the behaviour specs create nothing:
 
 | file | raises | as | store |
 |---|---|---|---|
-| `42_reassign_rfi_records_setup.spec.js` | 7 RFIs | `CI_C` | `fixtures/reassign-records.json` |
-| `43_reassign_nc_records_setup.spec.js` | 3 NCs | `QI_D` | same file, separate `nc` sub-object |
+| `32_reassign_rfi_records_setup.spec.js` | 7 RFIs | `CI_C` | `fixtures/reassign-records.json` |
+| `33_reassign_nc_records_setup.spec.js` | 3 NCs | `QI_D` | same file, separate `nc` sub-object |
 
 Definitions and the store API live in `tests/utils/reassign-records.js`; a
 behaviour spec calls `claimRecord('rfi' | 'nc', key)` and gets a record or an
@@ -436,7 +436,7 @@ Evidence: `test-results/reassign-permissions/04-assignee-types-per-role.json`.
 
 ## 3b. Family E results — VERIFIED LIVE 2026-09-16
 
-`tests/specs/41_reassign_eligibility.spec.js`, 5/5 passed on pulse-qa against the
+`tests/specs/31_reassign_eligibility.spec.js`, 5/5 passed on pulse-qa against the
 18-member fleet. **Read-only**: it opens the modal, reads the list and closes
 without submitting, so it needs no ground and cannot strand a record.
 
@@ -557,7 +557,7 @@ on a row they just created at the top — are unaffected.
 
 ## 3d. Family R results — VERIFIED LIVE 2026-09-20
 
-`tests/specs/44_reassign_permissions.spec.js`, 5 tests, 56s on pulse-test,
+`tests/specs/34_reassign_permissions.spec.js`, 5 tests, 56s on pulse-test,
 read against the pool's `R_READ` record (`RFI-A-06c-BL07-CIV-32`). **Read-only**:
 every case opens the modal, reads it and closes without submitting.
 
@@ -684,7 +684,7 @@ NOT seen in the running session (1 rows) but PRESENT in a fresh one (7 rows)
 
 Two specs, both green on their first run, on pulse-test.
 
-### `46_reassign_handoff_integrity.spec.js` — 4 tests, 2.5 min
+### `35_reassign_handoff_integrity.spec.js` — 4 tests, 2.5 min
 
 | id | asserted | result |
 |---|---|---|
@@ -712,7 +712,7 @@ It picks a name and then closes, which is what a user actually does.
 **B1 counts the reassign controls AND the view controls.** Absence only means
 something once the page is known to have rendered rows at all.
 
-### `47_reassign_wam_snapshot.spec.js` — 3 tests, 1.9 min
+### `36_reassign_wam_snapshot.spec.js` — 3 tests, 1.9 min
 
 **THE RULE THE FEATURE EXISTS FOR (section 1.2 item 2) HOLDS.**
 
@@ -745,7 +745,7 @@ restore rehearsed, not appended to a passing file.
 
 ## 3g. The NC side — VERIFIED LIVE 2026-09-21
 
-`tests/specs/48_reassign_nc.spec.js`, 3 tests, 1.7 min on pulse-test, green on
+`tests/specs/37_reassign_nc.spec.js`, 3 tests, 1.7 min on pulse-test, green on
 its first run. A SEPARATE FILE with its own routes and pool records, per the
 standing rule that NC files never share code with RFI ones.
 
@@ -788,7 +788,7 @@ actionable control exists on the record's own page, not merely a row in a list.
 
 ## 3h. S3 — the demap hazard — VERIFIED LIVE 2026-09-21, AND IT IS NOT A HAZARD
 
-`tests/specs/49_reassign_demap_hazard.spec.js`, 4 tests, 2.6 min on pulse-test.
+`tests/specs/38_reassign_demap_hazard.spec.js`, 4 tests, 2.6 min on pulse-test.
 **Demapping a work area does NOT strand the records it was carrying.**
 
 This is the scenario the existing WAM demapping specs do not reach:
@@ -840,12 +840,12 @@ none of the passing 40–49 changed:
 
 | Spec | Cases | Result |
 |---|---|---|
-| `50_reassign_future_past_actor` | **H2** future QI, **H3** past CI | 2/2, 15.1 min |
-| `51_reassign_content_and_linked_nc` | **I2** content, **I4** linked NC | 2/2, 12.9 min |
-| `52_reassign_closed_nc` | **B2** closed NC | 2/2, 4.2 min (2nd run) |
+| `39_reassign_future_past_actor` | **H2** future QI, **H3** past CI | 2/2, 15.1 min |
+| `40_reassign_content_and_linked_nc` | **I2** content, **I4** linked NC | 2/2, 12.9 min |
+| `41_reassign_closed_nc` | **B2** closed NC | 2/2, 4.2 min (2nd run) |
 | `53_reassign_capability_more` | **C4a** CI_D, **C4b** CI_E, **C6** EE_B | 3/3, 18.7 min |
-| `54_reassign_snapshot_ee_qi` | **S5** S1/S2/S4 for EE + QI | 3/3, 5.7 min (2nd run) |
-| `55_reassign_demap_user_everywhere` | record's **own** CI demapped everywhere | 4/4, 9.7 min |
+| `42_reassign_snapshot_ee_qi` | **S5** S1/S2/S4 for EE + QI | 3/3, 5.7 min (2nd run) |
+| `43_reassign_demap_user_everywhere` | record's **own** CI demapped everywhere | 4/4, 9.7 min |
 
 **What each proved:**
 - **H2:** QI reassigned while the RFI was with the EE (`CIV-60`). It was absent
@@ -966,7 +966,7 @@ for the icon; capture CI's page-1 edit as an unmapped user. Artefacts under
 `test-results/`, the way
 `00_inspect_rfi_linked_nc_panel.spec.js` did it.
 
-**Phase 1 — the fleet.** `tests/specs/40_reassign_fleet_setup.spec.js`, defined
+**Phase 1 — the fleet.** `tests/specs/30_reassign_fleet_setup.spec.js`, defined
 in `tests/utils/reassign-fleet.js`, recorded in
 `tests/fixtures/reassign-fleet.json` **keyed per deployment**. Idempotent:
 members already recorded are skipped, and `REASSIGN_FLEET_REMAP=<keys>` re-applies

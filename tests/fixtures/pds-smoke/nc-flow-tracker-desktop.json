@@ -1,0 +1,662 @@
+{
+  "TC-01-PM": {
+    "ncId": "5f6fb941-a08c-430d-b4e6-8ca2feb994cb",
+    "ncCode": "NC-PDS-Smoke-WL-14122026-NKX-PDSWA1-CIV-44",
+    "currentStepIndex": 3,
+    "currentVersion": "V1",
+    "status": "done",
+    "steps": [
+      {
+        "actor": "CI",
+        "action": "respond"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "approve"
+      }
+    ],
+    "creator": "PM",
+    "workArea": "PDSWA1"
+  },
+  "TC-02-PM": {
+    "ncId": "ed885ad9-1b04-4d2d-bb2d-7a715d4ef6fd",
+    "ncCode": "NC-PDS-Smoke-WL-14122026-NKX-PDSWA1-CIV-45",
+    "currentStepIndex": 5,
+    "currentVersion": "V1",
+    "status": "done",
+    "steps": [
+      {
+        "actor": "CI",
+        "action": "respond"
+      },
+      {
+        "actor": "EE",
+        "action": "reject"
+      },
+      {
+        "actor": "CI",
+        "action": "resubmit"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "approve"
+      }
+    ],
+    "creator": "PM",
+    "workArea": "PDSWA1"
+  },
+  "TC-03-PM": {
+    "ncId": "6e4ed701-dc77-4a58-976a-89cdf3c194d2",
+    "ncCode": "NC-PDS-Smoke-WL-14122026-NKX-PDSWA1-CIV-46",
+    "currentStepIndex": 6,
+    "currentVersion": "V1",
+    "status": "done",
+    "steps": [
+      {
+        "actor": "CI",
+        "action": "respond"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "reject"
+      },
+      {
+        "actor": "CI",
+        "action": "resubmit"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "approve"
+      }
+    ],
+    "creator": "PM",
+    "workArea": "PDSWA1"
+  },
+  "TC-04-PM": {
+    "ncId": "6dd025b5-ca60-4449-b65f-f96785bfbce9",
+    "ncCode": "NC-PDS-Smoke-WL-14122026-NKX-PDSWA1-CIV-47",
+    "currentStepIndex": 8,
+    "currentVersion": "V1",
+    "status": "done",
+    "steps": [
+      {
+        "actor": "CI",
+        "action": "respond"
+      },
+      {
+        "actor": "EE",
+        "action": "reject"
+      },
+      {
+        "actor": "CI",
+        "action": "resubmit"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "reject"
+      },
+      {
+        "actor": "CI",
+        "action": "resubmit"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "approve"
+      }
+    ],
+    "creator": "PM",
+    "workArea": "PDSWA1"
+  },
+  "TC-01-EL": {
+    "ncId": "95722bf6-2a42-4b2c-ac30-779be043ded5",
+    "ncCode": "NC-PDS-Smoke-WL-14122026-NKX-PDSWA1-CIV-48",
+    "currentStepIndex": 3,
+    "currentVersion": "V1",
+    "status": "done",
+    "steps": [
+      {
+        "actor": "CI",
+        "action": "respond"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "approve"
+      }
+    ],
+    "creator": "EL",
+    "workArea": "PDSWA1"
+  },
+  "TC-02-EL": {
+    "ncId": "a938c824-ad2f-442c-9285-12d2709b6714",
+    "ncCode": "NC-PDS-Smoke-WL-14122026-NKX-PDSWA1-CIV-49",
+    "currentStepIndex": 5,
+    "currentVersion": "V1",
+    "status": "done",
+    "steps": [
+      {
+        "actor": "CI",
+        "action": "respond"
+      },
+      {
+        "actor": "EE",
+        "action": "reject"
+      },
+      {
+        "actor": "CI",
+        "action": "resubmit"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "approve"
+      }
+    ],
+    "creator": "EL",
+    "workArea": "PDSWA1"
+  },
+  "TC-03-EL": {
+    "ncId": "170e9abd-8627-48f1-8b4d-bdec9f8c2605",
+    "ncCode": "NC-PDS-Smoke-WL-14122026-NKX-PDSWA1-CIV-50",
+    "currentStepIndex": 6,
+    "currentVersion": "V1",
+    "status": "done",
+    "steps": [
+      {
+        "actor": "CI",
+        "action": "respond"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "reject"
+      },
+      {
+        "actor": "CI",
+        "action": "resubmit"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "approve"
+      }
+    ],
+    "creator": "EL",
+    "workArea": "PDSWA1"
+  },
+  "TC-04-EL": {
+    "ncId": "1f8ce7fe-0f6c-45a6-b47a-34c3d35b9d3b",
+    "ncCode": "NC-PDS-Smoke-WL-14122026-NKX-PDSWA1-CIV-51",
+    "currentStepIndex": 8,
+    "currentVersion": "V1",
+    "status": "done",
+    "steps": [
+      {
+        "actor": "CI",
+        "action": "respond"
+      },
+      {
+        "actor": "EE",
+        "action": "reject"
+      },
+      {
+        "actor": "CI",
+        "action": "resubmit"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "reject"
+      },
+      {
+        "actor": "CI",
+        "action": "resubmit"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "approve"
+      }
+    ],
+    "creator": "EL",
+    "workArea": "PDSWA1"
+  },
+  "TC-01-QL": {
+    "ncId": "31a86784-864c-4b3a-b139-940419bea955",
+    "ncCode": "NC-PDS-Smoke-WL-14122026-NKX-PDSWA1-CIV-52",
+    "currentStepIndex": 3,
+    "currentVersion": "V1",
+    "status": "done",
+    "steps": [
+      {
+        "actor": "CI",
+        "action": "respond"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "approve"
+      }
+    ],
+    "creator": "QL",
+    "workArea": "PDSWA1"
+  },
+  "TC-02-QL": {
+    "ncId": "803b7f15-e63e-4137-b5cd-eaacd5b1bf48",
+    "ncCode": "NC-PDS-Smoke-WL-14122026-NKX-PDSWA1-CIV-53",
+    "currentStepIndex": 5,
+    "currentVersion": "V1",
+    "status": "done",
+    "steps": [
+      {
+        "actor": "CI",
+        "action": "respond"
+      },
+      {
+        "actor": "EE",
+        "action": "reject"
+      },
+      {
+        "actor": "CI",
+        "action": "resubmit"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "approve"
+      }
+    ],
+    "creator": "QL",
+    "workArea": "PDSWA1"
+  },
+  "TC-03-QL": {
+    "ncId": "4d63889f-90b1-4f0e-81c3-a4bab73f3037",
+    "ncCode": "NC-PDS-Smoke-WL-14122026-NKX-PDSWA1-CIV-54",
+    "currentStepIndex": 6,
+    "currentVersion": "V1",
+    "status": "done",
+    "steps": [
+      {
+        "actor": "CI",
+        "action": "respond"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "reject"
+      },
+      {
+        "actor": "CI",
+        "action": "resubmit"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "approve"
+      }
+    ],
+    "creator": "QL",
+    "workArea": "PDSWA1"
+  },
+  "TC-04-QL": {
+    "ncId": "876038ab-0bdd-4ab5-80f5-b65d7cb8273d",
+    "ncCode": "NC-PDS-Smoke-WL-14122026-NKX-PDSWA1-CIV-55",
+    "currentStepIndex": 8,
+    "currentVersion": "V1",
+    "status": "done",
+    "steps": [
+      {
+        "actor": "CI",
+        "action": "respond"
+      },
+      {
+        "actor": "EE",
+        "action": "reject"
+      },
+      {
+        "actor": "CI",
+        "action": "resubmit"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "reject"
+      },
+      {
+        "actor": "CI",
+        "action": "resubmit"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "approve"
+      }
+    ],
+    "creator": "QL",
+    "workArea": "PDSWA1"
+  },
+  "TC-01-EE": {
+    "ncId": "55536f91-c07d-4a9c-bfca-6cbc0dd4d295",
+    "ncCode": "NC-PDS-Smoke-WL-14122026-NKX-PDSWA1-CIV-56",
+    "currentStepIndex": 3,
+    "currentVersion": "V1",
+    "status": "done",
+    "steps": [
+      {
+        "actor": "CI",
+        "action": "respond"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "approve"
+      }
+    ],
+    "creator": "EE",
+    "workArea": "PDSWA1"
+  },
+  "TC-02-EE": {
+    "ncId": "23615ec0-21ac-4b5b-a4ac-28ee1e516c14",
+    "ncCode": "NC-PDS-Smoke-WL-14122026-NKX-PDSWA1-CIV-57",
+    "currentStepIndex": 5,
+    "currentVersion": "V1",
+    "status": "done",
+    "steps": [
+      {
+        "actor": "CI",
+        "action": "respond"
+      },
+      {
+        "actor": "EE",
+        "action": "reject"
+      },
+      {
+        "actor": "CI",
+        "action": "resubmit"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "approve"
+      }
+    ],
+    "creator": "EE",
+    "workArea": "PDSWA1"
+  },
+  "TC-03-EE": {
+    "ncId": "2d50cb7f-1c7a-4632-9aad-3d4a50c7d03a",
+    "ncCode": "NC-PDS-Smoke-WL-14122026-NKX-PDSWA1-CIV-58",
+    "currentStepIndex": 6,
+    "currentVersion": "V1",
+    "status": "done",
+    "steps": [
+      {
+        "actor": "CI",
+        "action": "respond"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "reject"
+      },
+      {
+        "actor": "CI",
+        "action": "resubmit"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "approve"
+      }
+    ],
+    "creator": "EE",
+    "workArea": "PDSWA1"
+  },
+  "TC-04-EE": {
+    "ncId": "5c69d9ac-ccf6-4e87-8917-1af41a260320",
+    "ncCode": "NC-PDS-Smoke-WL-14122026-NKX-PDSWA1-CIV-59",
+    "currentStepIndex": 8,
+    "currentVersion": "V1",
+    "status": "done",
+    "steps": [
+      {
+        "actor": "CI",
+        "action": "respond"
+      },
+      {
+        "actor": "EE",
+        "action": "reject"
+      },
+      {
+        "actor": "CI",
+        "action": "resubmit"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "reject"
+      },
+      {
+        "actor": "CI",
+        "action": "resubmit"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "approve"
+      }
+    ],
+    "creator": "EE",
+    "workArea": "PDSWA1"
+  },
+  "TC-01-QI": {
+    "ncId": "b85726ab-e0a6-4530-a815-7e5201725c71",
+    "ncCode": "NC-PDS-Smoke-WL-14122026-NKX-PDSWA1-CIV-60",
+    "currentStepIndex": 3,
+    "currentVersion": "V1",
+    "status": "done",
+    "steps": [
+      {
+        "actor": "CI",
+        "action": "respond"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "approve"
+      }
+    ],
+    "creator": "QI",
+    "workArea": "PDSWA1"
+  },
+  "TC-02-QI": {
+    "ncId": "42368914-088a-4a73-bf6a-91986bcc4ea2",
+    "ncCode": "NC-PDS-Smoke-WL-14122026-NKX-PDSWA1-CIV-61",
+    "currentStepIndex": 5,
+    "currentVersion": "V1",
+    "status": "done",
+    "steps": [
+      {
+        "actor": "CI",
+        "action": "respond"
+      },
+      {
+        "actor": "EE",
+        "action": "reject"
+      },
+      {
+        "actor": "CI",
+        "action": "resubmit"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "approve"
+      }
+    ],
+    "creator": "QI",
+    "workArea": "PDSWA1"
+  },
+  "TC-03-QI": {
+    "ncId": "234f217f-8aa2-40f2-8f2e-329531d94add",
+    "ncCode": "NC-PDS-Smoke-WL-14122026-NKX-PDSWA1-CIV-62",
+    "currentStepIndex": 6,
+    "currentVersion": "V1",
+    "status": "done",
+    "steps": [
+      {
+        "actor": "CI",
+        "action": "respond"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "reject"
+      },
+      {
+        "actor": "CI",
+        "action": "resubmit"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "approve"
+      }
+    ],
+    "creator": "QI",
+    "workArea": "PDSWA1"
+  },
+  "TC-04-QI": {
+    "ncId": "238dcfc5-d461-4e6f-825d-f4e3527f2ef1",
+    "ncCode": "NC-PDS-Smoke-WL-14122026-NKX-PDSWA1-CIV-63",
+    "currentStepIndex": 8,
+    "currentVersion": "V1",
+    "status": "done",
+    "steps": [
+      {
+        "actor": "CI",
+        "action": "respond"
+      },
+      {
+        "actor": "EE",
+        "action": "reject"
+      },
+      {
+        "actor": "CI",
+        "action": "resubmit"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "reject"
+      },
+      {
+        "actor": "CI",
+        "action": "resubmit"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "approve"
+      }
+    ],
+    "creator": "QI",
+    "workArea": "PDSWA1"
+  }
+}

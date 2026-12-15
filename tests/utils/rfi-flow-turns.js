@@ -3,7 +3,7 @@ const path = require("path");
 const { expect } = require("@playwright/test");
 const {
   loadTracker, getPendingStepsForActor, setRfiId, setRfiCode, advanceStep,
-  markFailed, getLastRejectPage, getLastRejectStep,
+  markFailed, recordCheck, getLastRejectPage, getLastRejectStep,
 } = require("./tracker-utils");
 const { openFromPendingWithMe } = require("./rfi-nav");
 const { loginAsRole } = require("./helpers");
@@ -115,7 +115,180 @@ const RFI_DATA = {
   inspectionChecklist:  'Micro Pile Checklist',
 };
 
-async function createNewRfi(page) {
+// ---------------------------------------------------------------------------
+// IMAGES PER CHECKLIST QUESTION, BY VERSION (app owner, 2026-11-02)
+// ---------------------------------------------------------------------------
+// RFI checklist photos are optional, but the flow now exercises them - add,
+// carry, REMOVE - and checks the reviewers see exactly what the CI left. For
+// TC-n, version v = k + 1 (k = resubmits done):
+//   * V1 (create): 1 image on question q(0) = n (TC-01 -> Q1, TC-07 -> Q7);
+//   * each resubmit: v images on the NEXT question q(k) = q(k-1) + 1;
+//   * from V3 on, the CI also removes ALL images from q(k-2), so at most two
+//     questions ever hold images: q(k) with v and q(k-1) with v - 1;
+//   * questions wrap back to Q1 past the last (Q read live - 16 on the Micro
+//     Pile Checklist; at least 3 are needed so the two never meet);
+//   * EE and QI must see exactly those counts and none on any other question -
+//     proving the new images reached them and the removed ones are gone.
+// Image count follows the VERSION, not the question number, to keep runs short.
+// k is read from the tracker's own steps, so nothing extra is stored. Measured
+// in tests/specs/inspection/00_inspect_rfi_question_attachments.
+function tcNumber(tcId) {
+  const m = String(tcId || '').match(/(\d+)\s*$/);
+  return m ? Number(m[1]) : null;
+}
+
+function resubmitsDone(tc) {
+  return tc.steps.slice(0, tc.currentStepIndex).filter((s) => s.action === 'resubmit').length;
+}
+
+function questionFor(n, k, total) {
+  return ((n - 1 + k) % total) + 1;
+}
+
+// What every question should hold after round k (V = k + 1).
+function expectedImages(n, k, total) {
+  const counts = new Array(total).fill(0);
+  counts[questionFor(n, k, total) - 1] = k + 1;
+  if (k >= 1) counts[questionFor(n, k - 1, total) - 1] = k;
+  return counts;
+}
+
+// A checklist data check that fails is a named negative scenario, not a
+// generic error: the thrown error carries the tag (-> tracker failureScenario)
+// and every wrong question with expected vs actual (-> tracker failureDetail).
+// The three tags:
+//   CHECKLIST_ANSWER_MISMATCH       an answer is wrong, missing or under another question
+//   CHECKLIST_IMAGE_MISMATCH        a question holds the wrong number of photos
+//   RESUBMIT_LOST_PREVIOUS_ANSWERS  the resubmit form did not keep the previous version's answers
+function checklistMismatches(expected, actual) {
+  const out = [];
+  for (let i = 0; i < Math.max(expected.length, actual.length); i += 1) {
+    if (expected[i] !== actual[i]) out.push({ q: i + 1, expected: expected[i] ?? null, actual: actual[i] ?? null });
+  }
+  return out;
+}
+
+function assertChecklist(scenario, expected, actual, { tcId, who, version, what }) {
+  const mismatches = checklistMismatches(expected, actual);
+  if (!mismatches.length) return;
+  const shown = mismatches.slice(0, 5).map((m) => `Q${m.q}: expected ${JSON.stringify(m.expected)}, got ${JSON.stringify(m.actual)}`).join('; ');
+  const err = new Error(`${scenario}: ${tcId} ${who} V${version} ${what} - ${mismatches.length} question(s) wrong: ${shown}${mismatches.length > 5 ? ' ...' : ''}`);
+  err.negativeScenario = scenario;
+  err.checkDetail = { who, version, what, mismatches };
+  throw err;
+}
+
+function describeCounts(counts) {
+  return counts.map((c, i) => (c ? `Q${i + 1}:${c}` : null)).filter(Boolean).join(' ') || 'no images';
+}
+
+// CI side, round k: clear q(k-2) (from V3), then put k + 1 images on q(k).
+async function placeRoundImages(checklist, tcId, n, k) {
+  const total = (await checklist.checklistImageCounts()).length;
+  expect(total, `${tcId}: the checklist needs at least 3 questions with "Use Camera" boxes`).toBeGreaterThanOrEqual(3);
+  if (k >= 2) {
+    const old = questionFor(n, k - 2, total);
+    const before = await checklist.checklistImageCounts();
+    await checklist.removePhotosFromQuestion(old);
+    const want = [...before]; want[old - 1] = 0;
+    assertChecklist('CHECKLIST_IMAGE_MISMATCH', want, await checklist.checklistImageCounts(), { tcId, who: 'CI', version: k + 1, what: `photos after clearing V${k - 1}'s from Q${old}` });
+  }
+  const q = questionFor(n, k, total);
+  const beforeAttach = await checklist.checklistImageCounts();
+  await checklist.attachPhotosToQuestion(q, k + 1);
+  const wantAttach = [...beforeAttach]; wantAttach[q - 1] = k + 1;
+  assertChecklist('CHECKLIST_IMAGE_MISMATCH', wantAttach, await checklist.checklistImageCounts(), { tcId, who: 'CI', version: k + 1, what: `photos after attaching ${k + 1} on Q${q}` });
+  const now = await checklist.checklistImageCounts();
+  assertChecklist('CHECKLIST_IMAGE_MISMATCH', expectedImages(n, k, total), now, { tcId, who: 'CI', version: k + 1, what: 'photos per question on the form' });
+  recordCheck(loadTracker(), tcId, { who: 'CI', version: k + 1, check: 'images on the form', result: describeCounts(now) });
+  console.log(`  ${tcId} V${k + 1}: ${describeCounts(now)} of ${total} questions${k >= 2 ? ` (cleared Q${questionFor(n, k - 2, total)})` : ''}`);
+}
+
+// Reviewer side: exactly the round's counts, none anywhere else.
+async function assertRoundImages(review, tcId, tc, who) {
+  const n = tcNumber(tcId);
+  if (!n) return;
+  const k = resubmitsDone(tc);
+  await review.goToChecklistPage().catch(() => {});
+  await review.expandAllChecklist().catch(() => {});
+  const total = k === 0 ? 1 : (2 * k) + 1; // V1: 1 image; later k + (k + 1)
+  let counts = await review.checklistImageCounts();
+  for (let t = 0; t < 10 && counts.reduce((a, b) => a + b, 0) < total; t += 1) {
+    await review.page.waitForTimeout(1000); // thumbnails load after the list
+    counts = await review.checklistImageCounts();
+  }
+  const expected = expectedImages(n, k, counts.length);
+  assertChecklist('CHECKLIST_IMAGE_MISMATCH', expected, counts, { tcId, who, version: k + 1, what: 'photos per question' });
+  recordCheck(loadTracker(), tcId, { who, version: k + 1, check: 'images per question', result: describeCounts(counts) });
+}
+
+// ---------------------------------------------------------------------------
+// ANSWERS per question (app owner, 2026-11-03): on a resubmit the CI changes
+// only SOME answers; the changed ones must reach the EE / QI as changed, every
+// other one as it was, and none under another question. For TC-n, round k:
+//   * V1: question i is answered "OK - as per standard i" (fillAllObservations);
+//   * each resubmit r: the CI first checks the form still holds round r-1's
+//     answers, then clears + rewrites ONLY two questions - the round's image
+//     question q(r) and the one half the checklist further on - as
+//     "Updated in V<r+1> - TC-0n - Q<i>";
+//   * the EE and QI read every answer and must see exactly that.
+function changedQuestions(n, r, total) {
+  const q = questionFor(n, r, total);
+  return [...new Set([q, ((q - 1 + Math.floor(total / 2)) % total) + 1])];
+}
+
+function expectedAnswers(n, k, total) {
+  const answers = Array.from({ length: total }, (_, i) => `OK - as per standard ${i + 1}`);
+  for (let r = 1; r <= k; r += 1) {
+    for (const q of changedQuestions(n, r, total)) answers[q - 1] = `Updated in V${r + 1} - TC-${String(n).padStart(2, '0')} - Q${q}`;
+  }
+  return answers;
+}
+
+function describeChanged(answers) {
+  return answers.map((a, i) => (a.startsWith('Updated') ? `Q${i + 1}` : null)).filter(Boolean).join(' ') || 'none changed';
+}
+
+// CI side, resubmit round k: prove the previous answers are still there,
+// change only this round's questions, prove the form now holds exactly that.
+async function placeRoundAnswers(checklist, tcId, n, k) {
+  const before = await checklist.readObservationInputs();
+  const total = before.length;
+  assertChecklist('RESUBMIT_LOST_PREVIOUS_ANSWERS', expectedAnswers(n, k - 1, total), before, { tcId, who: 'CI', version: k + 1, what: `resubmit form vs V${k}'s answers` });
+  const expected = expectedAnswers(n, k, total);
+  for (const q of changedQuestions(n, k, total)) await checklist.setObservation(q, expected[q - 1]);
+  assertChecklist('CHECKLIST_ANSWER_MISMATCH', expected, await checklist.readObservationInputs(), { tcId, who: 'CI', version: k + 1, what: 'answers on the form' });
+  recordCheck(loadTracker(), tcId, { who: 'CI', version: k + 1, check: 'answers on the form', result: `${total}/${total} as expected; kept V${k}'s, changed ${changedQuestions(n, k, total).map((q) => `Q${q}`).join(' ')}` });
+  console.log(`  ${tcId} V${k + 1}: answers changed this round: ${changedQuestions(n, k, total).map((q) => `Q${q}`).join(' ')} (all changed so far: ${describeChanged(expected)})`);
+}
+
+// Reviewer side: every answer exactly as the CI left it for this version.
+async function assertRoundAnswers(review, tcId, tc, who) {
+  const n = tcNumber(tcId);
+  if (!n) return;
+  const k = resubmitsDone(tc);
+  await review.goToChecklistPage().catch(() => {});
+  await review.expandAllChecklist().catch(() => {});
+  const shown = await review.getAllObservationValues();
+  const expected = expectedAnswers(n, k, shown.length);
+  if (!shown.length) assertChecklist('CHECKLIST_ANSWER_MISMATCH', expected.length ? expected : ['(answers)'], [], { tcId, who, version: k + 1, what: 'answers per question (none shown)' });
+  assertChecklist('CHECKLIST_ANSWER_MISMATCH', expected, shown, { tcId, who, version: k + 1, what: 'answers per question' });
+  recordCheck(loadTracker(), tcId, { who, version: k + 1, check: 'answers per question', result: `${shown.length}/${shown.length} as expected; changed so far: ${describeChanged(expected)}` });
+}
+
+// NEW ASSIGNMENT MODEL (2026-11-02): the CI picks the EE and QI on the create
+// form. On an environment with an `rfi` block in tests/fixtures/pulse-create-data.json
+// (a new-model env) they are the flow's own EE and QI from .env (EE_NAME /
+// QI_NAME), so every TC goes to the users loginAsRole('EE' / 'QI') logs in.
+// Old-model forms show no pickers and the data carries none.
+function rfiDataForThisEnv() {
+  const { createData, envAssignees } = require('./create-data');
+  return (createData() || {}).rfi ? { ...RFI_DATA, assignees: envAssignees(['EE', 'QI']) } : RFI_DATA;
+}
+
+// `images` (optional, e.g. { 2: 1, 5: 2 }): photos per question for an
+// untracked caller (23 v2). Tracked TCs use the image rule instead.
+async function createNewRfi(page, tcId = null, { images = null } = {}) {
   // Reset to a clean My Tasks state, cancelling any auto-resumed draft from
   // a previous TC's iteration (same defensive pattern as 03_rfi_bulk_create.spec.js).
   for (let attempt = 0; attempt < 5; attempt++) {
@@ -134,11 +307,19 @@ async function createNewRfi(page) {
   await myTasks.clickCreateRFI();
 
   const rfiCreate = new RFICreatePage(page);
-  await rfiCreate.fillForm(RFI_DATA);
+  await rfiCreate.fillForm(rfiDataForThisEnv());
   await rfiCreate.clickProceed();
 
   const checklist = new RFIChecklistPage(page);
   await checklist.fillAllObservations('OK - as per standard', true);
+  // Optional, so spec 23's createNewRfi(page) is unchanged: images per question.
+  if (tcNumber(tcId)) await placeRoundImages(checklist, tcId, tcNumber(tcId), 0);
+  for (const [q, count] of Object.entries(images || {})) {
+    const before = await checklist.checklistImageCounts();
+    await checklist.attachPhotosToQuestion(Number(q), count);
+    const want = [...before]; want[Number(q) - 1] = count;
+    assertChecklist('CHECKLIST_IMAGE_MISMATCH', want, await checklist.checklistImageCounts(), { tcId: tcId || 'create', who: 'CI', version: 1, what: `photos after attaching ${count} on Q${q}` });
+  }
   await checklist.submitRFI();
 
   const match = page.url().match(/rfi\/([a-f0-9-]+)\/view/i);
@@ -157,7 +338,7 @@ async function createNewRfi(page) {
 // known: backfillRfiCodes (below) fills it in right after every
 // create/resubmit in this same CI session, before this is ever called for
 // a later resubmit.
-async function resubmitRfi(page, rfiCode, lastRejectPage, context) {
+async function resubmitRfi(page, rfiCode, lastRejectPage, context, images = null) {
   await openFromPendingWithMe(page, rfiCode, context);
 
   // That eye icon always lands on the read-only /view page, even for a row
@@ -183,7 +364,11 @@ async function resubmitRfi(page, rfiCode, lastRejectPage, context) {
   await rfiCreate.clickProceed();
 
   const checklist = new RFIChecklistPage(page);
-  await checklist.fillAllObservations('OK - as per standard', true);
+  // A tracked TC changes only a few answers (see placeRoundAnswers); any
+  // other caller refills every answer, as before.
+  if (images) await placeRoundAnswers(checklist, images.tcId, images.n, images.k);
+  else await checklist.fillAllObservations('OK - as per standard', true);
+  if (images) await placeRoundImages(checklist, images.tcId, images.n, images.k);
   await checklist.submitRFI();
 
   // Resubmitting creates a NEW CHILD RECORD with its OWN id — the original
@@ -243,7 +428,7 @@ function describeStep(actor, step) {
 // never masks the real error being reported.
 async function failureContext(actor, step, err, page, tcId) {
   const evidence = await captureFailureEvidence(page, tcId, describeStep(actor, step));
-  return { stage: describeStep(actor, step), scenario: err.negativeScenario || null, ...evidence };
+  return { stage: describeStep(actor, step), scenario: err.negativeScenario || null, detail: err.checkDetail || null, ...evidence };
 }
 
 // Processes every TC currently pending for CI (create OR resubmit) exactly
@@ -259,7 +444,7 @@ async function runCITurn(page) {
     try {
       await withRetry(async () => {
         if (!tc.rfiId) {
-          const rfiId = await withLoginRetryOnStaleWorkSection(page, "CI", () => createNewRfi(page));
+          const rfiId = await withLoginRetryOnStaleWorkSection(page, "CI", () => createNewRfi(page, tcId));
           setRfiId(loadTracker(), tcId, rfiId);
           pendingCodeBackfill.push({ tcId, rfiId, isResubmit: false });
           return;
@@ -273,7 +458,8 @@ async function runCITurn(page) {
           // resubmittable/visible to CI".
           const context = `CI resubmit after ${lastReject?.actor ?? '?'} ${lastReject?.page ?? '?'} reject`;
           const { newRfiId } = await withLoginRetryOnStaleWorkSection(
-            page, "CI", () => resubmitRfi(page, tc.rfiCode, lastReject?.page ?? null, context)
+            page, "CI", () => resubmitRfi(page, tc.rfiCode, lastReject?.page ?? null, context,
+              tcNumber(tcId) ? { tcId, n: tcNumber(tcId), k: resubmitsDone(tc) + 1 } : null)
           );
           advanceStep(loadTracker(), tcId, { newRfiId, newRfiCode: null });
           pendingCodeBackfill.push({ tcId, rfiId: newRfiId, isResubmit: true });
@@ -302,6 +488,8 @@ async function runEETurn(page) {
         await openFromPendingWithMe(page, tc.rfiCode, `EE review (${describeStep("EE", step)})`);
         const review = new RFIReviewPage(page);
         await review.expandAllChecklist();
+        await assertRoundImages(review, tcId, tc, "EE");
+        await assertRoundAnswers(review, tcId, tc, "EE");
 
         if (step.action === "approve") {
           await review.approve();
@@ -337,6 +525,8 @@ async function runQITurn(page) {
         await openFromPendingWithMe(page, tc.rfiCode, `QI review (${describeStep("QI", step)})`);
         const review = new RFIReviewPage(page);
         await review.expandAllChecklist();
+        await assertRoundImages(review, tcId, tc, "QI");
+        await assertRoundAnswers(review, tcId, tc, "QI");
 
         if (step.action === "approve") {
           await review.approve();
@@ -364,4 +554,5 @@ async function runQITurn(page) {
 module.exports = {
   RFI_DATA, createNewRfi, resubmitRfi, backfillRfiCodes,
   runCITurn, runEETurn, runQITurn, withLoginRetryOnStaleWorkSection,
+  assertChecklist,
 };

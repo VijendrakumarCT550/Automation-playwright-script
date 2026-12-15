@@ -91,7 +91,8 @@ async function adminFreshLogin(browser, contextOptions = {}) {
 
   const login = new LoginPage(page);
   await login.goto();
-  await login.login(process.env.ADMIN_EMAIL, process.env.ADMIN_PASSWORD);
+  const admin = adminCredentials();
+  await login.login(admin.email, admin.password);
 
   const dashboard = new DashboardPage(page);
   await dashboard.waitForContentOnly();
@@ -104,15 +105,43 @@ async function adminFreshLogin(browser, contextOptions = {}) {
 // (tests/integration/IN1x_*) can now point CI_/EE_/QI_EMAIL at the DRS
 // project's users for the length of one spec, which a copy taken when this
 // file first loaded could never see.
+//
+// CI / EE / QI always come from .env - on the new assignment model too (app
+// owner, 2026-11-02: the CR batch's users are set there, the old ones commented
+// out). Admin and the hierarchy roles of spec 31 v2 come from `roleUsers` in
+// tests/fixtures/pulse-create-data.json on an environment that names them.
+function newModelUser(map, role) {
+  // Lazy: create-data -> rfi-dependency-flow -> this file.
+  const { createData, resolveUser } = require('./create-data');
+  const ref = ((createData() || {})[map] || {})[role];
+  return ref ? resolveUser(ref) : null;
+}
+const newModelRoleUser = (role) => newModelUser('roleUsers', role);
 const roleCredentials = (role) => ({
   get email() { return process.env[`${role}_EMAIL`]; },
   get password() { return process.env[`${role}_PASSWORD`]; },
 });
+
+// The Admin login: roleUsers.ADMIN on a new-model environment, else .env.
+function adminCredentials() {
+  const user = newModelRoleUser('ADMIN');
+  return user
+    ? { email: user.email, password: process.env.BULK_USER_DEFAULT_PASSWORD }
+    : { email: process.env.ADMIN_EMAIL, password: process.env.ADMIN_PASSWORD };
+}
 const ROLE_CREDENTIALS = {
   CI: roleCredentials('CI'),
   EE: roleCredentials('EE'),
   QI: roleCredentials('QI'),
 };
+
+// { email, password } for CI / EE / QI as loginAsRole would use them - for a
+// spec that drives LoginPage itself (01 v2, 02 v2) instead of loginAsRole.
+function roleCredentialsFor(role) {
+  const creds = ROLE_CREDENTIALS[role];
+  if (!creds) throw new Error(`Unknown role: ${role}`);
+  return { email: creds.email, password: creds.password };
+}
 
 // Same shape as adminFreshLogin, but for CI/EE/QI — its own independent
 // context/page, logged in once, landed on My Tasks. Built for the
@@ -125,13 +154,14 @@ const ROLE_CREDENTIALS = {
 // live) — otherwise a long-idle EE/QI session would need a keep-alive
 // heartbeat while waiting its turn, which this does NOT implement.
 // Caller is responsible for closing the returned context when done.
-async function loginFreshRoleSession(browser, role) {
+async function loginFreshRoleSession(browser, role, contextOptions = {}) {
   const creds = ROLE_CREDENTIALS[role];
   if (!creds) throw new Error(`Unknown role: ${role}`);
 
   const context = await browser.newContext({
     permissions: ['geolocation', 'camera'],
     geolocation: { latitude: 23.0225, longitude: 72.5714 },
+    ...contextOptions,
   });
 
   // If anything below throws (a slow/broken login), close the context THIS
@@ -325,6 +355,27 @@ async function loginAsFlowUser(page, email, password, { navigateToMyTasks = true
   await login.goto();
   await login.login(email, password);
 
+  // A user with NO Pulse role mapped anywhere (e.g. demapped from their only
+  // WAM place) lands on /unauthorized-users ("You do not have access to this
+  // application..."), not the dashboard. Without this check, waitForLoad()
+  // below waits its full 10-minute timeout for content that will never
+  // appear — caught live 2026-11-25 running 38_reassign_demap_hazard.spec.js:
+  // the demapped CI's next login hung instead of failing fast.
+  //
+  // THE REDIRECT IS ASYNCHRONOUS. login() returns with the URL still showing
+  // /dashboard — confirmed live with instrumentation: the app loads the
+  // dashboard shell first, THEN client-side detects no role and redirects to
+  // /unauthorized-users about 2s later. Checking page.url() immediately after
+  // login() (as two earlier attempts here did) always missed it. Give the
+  // redirect a window to happen before deciding either way.
+  await page.waitForURL(/\/unauthorized-users/, { timeout: 8000 }).catch(() => {});
+  if (page.url().includes('/unauthorized-users')) {
+    throw new Error(
+      `${email} has NO Pulse access (redirected to /unauthorized-users) — this user is not mapped ` +
+      `to any role/place right now, so no flow-user action can be taken as them.`
+    );
+  }
+
   const dashboard = new DashboardPage(page);
   await dashboard.waitForLoad();
   await dashboard.resolveIncompleteDownloadBanner();
@@ -448,6 +499,9 @@ module.exports = {
   assertURL,
   clearAndFill,
   adminFreshLogin,
+  adminCredentials,
+  roleCredentialsFor,
+  newModelRoleUser,
   loginAsRole,
   loginAsUser,
   loginAsFlowUser,

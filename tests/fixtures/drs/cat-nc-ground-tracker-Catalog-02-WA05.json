@@ -1,0 +1,100 @@
+{
+  "WA05-PENDING-1": {
+    "ncId": "ff2edfbb-c0cd-4bf3-876b-0637a14ec9dc",
+    "ncCode": "NC-Catalog-02-WL-15122026-OXD-WA05-CIV-0",
+    "currentStepIndex": 0,
+    "currentVersion": "V1",
+    "status": "pending",
+    "steps": [],
+    "workArea": "WA05"
+  },
+  "WA05-REJECTED-1": {
+    "ncId": "dcdabab5-0127-458d-8c64-2e577bcd24ae",
+    "ncCode": "NC-Catalog-02-WL-15122026-OXD-WA05-CIV-1",
+    "currentStepIndex": 2,
+    "currentVersion": "V1",
+    "status": "done",
+    "steps": [
+      {
+        "actor": "CI",
+        "action": "respond"
+      },
+      {
+        "actor": "EE",
+        "action": "reject"
+      }
+    ],
+    "workArea": "WA05"
+  },
+  "WA05-APPROVED-1": {
+    "ncId": "06740d67-3526-4340-b0ec-79b9ac8d1801",
+    "ncCode": "NC-Catalog-02-WL-15122026-OXD-WA05-CIV-3",
+    "currentStepIndex": 3,
+    "currentVersion": "V1",
+    "status": "done",
+    "steps": [
+      {
+        "actor": "CI",
+        "action": "respond"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "approve"
+      }
+    ],
+    "workArea": "WA05"
+  },
+  "WA05-PENDING-2": {
+    "ncId": "f6ea15b5-9682-4bb9-b54e-28392bba7f16",
+    "ncCode": "NC-Catalog-02-WL-15122026-OXD-WA05-CIV-5",
+    "currentStepIndex": 0,
+    "currentVersion": "V1",
+    "status": "pending",
+    "steps": [],
+    "workArea": "WA05"
+  },
+  "WA05-REJECTED-2": {
+    "ncId": "584ba4df-559f-4217-90c4-67ce1a3b462c",
+    "ncCode": "NC-Catalog-02-WL-15122026-OXD-WA05-CIV-7",
+    "currentStepIndex": 2,
+    "currentVersion": "V1",
+    "status": "done",
+    "steps": [
+      {
+        "actor": "CI",
+        "action": "respond"
+      },
+      {
+        "actor": "EE",
+        "action": "reject"
+      }
+    ],
+    "workArea": "WA05"
+  },
+  "WA05-APPROVED-2": {
+    "ncId": "19f9e0e3-bc8f-4713-9b1a-34e068c8f407",
+    "ncCode": "NC-Catalog-02-WL-15122026-OXD-WA05-CIV-8",
+    "currentStepIndex": 3,
+    "currentVersion": "V1",
+    "status": "done",
+    "steps": [
+      {
+        "actor": "CI",
+        "action": "respond"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "approve"
+      }
+    ],
+    "workArea": "WA05"
+  }
+}

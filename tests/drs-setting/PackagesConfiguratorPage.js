@@ -145,12 +145,18 @@ class PackagesConfiguratorPage {
 
   // Selects the version whose label starts with `label` ("All sites v1",
   // "AUTOMATION SITE v1") - the option reads "<label> — locked" / "<label> — draft".
+  // Sub-versions (catalog sub-version CR, 2026-11-27): the option can also read
+  // "<label>.<n> — locked" (e.g. "Pulse-Site 06 v1.0 — locked") - a main version
+  // with no locked change of its own still shows ".0". An optional `.\d+` before
+  // the em-dash keeps this matching the bare main-version label either way.
   async chooseVersion(label) {
-    return this.choose('Catalog version', new RegExp(`^\\s*${escapeRe(label)}\\s+—`, 'i'));
+    return this.choose('Catalog version', new RegExp(`^\\s*${escapeRe(label)}(\\.\\d+)?\\s+—`, 'i'));
   }
 
-  // "AUTOMATION SITE v1 — draft" -> "AUTOMATION SITE v1".
-  static bareLabel(option) { return String(option).replace(/\s+—.*$/, '').trim(); }
+  // "AUTOMATION SITE v1 — draft" -> "AUTOMATION SITE v1". "Pulse-Site 06 v1.0 —
+  // locked" -> "Pulse-Site 06 v1" (sub-version CR: strips the ".<n>" too, so this
+  // keeps matching the plain label this spec already records and compares by).
+  static bareLabel(option) { return String(option).replace(/\s+—.*$/, '').replace(/(\s+v\d+)\.\d+$/, '$1').trim(); }
 
   // NEW DRAFT FROM A CHOSEN VERSION (app owner, 2026-10-15: "we can make any version
   // draft" - pick the source version, then New draft; the draft is a copy of it).
@@ -196,7 +202,13 @@ class PackagesConfiguratorPage {
   // inspection points is only an ADVISORY behind a second button - our trees give
   // every sub-activity three points, so an advisory means something is wrong, and
   // this method never accepts one. Returns the dialog text + the lock call's answer.
-  async lockVersion(label) {
+  //
+  // Sub-versions (catalog sub-version CR, 2026-11-27): the dialog now also has a
+  // mandatory "What does this version change?" textbox (a change-log description,
+  // like a commit message) - "Lock permanently" stays DISABLED until it is filled.
+  // `description` defaults to something generic since the spec itself has no
+  // human-meaningful summary of the change to offer.
+  async lockVersion(label, description = `Build ${label} (automated)`) {
     await this.page.getByRole('button', { name: 'Lock version' }).click();
     const dialog = this.page.getByRole('dialog').filter({ hasText: /permanently/i }).last();
     await dialog.waitFor({ state: 'visible', timeout: 15000 });
@@ -204,11 +216,16 @@ class PackagesConfiguratorPage {
     if (!new RegExp(escapeRe(label), 'i').test(dialogText)) {
       throw new Error(`Lock dialog does not name "${label}" - not locking. Dialog: ${dialogText.slice(0, 300)}`);
     }
+    const changeLog = dialog.getByRole('textbox').last();
+    if (await changeLog.isVisible({ timeout: 2000 }).catch(() => false)) {
+      await changeLog.fill(description);
+    }
     const response = this.page.waitForResponse(
       (r) => ['POST', 'PUT', 'PATCH'].includes(r.request().method()) && /master-data-versions/.test(r.url())
         && !/\/query\//.test(r.url()),
       { timeout: 120000 },
     );
+    await expect(dialog.getByRole('button', { name: /^Lock permanently$/i })).toBeEnabled({ timeout: 10000 });
     await dialog.getByRole('button', { name: /^Lock permanently$/i }).click();
     const res = await response;
     const body = await res.text().catch(() => '');
