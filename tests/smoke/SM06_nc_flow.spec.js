@@ -148,7 +148,7 @@ test('NC full flow, 4 TC, one session per role', async ({ browser, profile, isMo
   ROLES.forEach((role, i) => { sessions[role] = results[i].value; });
   console.log('  all ' + ROLES.length + ' sessions live: ' + ROLES.map((r) => r + '=' + sessions[r].email).join(', ') + '\n');
 
-  const ctx = makeNcContext({ profile, tracker, workArea, viewport });
+  const ctx = makeNcContext({ profile, tracker, workArea, viewport, users });
   let roundsRun = 0;
 
   try {

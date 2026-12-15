@@ -3,7 +3,7 @@
  *
  *   ON THIS DEPLOYMENT, IS THERE A PENDING RFI IN A-06c FOR FAMILY E TO READ?
  *
- * 41_reassign_eligibility.spec.js needs one (read-only — it opens the Reassign
+ * 31_reassign_eligibility.spec.js needs one (read-only — it opens the Reassign
  * modal, reads the "Assign to" list and closes without submitting). On
  * pulse-test its step 0 reported none, listing ten S05b codes.
  *

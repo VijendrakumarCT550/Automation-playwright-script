@@ -97,6 +97,27 @@ class DrsAppSettingsPage {
     return { status: res.status(), method: res.request().method(), body: await res.text().catch(() => '') };
   }
 
+  // Lists every Site (level-2 treeitem) name under `cluster` - used by ground
+  // that creates a NEW site each run (e.g. Catalog-Release's "Catalog-NN"
+  // naming) to find the highest existing counter before picking the next one.
+  async listSitesUnderCluster(cluster) {
+    await this.gotoLocations();
+    const clusterItem = this.treeItem(cluster, 1);
+    await clusterItem.waitFor({ state: 'visible', timeout: 30000 });
+    if ((await clusterItem.getAttribute('aria-expanded')) !== 'true') {
+      await clusterItem.click();
+      await this.page.waitForTimeout(1500);
+    }
+    // aria-label, not textContent() - a treeitem's textContent pulls in its
+    // icon svg's own text nodes too (round 35, 2026-12-15: textContent gave
+    // "Pulse-Site 011" / "Pulse-Site 0614" for sites actually named
+    // "Pulse-Site 01" / "Pulse-Site 06" - aria-label is the clean name).
+    const items = await this.page.getByRole('treeitem', { level: 2 }).all();
+    const names = [];
+    for (const item of items) names.push((await item.getAttribute('aria-label'))?.trim());
+    return names.filter(Boolean);
+  }
+
   async createSite(cluster, site) {
     await this.gotoLocations();
     const clusterItem = this.treeItem(cluster, 1);

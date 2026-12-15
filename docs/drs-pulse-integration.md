@@ -214,7 +214,9 @@ WMC work will need it.
 
 State: `tests/fixtures/drs/drs-setup.json` (per DRS env). Env: `DRS_ENV=uat|dev`
 (`npm run drs:setup` / `drs:setup:dev`). Dumps: `drs-explore/stage-*` (gitignored).
-Knobs: `DRS_WORK_AREAS` (BL count per import, default 2 — to be raised, see §5).
+Knobs: `DRS_WORK_AREAS` (BL count per import, default 13 since 2026-11-30, so one
+project setup covers the full `tests/integration/` suite without a later E02
+top-up or a second project; lower only for a deliberately small one-off).
 
 **First full run, drs-uat 2026-09-26:** project `AUTO-Solar-26092026-QXA`
 (`ce779d73-3949-47a3-b6be-a0e58621c786`), Work Location `AUTO-WL-26092026-QXA`

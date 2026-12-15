@@ -1,7 +1,21 @@
+// ===========================================================================
+// 01 v2 — CI / EE / QI LOGIN ON THE NEW ASSIGNMENT MODEL.
+// Copy of 01_login.spec.js. Since 2026-11-02 BOTH read CI / EE / QI from .env
+// (helpers.roleCredentialsFor here), where the app owner sets the CR batch
+// (DRS-created, DRS-mapped by specs 56/57) for pulse-qa - so this v2 differs
+// only in running solely on a new-model environment (it skips without the rfi
+// block of tests/fixtures/pulse-create-data.json).
+// Run: npx cross-env PULSE_ENV=qa playwright test tests/specs/01_login.spec.js --workers=1
+// ===========================================================================
 const { test, expect } = require('@playwright/test');
 const fs = require('fs');
 const LoginPage      = require('../pages/LoginPage');
 const DashboardPage  = require('../pages/DashboardPage');
+const { roleCredentialsFor } = require('../utils/helpers');
+const { createData: _v2Data, envAssignees } = require('../utils/create-data');
+const _v2 = _v2Data() || {};
+test.skip(!(_v2.rfi), 'v2 = new assignment model: needs the rfi block for this PULSE_ENV in tests/fixtures/pulse-create-data.json');
+
 
 test.describe('Login - all roles', () => {
 
@@ -21,7 +35,7 @@ test.describe('Login - all roles', () => {
   }
 
   test('CI user can login and reach dashboard', async ({ page }) => {
-    await loginAndWaitForDashboard(page, process.env.CI_EMAIL, process.env.CI_PASSWORD);
+    await loginAndWaitForDashboard(page, roleCredentialsFor('CI').email, roleCredentialsFor('CI').password);
 
     fs.mkdirSync('test-results', { recursive: true });
     fs.writeFileSync('test-results/ci_dashboard.html', await page.content());
@@ -50,7 +64,7 @@ test.describe('Login - all roles', () => {
   });
 
   test('EE user can login and reach dashboard', async ({ page }) => {
-    await loginAndWaitForDashboard(page, process.env.EE_EMAIL, process.env.EE_PASSWORD);
+    await loginAndWaitForDashboard(page, roleCredentialsFor('EE').email, roleCredentialsFor('EE').password);
 
     fs.writeFileSync('test-results/ee_dashboard.html', await page.content());
     await page.screenshot({ path: 'test-results/ee_dashboard.png', fullPage: true });
@@ -67,7 +81,7 @@ test.describe('Login - all roles', () => {
   });
 
   test('QI user can login and reach dashboard', async ({ page }) => {
-    await loginAndWaitForDashboard(page, process.env.QI_EMAIL, process.env.QI_PASSWORD);
+    await loginAndWaitForDashboard(page, roleCredentialsFor('QI').email, roleCredentialsFor('QI').password);
 
     fs.writeFileSync('test-results/qi_dashboard.html', await page.content());
     await page.screenshot({ path: 'test-results/qi_dashboard.png', fullPage: true });

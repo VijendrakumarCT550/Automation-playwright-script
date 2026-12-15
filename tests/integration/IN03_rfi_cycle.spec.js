@@ -40,7 +40,7 @@ test(`IN03. RFI on ${profile.rfi.workArea}: CI → EE → QI`, async ({ browser 
   });
   const page = await context.newPage();
   try {
-    const fixture = resolveRfiFixture(profile);
+    const fixture = resolveRfiFixture(profile, { users });
     console.log(`  CI ${users.CI.name}: raising ${fixture.checkpoint.name} on ${fixture.baseData.workLocation}/${fixture.baseData.workArea}`);
     await loginAs(page, 'CI');
     const { rfiId, workSectionLabel } = await createAndSubmitCheckpoint(page, fixture.baseData, fixture.checkpoint, '__random__');

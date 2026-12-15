@@ -18,8 +18,7 @@
 // new tab. The old DRS routes /appSettings/vendors and /appSettings/createVendor
 // no longer show a vendor screen.
 //   uat: VERIFIED live 2026-10-01 (inspection/00_drs_explore_round6_*).
-//   dev: NOT VERIFIED - assumed to follow the same naming. Open it from the
-//        drs-dev profile menu and correct this line if it differs.
+//   dev: VERIFIED live 2026-10-31 (inspection/00_drs_explore_round30_*).
 //
 // THE URLs LIVE IN .env (app owner, 2026-10-01: "keep URLs in .env so I can change
 // them manually, without changing the command"). Each environment reads its own

@@ -585,6 +585,21 @@ class DashboardPage extends BasePage {
     await this.logoutButton.click();
     await this.page.waitForLoadState('networkidle');
   }
+
+  // Users tab hands off to the DRS "User Management" app in a NEW browser
+  // tab (confirmed live 2026-12-01, pulse-qa and pulse-test both), the same
+  // shape as DRS's own profile-menu hand-off (docs/drs-pulse-integration.md).
+  // The destination hostname is whichever of auth-mgmt-dev / auth-mgmt-uat is
+  // paired with the current DRS env — never assert a single hardcoded host.
+  // Returns the new Page; caller is responsible for closing it.
+  async clickUsersAndGetNewTab() {
+    const [popup] = await Promise.all([
+      this.page.context().waitForEvent('page', { timeout: 15000 }),
+      this.navUsers.click(),
+    ]);
+    await popup.waitForLoadState('domcontentloaded').catch(() => {});
+    return popup;
+  }
 }
 
 module.exports = DashboardPage;

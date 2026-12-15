@@ -1,0 +1,52 @@
+{
+  "_readme": [
+    "WAM SCENARIOS ON THE NEW (CR2/CR3) MODEL - read by tests/specs/62-67, 70, 71 (via tests/utils/drs-wam.js).",
+    "Keyed by DRS_ENV. Edit freely; no code change needed.",
+    "confirmedByAppOwner: the specs SKIP until this is true. Ground and users agreed with the app owner on 2026-11-04.",
+    "Users are the vendor-type users of spec 73 (tests/fixtures/drs/vendor-type-users.json), keyed by prefix in last-created-users.json,",
+    "  mapped at `place` by spec 57 (MAP_ONLY='^(AGEL|SC|TPIA|TA)user'). Kinds: AGEL (every role but CI/CM), SC = Service Contractor (CI/CM),",
+    "  TPIA = Third-Party Inspection Agency (EE/EL/QI/QL), TA = Testing Agency (QI only).",
+    "pulseUsers: users whose WAM effect is read in Pulse - their own create form (CI: RFI, EE/QI: NC) and the creator's picker for their role.",
+    "drsOnlyUsers: package roles with no known Pulse create form or picker (EL/QL/CM) - only the saved exclusion on their card is checked.",
+    "place: where the users are mapped (Cluster > Site > Work location). packages: the packages read on the Pulse forms.",
+    "excludeArea / excludePackage (specs 62/63): WORK AREA level = one Work Area of `areaPackage` excluded;",
+    "  PACKAGE level = every Work Area of `excludePackage` excluded (the card has no package switch).",
+    "probeArea: a Work Area nobody excludes, where specs 64/66 read the pickers.",
+    "recordCheck (spec 64): an NC raised for a WAM EE BEFORE they are removed, which must stay theirs afterwards (left open, NC-only ground).",
+    "moveTo (spec 65): a second Work location. SC users are left out: their vendor holds no SO there.",
+    "newWorkArea (spec 70): a Work Area added in DRS AFTER mapping. null = spec 70 skips.",
+    "hierarchy (spec 67): who may grant which roles in User Assignments. Only Super Admin for now (app owner, 2026-11-04).",
+    "  2026-11-23 (round 34): role availability is read against TWO existing WAM-scenario users, AGELuserEE and SCuserCIC",
+    "  (AGEL_ROLES / VENDOR_ROLES in the spec), since CI/CM only ever show for a vendor target. canGrant:'ALL' expands to",
+    "  each target's own role set. 2026-11-25: Admin/Super Admin are no longer expected to fail - the dropdown offering was",
+    "  never the problem, and the Save-never-enables symptom was our own UserAssignmentsPage.addPlace() bug (fixed; see spec 57).",
+    "create: users the WAM specs create themselves, keyed by their record key; namePrefix keeps the naming convention. inactiveUser (spec 71) names one.",
+    "2026-11-24: TPIA/TA users RESTORED to pulseUsers/drsOnlyUsers - the app owner confirmed the two blocking bugs",
+    "  (TPIA/TA vendor role-grant 400, Pulse dashboard 429-after-reload) are fixed. TPIAuserEE / TAuserQI have their own",
+    "  Pulse create form (NC) so they join pulseUsers; TPIAuserEL / TPIAuserQL join drsOnlyUsers like AGELuserEL/QL.",
+    "  See docs/bug-report-tpia-ta-vendor-role-assignment.md and docs/bug-report-pulse-dashboard-429-after-reload.md for",
+    "  the original findings (kept for history, no longer current). Spec 57's own plan still carries TPIAuser*/TAuserQI.",
+    "2026-11-24: pulseEnv switched qa -> dev (app owner: don't use pulse-qa for now, too many new features landing there;",
+    "  drs-dev now syncs to pulse-dev). Same ground/place as before (A-06c), just the paired Pulse deployment changed."
+  ],
+  "dev": {
+    "confirmedByAppOwner": true,
+    "pulseEnv": "dev",
+    "place": { "cluster": "Gujarat", "site": "Khavda", "workLocation": "A-06c" },
+    "packages": ["Civil", "Electrical"],
+    "pulseUsers": ["AGELuserEE", "AGELuserQI", "SCuserCIC", "TPIAuserEE", "TAuserQI"],
+    "drsOnlyUsers": ["AGELuserEL", "AGELuserQL", "SCuserCM", "TPIAuserEL", "TPIAuserQL"],
+    "areaPackage": "Civil",
+    "excludeArea": "BL05",
+    "excludePackage": "Electrical",
+    "probeArea": "BL06",
+    "recordCheck": { "workArea": "BL02" },
+    "moveTo": { "cluster": "Gujarat", "site": "Khavda", "workLocation": "A-16c" },
+    "newWorkArea": null,
+    "hierarchy": [{ "login": "superAdmin", "canGrant": "ALL" }],
+    "create": {
+      "AGELuserEE_INACTIVE": { "namePrefix": "AGELuserEE", "role": "Execution Engineer", "kind": "AGEL", "userType": "AGEL", "status": "Inactive" }
+    },
+    "inactiveUser": "AGELuserEE_INACTIVE"
+  }
+}

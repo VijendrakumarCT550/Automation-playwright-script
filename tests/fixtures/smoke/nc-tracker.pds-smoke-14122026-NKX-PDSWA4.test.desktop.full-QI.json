@@ -1,0 +1,134 @@
+{
+  "TC-01-QI": {
+    "ncId": "53bc0ba5-ec6f-4241-a4c2-70bdb6cc8b97",
+    "ncCode": "NC-PDS-Smoke-WL-14122026-NKX-PDSWA4-ELE-1",
+    "currentStepIndex": 3,
+    "currentVersion": "V1",
+    "status": "done",
+    "steps": [
+      {
+        "actor": "CI",
+        "action": "respond"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "approve"
+      }
+    ],
+    "creator": "QI",
+    "workArea": "PDSWA4"
+  },
+  "TC-02-QI": {
+    "ncId": "de54999c-e7f8-4e85-8ec1-efdb54925441",
+    "ncCode": "NC-PDS-Smoke-WL-14122026-NKX-PDSWA4-ELE-6",
+    "currentStepIndex": 5,
+    "currentVersion": "V1",
+    "status": "done",
+    "steps": [
+      {
+        "actor": "CI",
+        "action": "respond"
+      },
+      {
+        "actor": "EE",
+        "action": "reject"
+      },
+      {
+        "actor": "CI",
+        "action": "resubmit"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "approve"
+      }
+    ],
+    "creator": "QI",
+    "workArea": "PDSWA4"
+  },
+  "TC-03-QI": {
+    "ncId": "858a720e-9e6b-446e-a86e-d5743c8d2394",
+    "ncCode": "NC-PDS-Smoke-WL-14122026-NKX-PDSWA4-ELE-10",
+    "currentStepIndex": 6,
+    "currentVersion": "V1",
+    "status": "done",
+    "steps": [
+      {
+        "actor": "CI",
+        "action": "respond"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "reject"
+      },
+      {
+        "actor": "CI",
+        "action": "resubmit"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "approve"
+      }
+    ],
+    "creator": "QI",
+    "workArea": "PDSWA4"
+  },
+  "TC-04-QI": {
+    "ncId": "96c02b22-1190-4d31-a807-e2ebd88f0b32",
+    "ncCode": "NC-PDS-Smoke-WL-14122026-NKX-PDSWA4-ELE-15",
+    "currentStepIndex": 8,
+    "currentVersion": "V1",
+    "status": "done",
+    "steps": [
+      {
+        "actor": "CI",
+        "action": "respond"
+      },
+      {
+        "actor": "EE",
+        "action": "reject"
+      },
+      {
+        "actor": "CI",
+        "action": "resubmit"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "reject"
+      },
+      {
+        "actor": "CI",
+        "action": "resubmit"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "approve"
+      }
+    ],
+    "creator": "QI",
+    "workArea": "PDSWA4"
+  }
+}

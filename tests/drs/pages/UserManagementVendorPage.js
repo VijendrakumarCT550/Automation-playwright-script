@@ -69,10 +69,15 @@ class UserManagementVendorPage {
     const row = this.page.getByRole('row').filter({ hasText: name }).first();
     if (!(await row.isVisible().catch(() => false))) return null;
     const cells = await row.getByRole('gridcell').allInnerTexts();
-    return { code: (cells[0] || '').trim(), name: (cells[1] || '').trim() };
+    return { code: (cells[0] || '').trim(), name: (cells[1] || '').trim(), category: (cells[3] || '').trim() };
   }
 
-  async createVendor({ name, code, gst }) {
+  // `category` (2026-11-04, app owner): a vendor is a Service Contractor (the
+  // dialog's default), a Third-Party Inspection Agency or a Testing Agency. The
+  // Category combobox sits in its own group with a sibling "Toggle
+  // suggestions"; its input holds the value and filters the list, so a
+  // non-default category is typed, then its option picked.
+  async createVendor({ name, code, gst, category: wanted = 'Service Contractor' }) {
     await this.gotoVendors();
     await this.page.getByRole('button', { name: 'Add Vendor' }).click();
     const dialog = this.page.getByRole('dialog', { name: /Add Vendor/i });
@@ -83,9 +88,20 @@ class UserManagementVendorPage {
     await dialog.getByRole('textbox', { name: 'GST Number*' }).fill(gst);
 
     const category = dialog.getByRole('combobox', { name: 'Category' });
-    const categoryValue = (await category.inputValue().catch(() => '')) || (await category.innerText().catch(() => ''));
-    if (!/Service Contractor/i.test(categoryValue)) {
-      throw new Error(`Vendor Category is "${categoryValue}", expected the default "Service Contractor"`);
+    const readCategory = async () => (await category.inputValue().catch(() => '')) || (await category.innerText().catch(() => ''));
+    if (!/Service Contractor/i.test(wanted)) {
+      await category.fill(wanted.split(/\s+/)[0]);
+      await this.page.waitForTimeout(800);
+      const option = this.page.locator('[role="option"]:visible').filter({ hasText: new RegExp(`^\\s*${wanted.replace(/-/g, '.?')}\\W*$`, 'i') }).first();
+      await option.click({ timeout: 10000 }).catch(async () => {
+        const offered = await this.page.locator('[role="option"]:visible').allInnerTexts();
+        throw new Error(`Vendor Category has no "${wanted}" option (offers ${JSON.stringify(offered)})`);
+      });
+      await this.page.waitForTimeout(500);
+    }
+    const categoryValue = await readCategory();
+    if (!new RegExp(wanted.replace(/-/g, '.?'), 'i').test(categoryValue)) {
+      throw new Error(`Vendor Category is "${categoryValue}", expected "${wanted}"`);
     }
 
     const response = this.page.waitForResponse(

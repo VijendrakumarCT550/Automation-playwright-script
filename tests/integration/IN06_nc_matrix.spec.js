@@ -50,7 +50,7 @@ test(`IN06. NC matrix on ${profile.matrix.nc[0]}`, async ({ browser }) => {
   prepareRun(tracker);
 
   const { sessions, close } = await loginFlowSessions(browser, sessionUsers(users), ROLES, PASSWORD);
-  const ctx = makeNcContext({ profile, tracker, workArea, viewport: VIEWPORT });
+  const ctx = makeNcContext({ profile, tracker, workArea, viewport: VIEWPORT, users });
   let roundsRun = 0;
   try {
     for (let round = 1; round <= MAX_ROUNDS; round += 1) {

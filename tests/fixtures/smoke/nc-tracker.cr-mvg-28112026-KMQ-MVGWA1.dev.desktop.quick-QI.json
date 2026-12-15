@@ -1,0 +1,25 @@
+{
+  "TC-01-QI": {
+    "ncId": "c911455d-bad8-4494-974e-4f70a8dd889b",
+    "ncCode": "NC-CR-MVG-WL-28112026-KMQ-MVGWA1-ELE-0",
+    "currentStepIndex": 3,
+    "currentVersion": "V1",
+    "status": "done",
+    "steps": [
+      {
+        "actor": "CI",
+        "action": "respond"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "approve"
+      }
+    ],
+    "creator": "QI",
+    "workArea": "MVGWA1"
+  }
+}

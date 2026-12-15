@@ -19,13 +19,26 @@ is linked, not duplicated:
 | Wind activity/checklist reference | [wind-activity-checklist-reference.md](wind-activity-checklist-reference.md) |
 | Mobile-view RFI flow | [mobile-view-rfi-flow.md](mobile-view-rfi-flow.md) |
 | RFI/NC reassignment rules and scenarios | [reassignment-scenarios.md](reassignment-scenarios.md) |
+| **RFI checkpoint types, "Inspection check not required", document review** (DRS Type / Optional; CI, EE and QI rules; scenarios S1–S11 for our own catalog) | [rfi-checkpoint-types-and-review-scenarios.md](rfi-checkpoint-types-and-review-scenarios.md) |
+| **DRS user creation + WAM** (specs 56/57): how to run, the editable mapping file, exclusion rules, known issues | [drs-user-creation-and-wam.md](drs-user-creation-and-wam.md) |
 | **CR set 2026-10-27**: users + WAM move to DRS, many users per role per area, multi-role users, creator picks assignees (stored on record). Supersedes §3.6, §3.7, §3.7a on `pulse-qa` / `drs-dev` | [cr-drs-user-management-and-assignment-model.md](cr-drs-user-management-and-assignment-model.md) |
+| **RFI/NC version history + step markers (2026-12-01 feature set)**: checklist Not-OK history, RFI page-1 field-change history icon, NC root-cause/corrective-action history, CIC→EE→QI step markers, photo-capture widget, Users-tab new-tab (specs 76-81) | [rfi-nc-version-history-and-step-markers.md](rfi-nc-version-history-and-step-markers.md) |
 
 ---
 
 ## 1. Working conventions
 
 These are instructions about *how to work*, not about the app.
+
+**GOLDEN RULE: SPECS → SMOKE → E2E.** App owner, 2026-11-02. Full text is in
+`CLAUDE.md` at the repo root. Every new feature or major change is first
+explored and built as standalone specs in `tests/specs/`, one job each (for
+example `44_drs_user_creation` creates users, and `45_drs_user_assignments` maps
+the users that 56 created). Once those specs work, the feature is added to the
+**smoke** chain, positive flow only, to confirm it fits the existing chain. Then
+it is added to the **e2e** specs for depth. People can then run one feature
+(spec), the positive flow (smoke) or everything in depth (e2e), as time allows.
+Negative cases live in `tests/specs/`, and only when the user asks for them.
 
 **DO NOT COLLAPSE THE SMOKE STRUCTURE TO SOLAR-ONLY.** App owner, 2026-09-04:
 *"we will include different project type later in future so dont change this
@@ -180,39 +193,49 @@ Select with `PULSE_ENV=dev|qa|test`. With it unset, the raw `.env` `BASE_URL`
 wins, and the config prints the resolved target on every run — read that line
 before trusting where a run went.
 
-**Login timing differs by role class, and it matters for runtime estimates:**
+**SUPERSEDED 2026-12-01 (app owner): the offline/PWA role distinction is
+removed — every role is online-only now.** CI/CM/EE/QI no longer pay a PWA
+first-load; all roles log in in seconds, same as the previously-"online"
+tiers. The whole subsection below (PWA load times, the `.env` account
+slowness table, the "data didn't finish downloading" banner) is **historical
+only** — it described a real behaviour at the time, but that behaviour is
+gone from the app. Do not budget PWA login time in new specs, and do not
+reintroduce long per-login timeouts on CI/EE/QI on its account.
 
-- **Online roles** (Admin, Cluster/Site/Plot Admin, PM, EL, QL) log in in
-  **seconds**.
-- **Offline/PWA roles** (CI, CM, EE, QI) pay a **3-6 minute** first-load, and can
-  show a "data didn't finish downloading" banner afterwards.
+~~**Login timing differs by role class, and it matters for runtime estimates:**~~
 
-Measured on pulse-qa: creating 10 users took 1.4 min; WAM for 4 roles across 4
+~~- **Online roles** (Admin, Cluster/Site/Plot Admin, PM, EL, QL) log in in
+  **seconds**.~~
+~~- **Offline/PWA roles** (CI, CM, EE, QI) pay a **3-6 minute** first-load, and can
+  show a "data didn't finish downloading" banner afterwards.~~
+
+~~Measured on pulse-qa: creating 10 users took 1.4 min; WAM for 4 roles across 4
 work areas took 59 s. Earlier estimates that assumed every login was a PWA load
-were wrong by more than an order of magnitude.
+were wrong by more than an order of magnitude.~~
 
-**THE LONG-STANDING .env ACCOUNTS ARE NOW A LIABILITY ON QA** (measured
-2026-09-04). Freshly created users log in fast; the .env role accounts do not:
+~~**THE LONG-STANDING .env ACCOUNTS ARE NOW A LIABILITY ON QA** (measured
+2026-09-04). Freshly created users log in fast; the .env role accounts do not:~~
 
-| Account | Login on pulse-qa |
+| Account | Login on pulse-qa (historical, pre-2026-12-01) |
 |---|---|
 | created smoke users (CISL/EESL/QISL...) | fast — three in parallel, a whole RFI quick pass in 4 min |
 | `.env` CI | **7.9 minutes** |
 | `.env` EE | **hung** — screenshot shows the PWA spinner at **100%**, never reaching the dashboard, until the 10-minute test timeout |
 | `.env` QI | never got to run |
 
-Note it does NOT fail — it reaches 100% and stalls. Likeliest cause: these
+~~Note it does NOT fail — it reaches 100% and stalls. Likeliest cause: these
 accounts carry months of accumulated offline data across many work areas, so
 their PWA sync payload is far larger than a fresh user's. This also supersedes
-the older note that the `.env` CI got a 401 on QA — it authenticates fine now.
+the older note that the `.env` CI got a 401 on QA — it authenticates fine now.~~
 
-**Consequence for the smoke suite.** The SM* stages are unaffected (they use
+~~**Consequence for the smoke suite.** The SM* stages are unaffected (they use
 created users). But six feature stages resolve `.env` users and are therefore
 slow or flaky here: `23_rfi_data_integrity`, `24_rfi_draft_autosave`,
 `29_rfi_activity_dependency`, `30_..._scarce_work_section`, and anything else
 going through `loginAsRole`. Options, in increasing cost: raise the global test
 timeout above 10 minutes as a stopgap; re-point those specs at created users (a
-real rewrite); or have the accounts' offline data trimmed.
+real rewrite); or have the accounts' offline data trimmed.~~ No longer
+applicable now that every role logs in fast.
 
 **Before any new login, clear the whole browser session** — cookies *and*
 localStorage *and* sessionStorage. A cookie-only clear leaves PULSE's autosaved
@@ -577,12 +600,51 @@ Applies to **both RFI and NC**. Not automated yet.
   already set but Work Area empty. Those two are the form's defaults for this
   user (Package was never in the draft), not leftovers from the draft.
 * Drafts are **still browser-local**: a draft made on desktop did not appear in
-  a separate mobile login of the same user.
+  a separate mobile login of the same user. **Clarified 2026-11-04 (app owner), RFI and
+  NC:** a draft survives a relogin in the same browser and is lost when
+  cookies are cleared. A separate mobile login is a different browser, so it doesn't see it.
 * Mobile NC card: the DOM holds `Discard draft` + a **Continue** button, but
   neither is visible on the card as rendered — how they are revealed is still
   open. Locators that find the eye icon by its own icon
 (`svg.lucide-eye`, as `RFIListPage.openDraftRow` does) are unaffected; anything
 that clicks "the last button in the Actions cell" would now hit Delete.
+
+**UPDATED 2026-11-03 (app owner, pulse-qa screenshots). Where the two differ, this
+replaces the text above:**
+
+* **RFI drafts at TWO points, for the CI:**
+  * **at creation:** the draft row ("New RFI", DRAFT, In-Draft) has a trash
+    button, which **deletes** the draft;
+  * **at resubmission:** when the CI edits a rejected RFI, the edits are
+    drafted. The rejected RFI's row (e.g. `RFI-…-CIV-70 v1 Rejected`) then
+    carries the trash button as **"Discard draft"**, which throws away the CI's
+    changes. **Continue** resumes either kind of draft.
+* **NC drafts ONLY at creation, and only for the EE and QI** as NC creators. No
+  other creator role gets a draft, and there is **no resubmit draft/discard for
+  NC**.
+* **The NC draft floor has moved:** a QI's draft holding only Work Location
+  (A-06c) shows as "New NC DRAFT In-Draft". The 2026-09-05 rule "an NC draft
+  starts from the Work Section" no longer holds.
+* **Both desktop and mobile.** On mobile, the card now shows the trash button
+  and **Continue** visibly. On desktop, they're in the grid's Actions column.
+* **Measured 2026-11-03, pulse-qa (spec 69):**
+  * **A mobile card renders COLLAPSED** (Work Location / Work Area / Package /
+    Contractor Name). Its trash and Continue appear only after the card is
+    tapped open. `tests/utils/draft-rows.js` taps a plain label of the card
+    first.
+  * ~~NC drafts are still browser-local.~~ **Replaced 2026-11-04 by the app
+    owner's own check, for RFI and NC both:** a draft **survives a logout and
+    login in the same browser** (the CI still sees their RFI drafts, the EE/QI
+    their NC drafts). It **disappears when the browser's cookies are cleared.**
+    So the draft is tied to the browser session; a relogin by itself doesn't
+    lose it. My original line
+    was inferred, not tested, and blurred those two cases.
+  * **What this means for the suite:** our login rule (§ PULSE login, "clear the
+    whole browser session before any login") wipes every draft. A spec that
+    must show a draft surviving a relogin has to log in **without** that clear,
+    and has to delete or finish the draft afterwards, because a creation draft
+    holds its Work Section.
+  * A resumed NC draft opens at `/my-tasks/nc/create/<draft id>`.
 
 ### 3.11 NC Target Date for Closure may be auto-filled — app change 2026-10-23
 
@@ -591,6 +653,48 @@ but not for every Defect Type. Automation leaves an auto-filled date alone and
 picks a date only when the field is still empty
 (`NCCreatePage.selectTargetDateIfEmpty`,
 `RFIReviewPage.selectLinkedNcTargetDateIfEmpty`), logging which path it took.
+
+### 3.12 Checkpoint type (question / report), "Optional", and the document review — app owner 2026-11-03
+
+DRS sets these per checkpoint: **Type** `question` or `report`, the bound
+checklist, and **Optional**. `report` adds a mandatory Upload Documents field,
+and its questions appear only if a checklist is bound ("Routine Testing" in
+Piling has none: upload only). Optional adds the CI's **"Inspection check not
+required"** checkbox. With it ticked, the questions are disabled, and the EE/QI
+must choose **Select Inspection Status OK / Not OK** (mandatory, not pre-filled).
+Documents have their own Select Status, pre-filled to Ok, and every Not Ok
+needs a Remark. An RFI approved this way counts as completed for dependencies.
+Full rules plus the scenario list for our own catalog:
+[rfi-checkpoint-types-and-review-scenarios.md](rfi-checkpoint-types-and-review-scenarios.md).
+
+### 3.13 Where a record shows, and in what order — app owner 2026-11-03
+
+**UPDATED 2026-12-01 (app owner, confirmed live).** The line below no longer
+holds: desktop now ALSO shows a workflow strip. Three CIC -> EE -> QI step
+markers (boxes naming who holds the item and who's next) replaced the old
+stage tiles, on the RFI view, the NC view, and both list cards (RFI list and
+NC list) — confirmed on BOTH desktop and mobile. Automated in
+`tests/specs/79_step_markers_cic_ee_qi.spec.js` (`BasePage.hasStepMarkers`).
+Full detail (and the related RFI/NC version-history features built
+alongside it) lives in
+[rfi-nc-version-history-and-step-markers.md](rfi-nc-version-history-and-step-markers.md)
+§4 — this entry stays the short summary, not duplicated there.
+
+~~On **desktop** the RFI view/review has **no workflow strip** (the "C.I. ›
+E.E. › Q.I." names appear only on the mobile layout).~~ Routing is checked in
+the **lists** instead. Each row has **Contractor Incharge / Assigned EE /
+Assigned QI** columns.
+- A record waiting on the EE: the CI and the QI see it in **Pending with
+  others**, and the EE in **Pending with me**. The same pattern applies at
+  every turn.
+- **Pending with me: the latest updated is at the BOTTOM.** An EE/QI reject
+  lands at the bottom too. The exception is the CI's own drafts.
+- **Pending with others: the latest updated is at the TOP.**
+- So a reader scrolls the whole grid to find a row, and reloads first (§ tiles
+  and lists are not kept locally).
+
+Helper: `readRoutedUsers(page, kind, code)` in `tests/utils/pending-with-me.js`.
+It finds the columns by header text, never by index. First used by 23 v2.
 
 ---
 
@@ -746,6 +850,10 @@ section.
 
 | Date | Decision |
 |---|---|
+| 2026-11-04 | **Draft persistence, RFI and NC** (app owner's check): a draft survives a logout/login in the same browser, and clearing cookies removes it (§3.10). Our pre-login session clear therefore wipes drafts. CAD's menu showing SO Mapping is **expected** while all roles are online; it hands off to DRS (§3.9). The app owner is noting it |
+| 2026-11-04 | **Vendor types and their roles** (DRS User Management): a vendor is a Service Contractor (users may hold CI / CM), a Third-Party Inspection Agency (EE / EL / QI / QL) or a Testing Agency (**QI only**, not QL). AGEL users hold every role except CI / CM. A vendor user is offered in "Pick a user" only for its type's roles. Naming: `AGELuser<role>`, `SCuser<CIC/CM>`, `TPIAuser<role>`, `TAuserQI` + 3 letters + batch |
+| 2026-11-04 | **A user with no place at all has no Pulse access** (DRS User Assignments, new model): removing a user from their only place makes Pulse refuse them at login, "You do not have access to this application. Please contact the administrator (…) for access." This is **expected**, not a defect. Spec 64 asserts it for every role and kind. Exclusion edits are done on the user's card: a chip per excluded Work Area, a search box (type, pick, repeatable), and "Select All (n)" for a whole package |
+| 2026-11-03 | **Checkpoint type / Optional / document review** rules recorded in §3.12. Spec 30's chain answers the questions and attaches a PDF; the "Inspection check not required" path is not automated yet |
 | 2026-09-03 | **Solar smoke band shifted** to `BL03`/`BL04`/`BL05`/`BL06` instead of the originally requested `BL01`-`BL03`, because of the single-assignee WAM eviction in §3.7 |
 | 2026-09-03 | **NC shares one work area** across both viewports — NC consumes nothing |
 | 2026-09-03 | **Wind Service Order** = `5710008038` |
@@ -759,6 +867,9 @@ section.
 | 2026-09-04 | **Smoke specs renamed** `s0*` -> `SM0*`; the 31 `00_inspect_*` recon specs moved into `tests/specs/inspection/` |
 | 2026-09-04 | **Commit shape**: split the mechanical rename/move from the framework work. Recon captures and smoke tracker state **are** tracked in git |
 | 2026-09-25 | **Stages provision their own prerequisites** — per-stage WAM guard + SM29 dashboard-seed setup stage on BL11 (see §1) |
+| 2026-12-01 | **Offline/PWA role distinction removed — all roles online-only now.** CI/CM/EE/QI no longer pay a 3-6 min PWA first-load; every role logs in in seconds. §2's PWA timing subsection is retained struck-through for history only |
+| 2026-10-31 | **DRS User Management: create users with Status = `Active`.** An `Inactive` user is not offered for role/place mapping (User Assignments). CR1, [cr-drs-user-management-and-assignment-model.md](cr-drs-user-management-and-assignment-model.md) §7 |
+| 2026-12-01 | **RFI/NC version history + step markers feature set explored live and proven**: checklist Not-OK history, RFI page-1 field-change history icon, NC root-cause/corrective-action history, CIC→EE→QI step markers (desktop too — see §3.13's UPDATED note), photo-capture widget (Use Camera + From Gallery), Users-tab new-tab hand-off. Full detail in [rfi-nc-version-history-and-step-markers.md](rfi-nc-version-history-and-step-markers.md); automated in `tests/specs/76-81` on pulse-test |
 
 ---
 

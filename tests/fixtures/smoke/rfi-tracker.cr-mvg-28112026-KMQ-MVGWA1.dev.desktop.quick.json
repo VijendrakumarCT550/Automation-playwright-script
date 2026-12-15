@@ -1,0 +1,27 @@
+{
+  "TC-01": {
+    "rfiId": "53b09fa6-4053-4e6e-ac54-21d970f3bb5a",
+    "rfiCode": "RFI-CR-MVG-WL-28112026-KMQ-MVGWA1-CIV-1",
+    "currentStepIndex": 2,
+    "currentVersion": "V1",
+    "status": "done",
+    "steps": [
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "approve"
+      }
+    ],
+    "workArea": "MVGWA1",
+    "workSection": "R01-T02",
+    "clickedWorkSection": "R01-T02",
+    "workSectionVerified": true,
+    "subActivity": "PC04.1.1 Sub Activity",
+    "checklist": "Micro Pile Checklist",
+    "expectObservations": true,
+    "observationCount": 16
+  }
+}

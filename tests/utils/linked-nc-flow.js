@@ -56,6 +56,21 @@ const FIXTURE = {
     rfiQuantity: RFI_DATA.rfiQuantity,
     unit: RFI_DATA.unit,
     subContractor: RFI_DATA.subContractor,
+    // CR5 (new assignment model): the CI picks EE/QI on the create form.
+    // rfi-dependency-flow.js's own fallback (defaultAssignees()) only fires
+    // when tests/fixtures/pulse-create-data.json has an `rfi` block for the
+    // current PULSE_ENV - true for qa/dev, but there is no `test` entry at
+    // all, so it silently returns undefined there and BasePage.selectAssignees
+    // throws "the data gives no assignees.<role>" (found live 2026-11-30,
+    // DRS_ENV=dev/PULSE_ENV=test, IN10). This fixture's own EE/QI always come
+    // from EE_NAME/QI_NAME directly instead - spec-on-drs.js's apply() sets
+    // those from the ACTUAL DRS project users for every PULSE_ENV, so this
+    // never needs to go through pulse-create-data.json's unrelated env gate.
+    get assignees() {
+      return (process.env.EE_NAME && process.env.QI_NAME)
+        ? { EE: process.env.EE_NAME, QI: process.env.QI_NAME }
+        : undefined;
+    },
   },
   checkpoint: {
     name: RFI_DATA.inspectionCheckpoint,
@@ -225,9 +240,34 @@ function createLinkedNcFlow({ page, note = (m) => console.log(`  ${m}`) }) {
     return [...codes];
   }
 
+  // Pre-scrolls the NC grid INCREMENTALLY until `code`'s row is mounted, then
+  // hands off to NCListPage's proven eye-icon click — same fix as openRfiRow
+  // below, ported to NC. NCListPage.scrollToRowByCode (what openRowByCode
+  // calls internally) jumps straight to scrollHeight each pass, because a
+  // newly-touched row sorts to the bottom of "Pending with me" — but
+  // findLinkedNc() tries candidates in no particular recency order, and CI's
+  // queue has grown large enough (confirmed live, 2026-12-14, PS16) that a
+  // candidate sitting in the MIDDLE of the queue is never mounted by that
+  // jump and the open times out even though the row is plainly present. The
+  // hand-off is safe either way: scrollToRowByCode checks `row.count() > 0`
+  // before scrolling, so with the row already mounted here it breaks out
+  // immediately and openRowByCode proceeds to its horizontal scroll and eye
+  // click unchanged.
   async function openLinkedNc(code) {
     await openNcPendingWithMe();
-    await new NCListPage(page).openRowByCode(code);
+    const list = new NCListPage(page);
+    const cell = page.locator('[role="gridcell"]').filter({ hasText: code });
+    for (let i = 0; i < 40; i += 1) {
+      if (await cell.count() > 0) break;
+      const atEnd = await list.grid.evaluate((el) => {
+        const before = el.scrollTop;
+        el.scrollTop = before + 300;
+        return el.scrollTop === before;
+      }).catch(() => true);
+      await page.waitForTimeout(200);
+      if (atEnd) break;
+    }
+    await list.openRowByCode(code);
   }
 
   // Scrolls the virtualised RFI grid INCREMENTALLY until the wanted row is
@@ -252,7 +292,10 @@ function createLinkedNcFlow({ page, note = (m) => console.log(`  ${m}`) }) {
     const list = new RFIListPage(page);
     await list.waitForGrid().catch(() => {});
 
-    const cell = page.locator('[role="gridcell"][aria-colindex="1"]').filter({ hasText: code });
+    // NOT scoped to aria-colindex="1" (2026-11-24): a reserved/frozen
+    // placeholder column can sit at colindex 1 with no content - see
+    // RFIListPage.getRowByCode's comment.
+    const cell = page.locator('[role="gridcell"]').filter({ hasText: code });
     for (let i = 0; i < 40; i += 1) {
       if (await cell.count() > 0) break;
       const atEnd = await page.locator('[role="grid"]:not([data-scope="date-picker"])').first()

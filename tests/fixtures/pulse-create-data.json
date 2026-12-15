@@ -1,0 +1,183 @@
+{
+  "_readme": [
+    "RFI / NC CREATION DATA on the new (CR5) model - read by tests/specs/58, 59 and 60 (via tests/utils/create-data.js).",
+    "Keyed by PULSE_ENV. Edit freely; no code change needed.",
+    "Field ORDER on the form: Work Location -> Package -> Work Area (-> Vendor Name for NC) -> user pickers -> the rest. Each list is scoped by the creator's WAM,",
+    "so the Work Location must be one where the creator AND every picked user are mapped (spec 57; drs-dev/pulse-qa: A-06c).",
+    "'__first__' takes the first option a dropdown offers.",
+    "creator / assignees: a user PREFIX from last-created-users.json (spec 56, e.g. \"EECR\") -> that user; an email -> that user (name = the part before @); any other text = the user's name as the picker shows it.",
+    "A creator in the flow picks the other two (RFI as CI: EE + QI; NC as QI: CI + EE); anyone else picks all three (NC as PM: CI + EE + QI).",
+    "rfiRouting / ncRouting (specs 60 / 61): `notPicked` = users of the same roles, mapped at the same place, who were NOT picked. A DECOY record is raised for them first so their 'Pending with me' is known to show records; the real one must be missing from it. The not-picked users then act on the decoy, so nothing is left pending. A prefix, an email or a name, as above.",
+    "roleUsers: on this env, who the Admin login (helpers.js adminFreshLogin / adminCredentials, spec 04) and the hierarchy roles of spec 31 (CAD/SAD/PAD/PM/EL/QL/CM) log in as, with BULK_USER_DEFAULT_PASSWORD - instead of the .env ADMIN account and spec 12's Pulse-created users. Keys = spec 31's role prefixes plus ADMIN.",
+    "CI / EE / QI of the flow specs (01, 02, 03, 08-10, 14-17, 20-22, 29, 30, 34-39 and their v2 copies) are NOT here: they come from .env (CI_/EE_/QI_ EMAIL, PASSWORD, NAME - app owner, 2026-11-02). The pickers use <ROLE>_NAME."
+  ],
+  "qa": {
+    "roleUsers": {
+      "ADMIN": "ADMCR",
+      "CAD": "CADCR",
+      "SAD": "SADCR",
+      "PAD": "PADCR",
+      "PM": "PMCR",
+      "EL": "ELCR",
+      "QL": "QLCR",
+      "CM": "CMCR"
+    },
+    "rfi": {
+      "creator": "CICR",
+      "assignees": {
+        "EE": "EECR",
+        "QI": "QICR"
+      },
+      "form": {
+        "workLocation": "A-06c",
+        "package": "Civil",
+        "workArea": "__first__",
+        "subPackage": "Piling (MMS, Inverter, LT Cable Hangers)",
+        "activity": "Piling - MMS",
+        "subActivity": "Piling - MMS",
+        "inspectionCheckpoint": "Pre Pour Inspection - Pile",
+        "inspectionChecklist": "Micro Pile Checklist"
+      }
+    },
+    "nc": {
+      "creators": [
+        {
+          "creator": "QICR",
+          "assignees": {
+            "CI": "CICR",
+            "EE": "EECR"
+          }
+        },
+        {
+          "creator": "PMCR",
+          "assignees": {
+            "CI": "CICR",
+            "EE": "EECR",
+            "QI": "QICR"
+          }
+        }
+      ],
+      "form": {
+        "workLocation": "A-06c",
+        "package": "Civil",
+        "workArea": "__first__",
+        "vendorName": "CHOUHAN",
+        "activity": "Piling - Robotic Docking System",
+        "subActivity": "Piling - Robotic Docking System",
+        "workSectionCount": 1,
+        "ncQuantity": 1,
+        "unit": "EA",
+        "defectType": "__first__",
+        "category": "Critical",
+        "targetDateClosureDays": 14
+      }
+    },
+    "rfiRouting": {
+      "notPicked": {
+        "EE": "EECRhiyUser251@adani.com",
+        "QI": "QICRawaUser251@adani.com"
+      }
+    },
+    "ncRouting": {
+      "creator": "QICR",
+      "picked": {
+        "CI": "CICR",
+        "EE": "EECR"
+      },
+      "notPicked": {
+        "CI": "CICRptcUser251@adani.com",
+        "EE": "EECRhiyUser251@adani.com"
+      }
+    }
+  },
+  "test": {
+    "_note": "2026-12-10: added for Pulse-Smoke's PS22/PS23 (multi-role) on pulse-test - tests/utils/multi-role-flow.js's seedRecords() reads rfi.form / nc.form for the catalog fields only (workLocation/workArea are overridden per call with the seed's own ground); creator/assignees here are unused by that caller but kept for shape-consistency with qa/dev. Catalog names match what PS07/09/17/18/20/21 already proved live on pulse-test's A-06c / S05b.",
+    "rfi": {
+      "creator": "CICR",
+      "assignees": {
+        "EE": "EECR",
+        "QI": "QICR"
+      },
+      "form": {
+        "workLocation": "A-06c",
+        "package": "Civil",
+        "workArea": "__first__",
+        "subPackage": "Piling (MMS, Inverter, LT Cable Hangers)",
+        "activity": "Piling - MMS",
+        "subActivity": "Piling - MMS",
+        "inspectionCheckpoint": "Pre Pour Inspection - Pile",
+        "inspectionChecklist": "Micro Pile Checklist"
+      }
+    },
+    "nc": {
+      "creators": [
+        {
+          "creator": "QICR",
+          "assignees": {
+            "CI": "CICR",
+            "EE": "EECR"
+          }
+        }
+      ],
+      "form": {
+        "workLocation": "A-06c",
+        "package": "Civil",
+        "workArea": "__first__",
+        "vendorName": "CHOUHAN",
+        "activity": "Piling - Robotic Docking System",
+        "subActivity": "Piling - Robotic Docking System",
+        "workSectionCount": 1,
+        "ncQuantity": 1,
+        "unit": "EA",
+        "defectType": "__first__",
+        "category": "Critical",
+        "targetDateClosureDays": 14
+      }
+    }
+  },
+  "dev": {
+    "_note": "2026-11-24: drs-dev now syncs to pulse-dev instead of pulse-qa (app owner). EECR/QICR/CICR here are batch 267, created+mapped fresh at Gujarat>Khavda>A-06c and S05b. Catalog fields left '__first__' - pulse-dev's package/activity/checklist names are not yet confirmed to match pulse-qa's, so every catalog-dependent dropdown takes whatever is offered rather than a specific name.",
+    "rfi": {
+      "creator": "CICR",
+      "assignees": {
+        "EE": "EECR",
+        "QI": "QICR"
+      },
+      "form": {
+        "workLocation": "A-06c",
+        "package": "__first__",
+        "workArea": "__first__",
+        "subPackage": "__first__",
+        "activity": "__first__",
+        "subActivity": "__first__",
+        "inspectionCheckpoint": "__first__",
+        "inspectionChecklist": "__first__"
+      }
+    },
+    "nc": {
+      "creators": [
+        {
+          "creator": "QICR",
+          "assignees": {
+            "CI": "CICR",
+            "EE": "EECR"
+          }
+        }
+      ],
+      "form": {
+        "workLocation": "A-06c",
+        "package": "__first__",
+        "workArea": "__first__",
+        "vendorName": "CHOUHAN",
+        "activity": "__first__",
+        "subActivity": "__first__",
+        "workSectionCount": 1,
+        "ncQuantity": 1,
+        "unit": "__first__",
+        "defectType": "__first__",
+        "category": "__first__",
+        "targetDateClosureDays": 14
+      }
+    }
+  }
+}

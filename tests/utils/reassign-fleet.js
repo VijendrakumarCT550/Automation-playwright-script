@@ -3,175 +3,215 @@ const path = require('path');
 const { environmentKey } = require('../config/environments');
 
 // ===========================================================================
-// THE REASSIGNMENT FLEET — declarative definition, and the record of what exists
+// THE REASSIGNMENT FLEET — cross-project candidates (REDESIGNED 2026-11-25)
 // ===========================================================================
-// docs/reassignment-scenarios.md needs users in PRECISE provisioning states:
-// created in particular work locations, with WAM in a particular location /
-// package / work area, or with no WAM at all. The whole point of the feature's
-// hardest scenarios is that provisioning (Add User) and WAM DISAGREE, so a
-// fleet where "roughly the right users exist" proves nothing — each member has
-// to be built to spec and known to be in that state.
+// REPLACED the old 18-member eligibility-agreement/disagreement matrix
+// (REASSIGNERS + CANDIDATES with init-only / wrong-package / wrong-work-area /
+// wrong-vendor arms) after the 2026-10-27 CR moved user creation and WAM to
+// DRS. That old design depended on TWO things DRS no longer has:
+//
+//   1. A location/project-type cascade INSIDE Add User, independent of WAM —
+//      DRS's Add User has no location field at all, so "provisioned for a
+//      location but never WAM'd" and "never provisioned at all" are now the
+//      exact same state (a DRS user with no WAM record). The app owner
+//      confirmed this directly (2026-11-25): "in new model we dont have
+//      anything like init (no WAM) now user must be mapped in the region
+//      where request to be reassigned belongs to." So that whole family of
+//      negative/init-only members is gone, not ported.
+//   2. REASSIGNERS (RA_CM/EL/QL/PM) — built to test which non-Admin tiers may
+//      reassign. docs/reassignment-scenarios.md §"Family R" already recorded
+//      the app owner's answer: Admin (any level) is who reassigns CI/EE/QI,
+//      and "Plot Admin jurisdiction tiers are not in scope for this pass." So
+//      there is nothing left for a REASSIGNERS group to prove; Admin's own
+//      login (ADMIN_EMAIL/ADMIN_PASSWORD) does the reassigning directly.
+//
+// NEW FOCUS (app owner, 2026-11-25): "our main focus in reassignment should be
+// user mapped in cross projects like solar and wind both kind of projects
+// related RFI and Reassignment is working properly, user mapped to a specific
+// package and work area in a work location is allowed to be reassigned after
+// reassignment Request moves to newly reassigned user and all others [queues
+// update correctly]." So the fleet is now: for EACH project type (solar,
+// wind), TWO candidates per RFI role (CI/EE/QI) — enough to prove "moved to
+// THIS one, not that one" when two are eligible — each properly WAM-mapped at
+// that project's own RFI ground via DRS (drs-wam.js's ensureMapped), nothing
+// else.
+//
+// SELF-HEALING (app owner): "for users use fresh users this time then apply
+// rule if users exist reassignment check otherwise if user dont exist create
+// them map them then go for reassignment" — see reassign-fleet-drs.js's
+// ensureReassignCandidate, which does exactly that.
 //
 // WHY A SEPARATE STORE FROM last-created-users.json. That file is the SMOKE
 // chain's own record, and `ensureSmokeUsers` self-heals against it by NAME
 // PREFIX. Putting fleet members in there would make the smoke chain adopt them
-// as flow users — silently changing what SM03 maps and what SM05/SM06 log in
-// as. This store is keyed per deployment the same way, and nothing else reads
-// it.
-//
-// CONFIRMED LIVE 2026-09-16 (00_inspect_created_user_can_login.spec.js): a user
-// created through Add User CAN log in with BULK_USER_DEFAULT_PASSWORD — created
-// via Admin, auth/login -> 200, landed on /dashboard. The older `…User151`
-// smoke accounts that fail with 401 were therefore disabled or created under a
-// different password; creation itself grants a usable credential.
+// as flow users. This store is keyed per deployment the same way, and nothing
+// else reads it.
 // ===========================================================================
 
 const STORE = path.join(__dirname, '..', 'fixtures', 'reassign-fleet.json');
 
-// Ground. Deliberately the two locations the rest of the suite already uses, so
-// the fleet sits on provisioned ground rather than needing new SO/DRS setup.
-// WL_A is where the record under test lives; WL_B is the "other work location"
-// arm that must NOT be eligible.
-const WL_A = 'A-06c';
-const WL_B = 'S05b';
+// One project-type entry per project this fleet covers. `ground` is the RFI
+// location/area/package the candidates are mapped at — reusing each profile's
+// own proven RFI ground (tests/config/projects.js) rather than inventing new
+// ground, so candidates sit on data already known to work for the RFI flow.
+// Work-area scarcity is a non-issue now: the app owner's instruction is to use
+// the RFI delete feature (specs 76-82) to clear any records this leaves behind
+// rather than conserve ground up front.
+const PROJECTS = {
+  solar: {
+    profileKey: 'solar-e2e',
+    projectType: 'SOLAR',
+    cluster: 'Gujarat',
+    site: 'Khavda',
+    workLocation: 'S05b',
+    workArea: 'BL03',
+    package: 'Civil',
+  },
+  wind: {
+    profileKey: 'wind-e2e',
+    projectType: 'WIND',
+    cluster: 'Gujarat',
+    site: 'Mandvi',
+    workLocation: 'WTG-Mandvi',
+    // NOT the profile's own primaryWorkArea (MNP29) - confirmed live 2026-11-25
+    // it is heavily used already (raising an RFI there failed with
+    // WORK_SECTION_NOT_FOUND on the chain's first checkpoint). MP738 measured
+    // the lowest approved-RFI count of the pool (66, vs 67-69 for the others;
+    // MNP29 itself was not re-measured but is clearly higher), so it is the
+    // least likely to need the checkpoint-retry fallback in spec 41 to work
+    // at all.
+    workArea: 'MP738',
+    package: 'Civil',
+  },
+};
 
-// WORK AREAS: BL07 ONWARDS, in BOTH work locations. App owner, 2026-09-16:
-// "you can use BL07 onwards for these activities as we are not using these work
-// regions in both A-06c and S05b".
-//
-// THIS IS AN ISOLATION RULE, NOT A PREFERENCE, and it was learned the hard way.
-// The first build of this fleet mapped RA_CM/RA_EL/RA_QL onto A-06c/**BL01** —
-// shared ground — and WAM's single-select rows REPLACE whoever held them, so it
-// silently evicted the previous Execution Lead, Quality Lead and Contractor
-// Manager there. Only the EL/QL/CM rows were touched (CI/EE/QI, which the RFI
-// and NC flows depend on, were not), and 18_wam_hierarchy.spec.js re-assigns its
-// own users each run, so nothing stayed broken — but the previous occupants
-// could not be restored, because a single-select assign does not report what it
-// overwrote.
-//
-// Everything this feature touches — the fleet's mappings AND the record under
-// test — therefore lives at BL07+.
-const WORK_AREA_MAIN = 'BL07';   // where the record under test lives
-const WORK_AREA_ALT = 'BL08';    // the "right package, wrong work area" arm
+const ROLE_LABEL = { CI: 'Contractor Incharge', EE: 'Execution Engineer', QI: 'Quality Inspector' };
+const ROLE_USER_TYPE = { CI: 'VENDOR', EE: 'AGEL', QI: 'AGEL' };
+const CANDIDATES_PER_ROLE = 2;
 
-// PACKAGES: Civil and Electrical ONLY (app owner, 2026-09-16). Mechanical
-// exists for the wind project type and must never appear in this fleet.
-const PKG_MAIN = 'Civil';
-const PKG_OTHER = 'Electrical';
-
-// THE VENDOR-SIDE ROLES NEED A SERVICE ORDER IN THEIR WAM FILTERS.
-//
-// Confirmed from 18_wam_hierarchy.spec.js (validated 2026-08-21), whose
-// per-role filter table is the authority here:
-//
-//   work-AREA rows : Execution Engineer, Quality Inspector, Execution Lead,
-//                    Quality Lead, and — WITH a serviceOrder — Contractor
-//                    Incharge and Contractor Manager
-//   work-LOCATION  : Project Manager, Plot Admin
-//   site rows      : Site Admin
-//
-// Measured live 2026-09-16 and it matches: EL/QL were offered BL01..BL08, PM was
-// offered 81 work locations, and Contractor Manager was offered NOTHING — because
-// the filters omitted the Service Order. The two VENDOR roles are the ones gated
-// behind it, which is the whole CI candidate group as well as the CM reassigner,
-// so getting this wrong would have blocked the fleet rather than one member.
-const SERVICE_ORDER = 'M S CHOUHAN INFRAVENTURES';
-
-// A DIFFERENT vendor, for the "CI from another vendor must not be offered" arm.
-// Any of the 389 offered under "Service Contractor" would do; this one is
-// pinned so the fleet is reproducible rather than dependent on list order.
-const OTHER_VENDOR = 'SATYASARA ENERGY PVT LTD';
-
-// A WIND work location in the SAME site (Khavda), so the multi-project-type
-// member needs no second site. See docs/work-region-hierarchy.md.
-const WIND_WL = 'WTG-Khavda';
-
-// Roles whose WAM rows only appear once a Service Order is chosen.
-const VENDOR_SIDE_ROLES = ['Contractor Incharge', 'Contractor Manager'];
-
-function serviceOrderFor(role) {
-  return VENDOR_SIDE_ROLES.includes(role) ? SERVICE_ORDER : undefined;
+// { key, project, role (label), roleKey, userType, ground } for every
+// (project x role x slot) this fleet needs. `key` is stable and used both as
+// the store's record key and as the DRS-side naming slug (see mintIdentity).
+function candidateList() {
+  const out = [];
+  for (const [project, ground] of Object.entries(PROJECTS)) {
+    for (const roleKey of Object.keys(ROLE_LABEL)) {
+      for (let n = 1; n <= CANDIDATES_PER_ROLE; n += 1) {
+        out.push({
+          key: `${project.toUpperCase()}_${roleKey}_${n}`,
+          project,
+          role: ROLE_LABEL[roleKey],
+          roleKey,
+          userType: ROLE_USER_TYPE[roleKey],
+          ground,
+        });
+      }
+    }
+  }
+  return out;
 }
 
-// ---------------------------------------------------------------------------
-// GROUP 1 — the reassigners (Family R)
-// ---------------------------------------------------------------------------
-// One per row of the app owner's "Reassignment Rules by Role" screen. They are
-// WAM-mapped on WL_A because a reassigner has to be able to SEE the records it
-// would reassign — whether that is actually required is itself a finding the
-// recon reports, but mapping them is the realistic configuration.
-const REASSIGNERS = [
-  // workArea pinned to the free band — see WORK_AREA_MAIN. Project Manager is
-  // mapped at WORK-LOCATION granularity, so it takes no work area at all.
-  { key: 'RA_CM', role: 'Contractor Manager', userType: 'VENDOR', workLocations: [WL_A, WL_B], wam: { workLocation: WL_A, package: PKG_MAIN, workArea: WORK_AREA_MAIN } },
-  { key: 'RA_EL', role: 'Execution Lead', userType: 'AGEL', workLocations: [WL_A, WL_B], wam: { workLocation: WL_A, package: PKG_MAIN, workArea: WORK_AREA_MAIN } },
-  { key: 'RA_QL', role: 'Quality Lead', userType: 'AGEL', workLocations: [WL_A, WL_B], wam: { workLocation: WL_A, package: PKG_MAIN, workArea: WORK_AREA_MAIN } },
-  { key: 'RA_PM', role: 'Project Manager', userType: 'AGEL', workLocations: [WL_A, WL_B], wam: { workLocation: WL_A, package: PKG_MAIN } },
-];
+// RE-ADDED 2026-11-25 (app owner, after reviewing spec 44's premise): WHO MAY
+// REASSIGN WHAT is its own question, distinct from "is a candidate eligible" -
+// docs/reassignment-scenarios.md's Family R lists five tiers (CM->CI, EL->EE,
+// QL->QI, PM->EE+QI, Admin->all three), not just Admin. ONE per role per
+// project (not two - a reassigner's own identity is never the thing under
+// test, only what it is PERMITTED to do), WAM-mapped the same way as a
+// candidate: CR2 makes every role's grant work-location-level now, so there is
+// no more PM-is-work-location-only / EL-QL-are-work-area special case to
+// encode (see spec 40's old applyWam comment) - one grant shape fits everyone.
+const REASSIGNER_ROLE_LABEL = {
+  CM: 'Contractor Manager', EL: 'Execution Lead', QL: 'Quality Lead', PM: 'Project Manager',
+};
+const REASSIGNER_USER_TYPE = { CM: 'VENDOR', EL: 'AGEL', QL: 'AGEL', PM: 'AGEL' };
 
-// ---------------------------------------------------------------------------
-// GROUP 2 — the candidates (Families E and C)
-// ---------------------------------------------------------------------------
-// Each row is one cell of docs/reassignment-scenarios.md §2. `wam: null` means
-// "created, never mapped" — the init-only state the app owner confirmed is
-// enough to be assignable.
-const CANDIDATES = [
-  // --- CI (VENDOR; same vendor as the record unless marked otherwise) -------
-  { key: 'CI_A', role: 'Contractor Incharge', userType: 'VENDOR', workLocations: [WL_A], wam: null,
-    probes: 'init-only, same work location' },
-  { key: 'CI_B', role: 'Contractor Incharge', userType: 'VENDOR', workLocations: [WL_A, WL_B],
-    wam: { workLocation: WL_B, package: PKG_OTHER },
-    probes: 'THE HEADLINE CASE — eligible via WL_A, but every mapping is in WL_B/Electrical' },
-  { key: 'CI_C', role: 'Contractor Incharge', userType: 'VENDOR', workLocations: [WL_A, WL_B],
-    wam: { workLocation: WL_A, package: PKG_MAIN, workArea: WORK_AREA_MAIN },
-    probes: 'control arm — fully mapped where the record lives' },
-  { key: 'CI_D', role: 'Contractor Incharge', userType: 'VENDOR', workLocations: [WL_A],
-    wam: { workLocation: WL_A, package: PKG_OTHER },
-    probes: 'right location, wrong package' },
-  { key: 'CI_E', role: 'Contractor Incharge', userType: 'VENDOR', workLocations: [WL_A],
-    wam: { workLocation: WL_A, package: PKG_MAIN, workArea: WORK_AREA_ALT },
-    probes: 'right location and package, WRONG work area (record is on ' + WORK_AREA_MAIN + ')' },
-  { key: 'CI_F', role: 'Contractor Incharge', userType: 'VENDOR', workLocations: [WL_B], wam: null,
-    probes: 'NEGATIVE — other work location only, must not be eligible' },
-  { key: 'CI_G', role: 'Contractor Incharge', userType: 'VENDOR', workLocations: [WL_A], wam: null,
-    vendor: OTHER_VENDOR,
-    probes: 'NEGATIVE — right work location, DIFFERENT vendor, must not be eligible' },
+function reassignerList() {
+  const out = [];
+  for (const [project, ground] of Object.entries(PROJECTS)) {
+    for (const roleKey of Object.keys(REASSIGNER_ROLE_LABEL)) {
+      out.push({
+        key: `${project.toUpperCase()}_${roleKey}`,
+        project,
+        role: REASSIGNER_ROLE_LABEL[roleKey],
+        roleKey,
+        userType: REASSIGNER_USER_TYPE[roleKey],
+        ground,
+      });
+    }
+  }
+  return out;
+}
 
-  // --- EE / QI (AGEL, no vendor) -------------------------------------------
-  { key: 'EE_A', role: 'Execution Engineer', userType: 'AGEL', workLocations: [WL_A], wam: null,
-    probes: 'init-only baseline' },
-  { key: 'EE_B', role: 'Execution Engineer', userType: 'AGEL', workLocations: [WL_A, WIND_WL],
-    projectTypes: ['SOLAR', 'WIND'], wam: null,
-    probes: 'multi-project-type — solar AND wind provisioning, no WAM' },
-  { key: 'EE_C', role: 'Execution Engineer', userType: 'AGEL', workLocations: [WL_A, WL_B],
-    wam: { workLocation: WL_B, package: PKG_OTHER },
-    probes: 'mapped in WL_B/Electrical, init-only in WL_A' },
-  { key: 'EE_D', role: 'Execution Engineer', userType: 'AGEL', workLocations: [WL_A],
-    wam: { workLocation: WL_A, package: PKG_MAIN, workArea: WORK_AREA_MAIN }, probes: 'control arm' },
+// CROSS-PROJECT CANDIDATES — app owner, 2026-11-25: "person having mapping in
+// different project types also able to submit/review request" is now part of
+// the main reassignment focus, distinct from "two candidates per role per
+// project" above. ONE user per role (CI/EE/QI), WAM-mapped to BOTH a Solar and
+// a Wind ground at once (a single DRS user, two place grants) — proving a
+// single identity can create/review in Solar and Wind without the two
+// interfering. Built and WAM-mapped by its own step in
+// 30_reassign_fleet_setup.spec.js (applyWam's single-ground shape does not fit
+// a two-ground member, so these are not part of groupFor()'s generic loop).
+//
+// CI NEEDS ITS OWN WIND GROUND, DIFFERENT FROM EE/QI's. A Contractor Incharge
+// is VENDOR-type and tied to one vendor at creation; PROJECTS.wind
+// (WTG-Mandvi) is GODARA's ground, not Solar's CHOUHAN, so a CI created under
+// CHOUHAN could not do real work there. The app owner pointed at the fix
+// (2026-11-25): "for CI we can use WTG khavda as there are so many SO of MS
+// chouhan mapped in WTG khavda." Confirmed in
+// tests/fixtures/so-mapping-baseline/wind-e2e-KH52.json: WTG-Khavda/KH52/Civil
+// has CHOUHAN SOs (5710014785) on several activities, including "1. DT",
+// whose Pre-Activity Work checkpoint is one of the five independent,
+// no-predecessor starts in the Civil dependency spine (tests/config/
+// projects.js's wind-e2e checkpointChain, entry A1.14.1) — raisable on a fresh
+// work area with no chain-walking needed. EE/QI have no such binding, so they
+// keep using PROJECTS.wind (WTG-Mandvi) like every other wind candidate.
+const CROSS_CI_WIND_GROUND = {
+  projectType: 'WIND',
+  cluster: 'Gujarat',
+  site: 'Khavda',
+  workLocation: 'WTG-Khavda',
+  workArea: 'KH 52',
+  package: 'Civil',
+};
 
-  { key: 'QI_A', role: 'Quality Inspector', userType: 'AGEL', workLocations: [WL_A], wam: null,
-    probes: 'init-only baseline' },
-  { key: 'QI_C', role: 'Quality Inspector', userType: 'AGEL', workLocations: [WL_A, WL_B],
-    wam: { workLocation: WL_B, package: PKG_OTHER },
-    probes: 'mapped in WL_B/Electrical, init-only in WL_A' },
-  { key: 'QI_D', role: 'Quality Inspector', userType: 'AGEL', workLocations: [WL_A],
-    wam: { workLocation: WL_A, package: PKG_MAIN, workArea: WORK_AREA_MAIN }, probes: 'control arm' },
-];
+// The checkpoint CROSS_CI raises on its Wind ground — see CROSS_CI_WIND_GROUND's
+// comment. No predecessor, no checklist rows (expectObservations: false), so
+// there is nothing to walk or fill beyond the standard required attachment.
+//
+// "2. HT Foundation", NOT "1. DT" — a first attempt (2026-11-25) selected DT's
+// Work Section and then failed at a LATER step (the EE picker, before
+// CROSS_EE/QI were mapped at this location); the Work Section was gone on the
+// retry anyway. Confirmed project landmine: *selecting* a Work Section, even
+// without submitting, permanently consumes it (reference_silent_noop_landmines
+// memory / docs/automation-coverage-and-gaps.md). HT Foundation is KH 52's
+// other independent-start Chouhan-mapped Civil activity (wind-e2e-KH52.json),
+// so this spec always has a fresh fallback if DT is ever burned again.
+const CROSS_CI_WIND_CHECKPOINT = {
+  subPackage: 'USS Civil and Structural',
+  activity: '2. HT Foundation',
+  subActivity: 'Pre-Activity Work',
+  checkpoint: 'Pre-Activity Checkpoint',
+  checklist: 'Documents and report information',
+  expectObservations: false,
+};
 
-// ALL MEMBERS ARE NOW CONSTRUCTIBLE. The last two were unblocked on 2026-09-16
-// by 00_inspect_add_user_fields.spec.js, which read the dialog instead of
-// guessing at it:
-//   CI-G — the Vendor dropdown offers 389 vendors under "Service Contractor",
-//          so a CI under a different vendor is easy to build.
-//   EE-B — Project type IS rendered (for AGEL *and* VENDOR roles) and offers
-//          SOLAR/WIND/PSS/INFRA/BESS/TRANSMISSION_LINE, so a user can be scoped
-//          to two project types at once.
-const DEFERRED = [];
+function crossList() {
+  return Object.keys(ROLE_LABEL).map((roleKey) => ({
+    key: `CROSS_${roleKey}`,
+    role: ROLE_LABEL[roleKey],
+    roleKey,
+    userType: ROLE_USER_TYPE[roleKey],
+    grounds: {
+      solar: PROJECTS.solar,
+      wind: roleKey === 'CI' ? CROSS_CI_WIND_GROUND : PROJECTS.wind,
+    },
+  }));
+}
 
 function groupFor(name) {
-  if (name === 'reassigners') return REASSIGNERS;
-  if (name === 'candidates') return CANDIDATES;
-  return [...REASSIGNERS, ...CANDIDATES];
+  if (name === 'reassigners') return reassignerList();
+  if (name === 'candidates') return candidateList();
+  return [...candidateList(), ...reassignerList()];
 }
 
 // ---------------------------------------------------------------------------
@@ -199,28 +239,19 @@ function recordMember(member, env = environmentKey()) {
   return member;
 }
 
-// THE NAMING FORMAT — `RA<KEY><stamp>`, e.g. RACIA78150031, RARACM20090635.
+// THE NAMING FORMAT — `RA<KEY><stamp>`, e.g. RASOLARCI178150031.
 //
 //   RA      fixed prefix: "reassignment". Never reused by any other fleet.
-//   <KEY>   the member key with separators stripped — CI_A -> CIA, RA_CM -> RACM.
-//           So the member's ROLE IN THE MATRIX is readable straight off the name
-//           in the app's user list, which matters when inspecting by hand.
+//   <KEY>   the member key with separators stripped, so the project/role/slot
+//           is readable straight off the name in DRS Users / Pulse.
 //   <stamp> the last 6 digits of Date.now() plus 2 random digits — uniqueness
-//           only; it carries no meaning and is not expected to be read.
+//           only.
 //
-// Email is the lowercased name @adani.com; phone is 10 digits from the same
-// stamp. Kept as-is by the app owner's decision (2026-09-16), documented here
-// rather than changed.
-//
-// WHY IT DELIBERATELY DIFFERS FROM THE REPO'S OWN SCHEME. Everything else in
-// this suite uses `user-counter-utils.generateUserIdentity`:
-// `<PREFIX><3 letters>User<n>` (CISLcliUser151), numbered from the shared
-// counter in fixtures/user-creation-counter.json. This fleet must NOT use that
-// shape, because `ensureSmokeUsers` self-heals the smoke fleet by matching on
-// NAME PREFIX — a reassignment user called CISL…User<n> would be adopted as a
-// smoke flow user, silently changing what SM03 maps and what SM05/SM06 log in
-// as. The `RA` prefix is what keeps the two fleets disjoint, and it must stay
-// disjoint when these specs move into tests/smoke/ (see docs section 6).
+// WHY IT DELIBERATELY DIFFERS FROM THE REPO'S OWN SMOKE SCHEME
+// (`user-counter-utils.generateUserIdentity`): `ensureSmokeUsers` self-heals
+// the smoke fleet by matching on NAME PREFIX, so a reassignment user using
+// that shape would be silently adopted as a smoke flow user. The `RA` prefix
+// keeps the two fleets disjoint.
 function mintIdentity(key) {
   const stamp = String(Date.now()).slice(-6) + Math.floor(Math.random() * 90 + 10);
   const slug = key.replace(/[^A-Za-z0-9]/g, '');
@@ -232,8 +263,8 @@ function mintIdentity(key) {
 }
 
 module.exports = {
-  STORE, WL_A, WL_B, WIND_WL, OTHER_VENDOR, WORK_AREA_MAIN, WORK_AREA_ALT,
-  PKG_MAIN, PKG_OTHER, SERVICE_ORDER, VENDOR_SIDE_ROLES, serviceOrderFor,
-  REASSIGNERS, CANDIDATES, DEFERRED,
-  groupFor, loadFleet, fleetFor, recordMember, mintIdentity,
+  STORE, PROJECTS, ROLE_LABEL, ROLE_USER_TYPE, CANDIDATES_PER_ROLE,
+  REASSIGNER_ROLE_LABEL, REASSIGNER_USER_TYPE,
+  CROSS_CI_WIND_GROUND, CROSS_CI_WIND_CHECKPOINT,
+  candidateList, reassignerList, crossList, groupFor, loadFleet, fleetFor, recordMember, mintIdentity,
 };

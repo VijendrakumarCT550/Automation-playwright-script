@@ -1,8 +1,24 @@
+// ===========================================================================
+// 04 v2 — ADMIN LOGIN + DASHBOARD ON THE NEW ASSIGNMENT MODEL.
+// Copy of 04_admin_login_dashboard.spec.js (unchanged, old model). On the new
+// model (CR set 2026-10-27, docs/cr-drs-user-management-and-assignment-model.md)
+// users are created in DRS, so Admin is roleUsers.ADMIN from
+// tests/fixtures/pulse-create-data.json (spec 56's ADMCR on pulse-qa), not the
+// .env account. Skips on an environment without that block.
+// Passed on pulse-qa 2026-11-02: widgets and the Admin menu (SO Mapping, Users,
+// Configuration) as before; Users is still in Pulse's menu.
+// Run: npx cross-env PULSE_ENV=qa playwright test tests/specs/04_admin_login_dashboard.spec.js --workers=1
+// ===========================================================================
 const { test, expect } = require('@playwright/test');
 const LoginPage     = require('../pages/LoginPage');
 const DashboardPage = require('../pages/DashboardPage');
+// .env ADMIN, or roleUsers.ADMIN on a new-model env (tests/fixtures/pulse-create-data.json).
+const { adminCredentials } = require('../utils/helpers');
 
-test.describe('Admin - Login and Dashboard', () => {
+const { createData: _v2Data } = require('../utils/create-data');
+test.skip(!((_v2Data() || {}).roleUsers), 'v2 = new assignment model: needs a roleUsers block for this PULSE_ENV in tests/fixtures/pulse-create-data.json');
+
+test.describe('Admin - Login and Dashboard (v2, new model)', () => {
 
   test('Admin can login with a fresh session and reach the dashboard', async ({ browser }) => {
     // Admin is an already-active/online account — login and dashboard load
@@ -20,7 +36,8 @@ test.describe('Admin - Login and Dashboard', () => {
     try {
       const login = new LoginPage(page);
       await login.goto();
-      await login.login(process.env.ADMIN_EMAIL, process.env.ADMIN_PASSWORD);
+      const admin = adminCredentials();
+      await login.login(admin.email, admin.password);
 
       await expect(page).not.toHaveURL(/.*\/login.*/i);
 

@@ -1,112 +1,72 @@
 const { test, expect } = require('@playwright/test');
-const LoginPage        = require('../pages/LoginPage');
-const DashboardPage    = require('../pages/DashboardPage');
-const MyTasksPage      = require('../pages/MyTasksPage');
-const RFICreatePage    = require('../pages/RFICreatePage');
-const RFIChecklistPage = require('../pages/RFIChecklistPage');
+const { loginAsRole } = require('../utils/helpers');
+const { createData, envFlowUser, envAssignees, createRfiWithAssignees } = require('../utils/create-data');
 
-const TOTAL_RFIS = 10;
+// ===========================================================================
+// 03 v2 — BULK RFI CREATION BY THE CI ON THE NEW ASSIGNMENT MODEL.
+// Copy of 03_rfi_bulk_create.spec.js (old model: .env CI, no pickers). Here:
+//   * the CI is the .env CI_ user (on pulse-qa the DRS-created CR batch of
+//     specs 56/57), via loginAsRole('CI');
+//   * every RFI picks the .env EE and QI on the form (EE_NAME / QI_NAME), using
+//     the shared create-data.js steps - a create that fails part-way is
+//     cancelled, so the CI keeps no autosaved draft;
+//   * same ground as the original - A-06c / BL03 - kept apart from the flow
+//     regression's BL01. Each RFI consumes one Work Section for good.
+// RFI_BULK_COUNT=<n> overrides the count (default 10). Skips on an environment
+// without the new-model block.
+// Run: npx cross-env PULSE_ENV=qa playwright test tests/specs/03_rfi_bulk_create.spec.js --workers=1
+// ===========================================================================
 
-const RFI_DATA = {
-  // workLocation:         null,
-  workLocation:         'A-06c',
-  workArea:             'BL03',
-  package:              'Civil',
-  // subPackage:           'Piling (MMS, Inverter, LT Cable Hangers) + IDT Civil & Structural',
-  subPackage:           'Piling (MMS, Inverter, LT Cable Hangers)',
-  activity:             'Piling - MMS',
-  subActivity:          'Piling - MMS',
-  rfiQuantity:          null,
-  unit:                 null,
-  subContractor:        null,
-  inspectionCheckpoint: 'Pre Pour Inspection - Pile',
-  inspectionChecklist:  'Micro Pile Checklist',
-};
+const TOTAL_RFIS = Number(process.env.RFI_BULK_COUNT || 10);
+const WORK_AREA = 'BL05';
+const data = createData() || {};
 
-test.describe('RFI Bulk Creation - CI', () => {
-  let page;
+test.describe('RFI Bulk Creation - CI (v2, new model)', () => {
+  test.skip(!data.rfi, 'v2 = new assignment model: needs rfi for this PULSE_ENV in tests/fixtures/pulse-create-data.json');
+
+  let context, page, creator;
   const results = [];
 
   test.beforeAll(async ({ browser }) => {
-    // beforeAll has its own timeout ceiling (defaults to playwright.config.js's
-    // `timeout: 600000`), separate from test.setTimeout() below which only
-    // covers the test() body. DashboardPage's spinner wait alone is also
-    // 600000ms, so this needs real headroom above that.
     test.setTimeout(15 * 60 * 1000);
-
-    const context = await browser.newContext({
-      permissions: ['geolocation'],
+    context = await browser.newContext({
+      permissions: ['geolocation', 'camera'],
       geolocation: { latitude: 23.0225, longitude: 72.5714 },
     });
-    await context.clearCookies();
     page = await context.newPage();
-
-    const login = new LoginPage(page);
-    await login.goto();
-    await login.login(process.env.CI_EMAIL, process.env.CI_PASSWORD);
-
-    const dashboard = new DashboardPage(page);
-    await dashboard.waitForLoad();
-    await dashboard.goToMyTasks();
+    creator = envFlowUser('CI');
+    await loginAsRole(page, 'CI');
   });
 
   test.afterAll(async () => {
-    console.log('\n=== Bulk RFI Creation Summary ===');
-    results.forEach(r =>
-      console.log(`  RFI ${String(r.index).padStart(2, '0')}: ${r.status}${r.error ? ' — ' + r.error : ''}`)
-    );
-    const submitted = results.filter(r => r.status === 'submitted').length;
-    console.log(`\n  Total submitted: ${submitted} / ${TOTAL_RFIS}`);
-    await page.close();
+    console.log('\n=== Bulk RFI Creation Summary (v2) ===');
+    results.forEach((r) => console.log(
+      `  RFI ${String(r.index).padStart(2, '0')}: ${r.status}` +
+      `${r.code ? ` — ${r.code}` : ''}${r.picked ? ` — EE ${r.picked.EE}, QI ${r.picked.QI}` : ''}` +
+      `${r.error ? ` — ${r.error}` : ''}`
+    ));
+    console.log(`\n  Total submitted: ${results.filter((r) => r.status === 'submitted').length} / ${TOTAL_RFIS}`);
+    if (context) await context.close();
   });
 
-  test(`Create ${TOTAL_RFIS} RFIs as CI in a single session`, async () => {
-    // Allow up to 45 min for 15 RFIs (~3 min each including form fill + checklist)
-    test.setTimeout(45 * 60 * 1000);
+  test(`Create ${TOTAL_RFIS} RFIs as CI in a single session, each picking its EE and QI`, async () => {
+    test.setTimeout(Math.max(45, TOTAL_RFIS * 4) * 60 * 1000);
+    const rfi = { ...data.rfi, assignees: envAssignees(['EE', 'QI']), form: { ...data.rfi.form, workArea: WORK_AREA } };
 
-    for (let i = 1; i <= TOTAL_RFIS; i++) {
+    for (let i = 1; i <= TOTAL_RFIS; i += 1) {
       console.log(`\n→ RFI ${i}/${TOTAL_RFIS}: starting`);
-
       try {
-        // Navigate to My Tasks and cancel any auto-resumed draft from previous iteration
-        for (let attempt = 0; attempt < 5; attempt++) {
-          await page.goto(`${process.env.BASE_URL}/my-tasks`);
-          await page.waitForTimeout(30);
-          if (!page.url().includes('/create')) break;
-          const cancelBtn = page.getByRole('button', { name: 'Cancel' });
-          if (await cancelBtn.isVisible({ timeout: 30 }).catch(() => false)) {
-            await cancelBtn.click();
-            await page.waitForTimeout(30);
-          }
-        }
-
-        const myTasks = new MyTasksPage(page);
-        await myTasks.waitForLoad();
-        await myTasks.clickCreateRFI();
-
-        const rfiCreate = new RFICreatePage(page);
-        await rfiCreate.fillForm(RFI_DATA);
-        await rfiCreate.clickProceed();
-
-        const checklist = new RFIChecklistPage(page);
-        await checklist.fillAllObservations('OK - as per standard', true);
-        await checklist.submitRFI();
-
-        results.push({ index: i, status: 'submitted' });
-        console.log(`✓ RFI ${i} submitted`);
-
-        // Brief pause between submissions
-        await page.waitForTimeout(30);
-
+        const res = await createRfiWithAssignees(page, rfi, creator);
+        results.push({ index: i, status: 'submitted', code: res.code, picked: res.picked });
+        console.log(`✓ RFI ${i} submitted — ${res.code || res.id} (Work Section ${res.workSection})`);
       } catch (err) {
         const msg = err.message.split('\n')[0];
         results.push({ index: i, status: 'failed', error: msg });
         console.log(`✗ RFI ${i} failed: ${msg}`);
-        // Continue to next iteration — don't abort on a single failure
+        // Continue to the next one - one failure does not end the batch.
       }
     }
 
-    const submitted = results.filter(r => r.status === 'submitted').length;
-    expect(submitted).toBeGreaterThan(0);
+    expect(results.filter((r) => r.status === 'submitted').length, 'No RFI was created at all').toBeGreaterThan(0);
   });
 });

@@ -14,4 +14,4 @@ const { specOnDrs, blArea, runSpecBody } = require('./spec-on-drs');
 // ===========================================================================
 
 specOnDrs({ roles: ['CI', 'EE', 'QI'], ground: { workArea: blArea(8) }, wam: { label: 'IN11 prereq' } });
-runSpecBody(require.resolve('../specs/37_rfi_linked_nc_multi.body.js'));
+runSpecBody(require.resolve('../specs/bodies/27_rfi_linked_nc_multi.body.js'));

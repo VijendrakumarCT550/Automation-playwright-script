@@ -12,3 +12,11 @@ qa-oom-capture/
 drs-explore/
 onboarding-reports/
 onboarding-smoke-reports/
+
+# Cloned Pulse app source (white-box reference only, own nested .git, never ours to track)
+Pulse-DRS/
+
+# ad-hoc manual-run artifacts (screenshots/aria dumps, JSON/log reports)
+inspect-output/
+reports/
+run-*.log

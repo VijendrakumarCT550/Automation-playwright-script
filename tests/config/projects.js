@@ -52,7 +52,12 @@ const SOLAR_REGRESSION = {
 
   vendor: {
     category: 'Service Contractor',
-    name: 'M S CHOUHAN INFRAVENTURES',
+    // Full legal name, confirmed live 2026-11-25 against DRS's own vendor
+    // picker (auth-mgmt's Add User dialog) — it does an EXACT match, and the
+    // option reads "M S CHOUHAN INFRAVENTURES PVT LTD", not the short form.
+    // The short form still worked on Pulse's own (fuzzy-matching) vendor
+    // fields, which is why this went unnoticed until DRS user creation needed it.
+    name: 'M S CHOUHAN INFRAVENTURES PVT LTD',
     // Full SO string as SO Mapping renders it. Matching on vendor name alone
     // is unsafe — see WIND_E2E.serviceOrder's comment on the five BAUER SOs.
     serviceOrder: null, // not needed: mapping already exists for this tier
@@ -572,7 +577,10 @@ const SOLAR_E2E = {
 
   vendor: {
     category: 'Service Contractor',
-    name: 'M S CHOUHAN INFRAVENTURES',
+    // Full legal name — see SOLAR_REGRESSION.vendor.name's comment (DRS's own
+    // vendor picker needs the exact "PVT LTD" form; the short form only
+    // worked on Pulse's fuzzy-matching fields).
+    name: 'M S CHOUHAN INFRAVENTURES PVT LTD',
     // CONFIRMED live: at SOLAR / A-06c / Civil the Service Order dropdown holds
     // 32 options, exactly ONE of which is CHOUHAN — and ADVAIT (the vendor
     // originally named for the since-dropped A16b location) has ZERO. Service

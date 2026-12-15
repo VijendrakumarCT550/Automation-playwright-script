@@ -1,0 +1,410 @@
+{
+  "qa": {
+    "batch": 264,
+    "partial": "hand-recorded from the batch-264 approved lists while building spec 75; spec 74 overwrites this entry with all 32 records on its next full run",
+    "records": [
+      {
+        "key": "RFI approved (B)",
+        "kind": "rfi",
+        "stage": "approved",
+        "pair": "B",
+        "ends": "approved",
+        "code": "RFI-A-06c-BL07-CIV-259",
+        "ci": "SCuserMULTI",
+        "ee": "TPIAuserMULTI",
+        "qi": "AGELuserMULTI"
+      },
+      {
+        "key": "RFI approved (A)",
+        "kind": "rfi",
+        "stage": "approved",
+        "pair": "A",
+        "ends": "approved",
+        "code": "RFI-A-06c-BL07-CIV-251",
+        "ci": "SCuserMULTI",
+        "ee": "AGELuserMULTI",
+        "qi": "TPIAuserMULTI"
+      },
+      {
+        "key": "NC approved (B)",
+        "kind": "nc",
+        "stage": "approved",
+        "pair": "B",
+        "ends": "approved",
+        "code": "NC-A-06c-BL02-CIV-151",
+        "ci": "SCuserMULTI",
+        "ee": "TPIAuserMULTI",
+        "qi": "AGELuserMULTI"
+      },
+      {
+        "key": "NC approved (A)",
+        "kind": "nc",
+        "stage": "approved",
+        "pair": "A",
+        "ends": "approved",
+        "code": "NC-A-06c-BL02-CIV-143",
+        "ci": "SCuserMULTI",
+        "ee": "AGELuserMULTI",
+        "qi": "TPIAuserMULTI"
+      }
+    ]
+  },
+  "test": {
+    "batch": 308,
+    "seededAt": "2026-12-14T08:41:06.000Z",
+    "records": [
+      {
+        "key": "RFI approved (A)",
+        "kind": "rfi",
+        "stage": "approved",
+        "pair": "A",
+        "ends": "approved",
+        "code": "RFI-A-06c-BL07-CIV-754",
+        "ci": "SCuserMULTI",
+        "ee": "AGELuserMULTI",
+        "qi": "TPIAuserMULTI"
+      },
+      {
+        "key": "RFI ci-ee-rejected (A)",
+        "kind": "rfi",
+        "stage": "ci-ee-rejected",
+        "pair": "A",
+        "ends": "CI",
+        "code": "RFI-A-06c-BL07-CIV-755",
+        "ci": "SCuserMULTI",
+        "ee": "AGELuserMULTI",
+        "qi": "TPIAuserMULTI"
+      },
+      {
+        "key": "RFI ci-qi-rejected (A)",
+        "kind": "rfi",
+        "stage": "ci-qi-rejected",
+        "pair": "A",
+        "ends": "CI",
+        "code": "RFI-A-06c-BL07-CIV-756",
+        "ci": "SCuserMULTI",
+        "ee": "AGELuserMULTI",
+        "qi": "TPIAuserMULTI"
+      },
+      {
+        "key": "RFI ee-v1 (A)",
+        "kind": "rfi",
+        "stage": "ee-v1",
+        "pair": "A",
+        "ends": "EE",
+        "code": "RFI-A-06c-BL07-CIV-757",
+        "ci": "SCuserMULTI",
+        "ee": "AGELuserMULTI",
+        "qi": "TPIAuserMULTI"
+      },
+      {
+        "key": "RFI ee-v2 (A)",
+        "kind": "rfi",
+        "stage": "ee-v2",
+        "pair": "A",
+        "ends": "EE",
+        "code": "RFI-A-06c-BL07-CIV-758",
+        "ci": "SCuserMULTI",
+        "ee": "AGELuserMULTI",
+        "qi": "TPIAuserMULTI"
+      },
+      {
+        "key": "RFI qi-v1 (A)",
+        "kind": "rfi",
+        "stage": "qi-v1",
+        "pair": "A",
+        "ends": "QI",
+        "code": "RFI-A-06c-BL07-CIV-759",
+        "ci": "SCuserMULTI",
+        "ee": "AGELuserMULTI",
+        "qi": "TPIAuserMULTI"
+      },
+      {
+        "key": "RFI qi-v2 (A)",
+        "kind": "rfi",
+        "stage": "qi-v2",
+        "pair": "A",
+        "ends": "QI",
+        "code": "RFI-A-06c-BL07-CIV-760",
+        "ci": "SCuserMULTI",
+        "ee": "AGELuserMULTI",
+        "qi": "TPIAuserMULTI"
+      },
+      {
+        "key": "RFI qi-v3 (A)",
+        "kind": "rfi",
+        "stage": "qi-v3",
+        "pair": "A",
+        "ends": "QI",
+        "code": "RFI-A-06c-BL07-CIV-761",
+        "ci": "SCuserMULTI",
+        "ee": "AGELuserMULTI",
+        "qi": "TPIAuserMULTI"
+      },
+      {
+        "key": "RFI approved (B)",
+        "kind": "rfi",
+        "stage": "approved",
+        "pair": "B",
+        "ends": "approved",
+        "code": "RFI-A-06c-BL07-CIV-762",
+        "ci": "SCuserMULTI",
+        "ee": "TPIAuserMULTI",
+        "qi": "AGELuserMULTI"
+      },
+      {
+        "key": "RFI ci-ee-rejected (B)",
+        "kind": "rfi",
+        "stage": "ci-ee-rejected",
+        "pair": "B",
+        "ends": "CI",
+        "code": "RFI-A-06c-BL07-CIV-763",
+        "ci": "SCuserMULTI",
+        "ee": "TPIAuserMULTI",
+        "qi": "AGELuserMULTI"
+      },
+      {
+        "key": "RFI ci-qi-rejected (B)",
+        "kind": "rfi",
+        "stage": "ci-qi-rejected",
+        "pair": "B",
+        "ends": "CI",
+        "code": "RFI-A-06c-BL07-CIV-764",
+        "ci": "SCuserMULTI",
+        "ee": "TPIAuserMULTI",
+        "qi": "AGELuserMULTI"
+      },
+      {
+        "key": "RFI ee-v1 (B)",
+        "kind": "rfi",
+        "stage": "ee-v1",
+        "pair": "B",
+        "ends": "EE",
+        "code": "RFI-A-06c-BL07-CIV-765",
+        "ci": "SCuserMULTI",
+        "ee": "TPIAuserMULTI",
+        "qi": "AGELuserMULTI"
+      },
+      {
+        "key": "RFI ee-v2 (B)",
+        "kind": "rfi",
+        "stage": "ee-v2",
+        "pair": "B",
+        "ends": "EE",
+        "code": "RFI-A-06c-BL07-CIV-766",
+        "ci": "SCuserMULTI",
+        "ee": "TPIAuserMULTI",
+        "qi": "AGELuserMULTI"
+      },
+      {
+        "key": "RFI qi-v1 (B)",
+        "kind": "rfi",
+        "stage": "qi-v1",
+        "pair": "B",
+        "ends": "QI",
+        "code": "RFI-A-06c-BL07-CIV-767",
+        "ci": "SCuserMULTI",
+        "ee": "TPIAuserMULTI",
+        "qi": "AGELuserMULTI"
+      },
+      {
+        "key": "RFI qi-v2 (B)",
+        "kind": "rfi",
+        "stage": "qi-v2",
+        "pair": "B",
+        "ends": "QI",
+        "code": "RFI-A-06c-BL07-CIV-768",
+        "ci": "SCuserMULTI",
+        "ee": "TPIAuserMULTI",
+        "qi": "AGELuserMULTI"
+      },
+      {
+        "key": "RFI qi-v3 (B)",
+        "kind": "rfi",
+        "stage": "qi-v3",
+        "pair": "B",
+        "ends": "QI",
+        "code": "RFI-A-06c-BL07-CIV-769",
+        "ci": "SCuserMULTI",
+        "ee": "TPIAuserMULTI",
+        "qi": "AGELuserMULTI"
+      },
+      {
+        "key": "NC approved (A)",
+        "kind": "nc",
+        "stage": "approved",
+        "pair": "A",
+        "ends": "approved",
+        "code": "NC-A-06c-BL02-CIV-192",
+        "ci": "SCuserMULTI",
+        "ee": "AGELuserMULTI",
+        "qi": "TPIAuserMULTI"
+      },
+      {
+        "key": "NC ci-ee-rejected (A)",
+        "kind": "nc",
+        "stage": "ci-ee-rejected",
+        "pair": "A",
+        "ends": "CI",
+        "code": "NC-A-06c-BL02-CIV-193",
+        "ci": "SCuserMULTI",
+        "ee": "AGELuserMULTI",
+        "qi": "TPIAuserMULTI"
+      },
+      {
+        "key": "NC ci-qi-rejected (A)",
+        "kind": "nc",
+        "stage": "ci-qi-rejected",
+        "pair": "A",
+        "ends": "CI",
+        "code": "NC-A-06c-BL02-CIV-194",
+        "ci": "SCuserMULTI",
+        "ee": "AGELuserMULTI",
+        "qi": "TPIAuserMULTI"
+      },
+      {
+        "key": "NC ee-v1 (A)",
+        "kind": "nc",
+        "stage": "ee-v1",
+        "pair": "A",
+        "ends": "EE",
+        "code": "NC-A-06c-BL02-CIV-195",
+        "ci": "SCuserMULTI",
+        "ee": "AGELuserMULTI",
+        "qi": "TPIAuserMULTI"
+      },
+      {
+        "key": "NC ee-v2 (A)",
+        "kind": "nc",
+        "stage": "ee-v2",
+        "pair": "A",
+        "ends": "EE",
+        "code": "NC-A-06c-BL02-CIV-196",
+        "ci": "SCuserMULTI",
+        "ee": "AGELuserMULTI",
+        "qi": "TPIAuserMULTI"
+      },
+      {
+        "key": "NC qi-v1 (A)",
+        "kind": "nc",
+        "stage": "qi-v1",
+        "pair": "A",
+        "ends": "QI",
+        "code": "NC-A-06c-BL02-CIV-197",
+        "ci": "SCuserMULTI",
+        "ee": "AGELuserMULTI",
+        "qi": "TPIAuserMULTI"
+      },
+      {
+        "key": "NC qi-v2 (A)",
+        "kind": "nc",
+        "stage": "qi-v2",
+        "pair": "A",
+        "ends": "QI",
+        "code": "NC-A-06c-BL02-CIV-198",
+        "ci": "SCuserMULTI",
+        "ee": "AGELuserMULTI",
+        "qi": "TPIAuserMULTI"
+      },
+      {
+        "key": "NC qi-v3 (A)",
+        "kind": "nc",
+        "stage": "qi-v3",
+        "pair": "A",
+        "ends": "QI",
+        "code": "NC-A-06c-BL02-CIV-199",
+        "ci": "SCuserMULTI",
+        "ee": "AGELuserMULTI",
+        "qi": "TPIAuserMULTI"
+      },
+      {
+        "key": "NC approved (B)",
+        "kind": "nc",
+        "stage": "approved",
+        "pair": "B",
+        "ends": "approved",
+        "code": "NC-A-06c-BL02-CIV-200",
+        "ci": "SCuserMULTI",
+        "ee": "TPIAuserMULTI",
+        "qi": "AGELuserMULTI"
+      },
+      {
+        "key": "NC ci-ee-rejected (B)",
+        "kind": "nc",
+        "stage": "ci-ee-rejected",
+        "pair": "B",
+        "ends": "CI",
+        "code": "NC-A-06c-BL02-CIV-201",
+        "ci": "SCuserMULTI",
+        "ee": "TPIAuserMULTI",
+        "qi": "AGELuserMULTI"
+      },
+      {
+        "key": "NC ci-qi-rejected (B)",
+        "kind": "nc",
+        "stage": "ci-qi-rejected",
+        "pair": "B",
+        "ends": "CI",
+        "code": "NC-A-06c-BL02-CIV-202",
+        "ci": "SCuserMULTI",
+        "ee": "TPIAuserMULTI",
+        "qi": "AGELuserMULTI"
+      },
+      {
+        "key": "NC ee-v1 (B)",
+        "kind": "nc",
+        "stage": "ee-v1",
+        "pair": "B",
+        "ends": "EE",
+        "code": "NC-A-06c-BL02-CIV-203",
+        "ci": "SCuserMULTI",
+        "ee": "TPIAuserMULTI",
+        "qi": "AGELuserMULTI"
+      },
+      {
+        "key": "NC ee-v2 (B)",
+        "kind": "nc",
+        "stage": "ee-v2",
+        "pair": "B",
+        "ends": "EE",
+        "code": "NC-A-06c-BL02-CIV-204",
+        "ci": "SCuserMULTI",
+        "ee": "TPIAuserMULTI",
+        "qi": "AGELuserMULTI"
+      },
+      {
+        "key": "NC qi-v1 (B)",
+        "kind": "nc",
+        "stage": "qi-v1",
+        "pair": "B",
+        "ends": "QI",
+        "code": "NC-A-06c-BL02-CIV-205",
+        "ci": "SCuserMULTI",
+        "ee": "TPIAuserMULTI",
+        "qi": "AGELuserMULTI"
+      },
+      {
+        "key": "NC qi-v2 (B)",
+        "kind": "nc",
+        "stage": "qi-v2",
+        "pair": "B",
+        "ends": "QI",
+        "code": "NC-A-06c-BL02-CIV-206",
+        "ci": "SCuserMULTI",
+        "ee": "TPIAuserMULTI",
+        "qi": "AGELuserMULTI"
+      },
+      {
+        "key": "NC qi-v3 (B)",
+        "kind": "nc",
+        "stage": "qi-v3",
+        "pair": "B",
+        "ends": "QI",
+        "code": "NC-A-06c-BL02-CIV-207",
+        "ci": "SCuserMULTI",
+        "ee": "TPIAuserMULTI",
+        "qi": "AGELuserMULTI"
+      }
+    ]
+  }
+}

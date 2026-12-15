@@ -1,10 +1,10 @@
 {
   "TC-01": {
-    "ncId": "567147f8-b2ff-41d8-a06f-395fd93da401",
-    "ncCode": "NC-S05b-BL02-CIV-0",
-    "currentStepIndex": 3,
-    "currentVersion": "v1",
-    "status": "done",
+    "ncId": null,
+    "ncCode": null,
+    "currentStepIndex": 0,
+    "currentVersion": "V1",
+    "status": "pending",
     "steps": [
       {
         "actor": "CI",
@@ -21,11 +21,11 @@
     ]
   },
   "TC-02": {
-    "ncId": "9e04f758-36d6-44a2-b2d8-789d25b45ac5",
-    "ncCode": "NC-S05b-BL02-CIV-1",
-    "currentStepIndex": 5,
-    "currentVersion": "v2",
-    "status": "done",
+    "ncId": null,
+    "ncCode": null,
+    "currentStepIndex": 0,
+    "currentVersion": "V1",
+    "status": "pending",
     "steps": [
       {
         "actor": "CI",
@@ -50,11 +50,11 @@
     ]
   },
   "TC-03": {
-    "ncId": "4bf270c3-706c-4aa4-9e64-676f1f6a7a8a",
-    "ncCode": "NC-S05b-BL02-CIV-2",
-    "currentStepIndex": 6,
-    "currentVersion": "v2",
-    "status": "done",
+    "ncId": null,
+    "ncCode": null,
+    "currentStepIndex": 0,
+    "currentVersion": "V1",
+    "status": "pending",
     "steps": [
       {
         "actor": "CI",
@@ -83,11 +83,11 @@
     ]
   },
   "TC-04": {
-    "ncId": "e729d2b2-c20c-4a3d-8958-972d37ed69bb",
-    "ncCode": "NC-S05b-BL02-CIV-3",
-    "currentStepIndex": 8,
-    "currentVersion": "v3",
-    "status": "done",
+    "ncId": null,
+    "ncCode": null,
+    "currentStepIndex": 0,
+    "currentVersion": "V1",
+    "status": "pending",
     "steps": [
       {
         "actor": "CI",

@@ -17,8 +17,10 @@ Related: [`tests/drs-setting/README.md`](../tests/drs-setting/README.md), [`test
 |---|---|
 | **Catalog** | The hierarchy **Package → Sub-Package → Activity → Sub-Activity → Inspection Point (checkpoint)** for one project type. Packages (Civil, Electrical, Mechanical) are managed upstream and read-only. |
 | **Chain** | The list of versions for one project type and one scope. **All sites** is the type-wide chain; a site (e.g. *Khavda*, *Automation Site 01*) can have its own chain. |
-| **Catalog version** | One release of the catalog in one chain. |
-| **Version label** | Chain + number, e.g. `All sites v2`, `Khavda v1`, `Automation Site 01 v1`. Each chain counts its own numbers, so `All sites v1` and `Automation Site 01 v1` are different versions. |
+| **Catalog version** | One release of the catalog in one chain. Since the sub-version CR (§2.6) this is a **main version** - it can itself carry several sub-versions. |
+| **Version label** | Chain + number, e.g. `All sites v2`, `Khavda v1`, `Automation Site 01 v1`. Each chain counts its own numbers, so `All sites v1` and `Automation Site 01 v1` are different versions. Since §2.6, the TREE BADGE and the WMC certificate show the full `vN.m` (e.g. `All sites v1.2`); everywhere else (the pin dropdown, SO Configuration's Version filter) still lists and takes the bare main version (`All sites v1`). |
+| **Main version** | The whole-number part (`v1`, `v2`, …). A **breaking change** makes the next main version. Work areas with no recorded work move to it automatically; work areas with work stay on their old main version's newest sub-version and show "v2 available" (§2.6). |
+| **Sub-version** | `v<main>.<n>` (`v1.0`, `v1.1`, … `v1.n`). Any change to a locked version except a rename makes the next sub-version of the SAME main version, keeping every item's ID. A rename changes the current (sub-)version in place and makes no new version at all. |
 | **Draft** | A version that can still be edited. |
 | **Locked** | A version that can never be edited again. |
 | **Pin** | The catalog version chosen for one **Work Area**. |
@@ -69,6 +71,18 @@ Related: [`tests/drs-setting/README.md`](../tests/drs-setting/README.md), [`test
 - **No new project is needed for a new catalog version.** Any Work Area that has **no records yet** can take it: a new Work Area added to an existing project, or an existing one with no RFI/NC, SO Configuration or WMC.
 - A pin **can be changed** while no work depends on the Work Area (no RFI/NC, no SO Configuration, no WMC). It can **never be cleared**.
 - Do not pin a **site** version through the Locations CSV import's *Catalog version* column (bug 16944). Use the form.
+
+### 2.6 Sub-versions of a locked catalog version (CR, app owner 2026-11-27)
+
+Source: `docs/catalog-sub-versions-for-pulse.md` (the DRS → Pulse design note, AB#18239) and the Package Configurator brief for AGEL review (v2, 26 Oct 2026). **Confirmed live on drs-dev, 2026-11-27**: D03 pinned Work Areas to the plain main-version label (`All sites v1`) and the tree badge came back `All sites v1.1` / `All sites v2.0` / `Pulse-Site 06 v1.0`.
+
+- **A rename changes the current (sub-)version in place** and makes no new version. It reaches every RFI and NC - approved, in progress and new.
+- **Every other change to a locked version makes the next sub-version** of the same main version (`v1.0` → `v1.1` → … → `v1.n`), keeping every item's ID. A main version can have any number of sub-versions.
+- **A breaking change makes the next main version** (`v2`, `v3`, …), with new item IDs.
+- **Automatic move:** when a sub-version locks, every Work Area still on an earlier sub-version of that SAME main version moves to the new one automatically - no manual step, no re-pin. A Work Area that already has recorded work (RFI/NC/SO Configuration/WMC) on an item a later sub-version doesn't carry is held back on its own sub-version instead.
+- **Picking a version is unaffected:** the pin dropdown, SO Configuration's Version filter, and SO Line Mapping's `· <version label> —` suffix all still use the bare main-version label (`All sites v1`), never a sub-version number. Our automation keeps pinning and matching by that bare label.
+- **Reading a version is where this matters:** the Work Area tree badge and the WMC certificate show the resolved `vN.m`, which changes over time as more sub-versions lock. `DrsProjectPage.workAreaVersionBadge()` matches a trailing `v\d+(\.\d+)?`, and `tests/drs/setup/D03_pin_catalog_version.spec.js`'s `onMainVersion(badge, label)` accepts `badge === label` OR `badge` being `label` plus `.<n>` - never exact-string compare a tree badge against `drs-data.js`'s plain label.
+- **Manual override and the newest sub-version's exact number are not yet exercised by this suite** - Release 2/3 features (manual override, splits/moves, Min Unit/UoM changes) per the brief; revisit when the app owner asks for them.
 
 ---
 

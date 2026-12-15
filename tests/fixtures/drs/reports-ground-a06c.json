@@ -1,0 +1,58 @@
+{
+  "workLocation": "A-06c",
+  "rfi": {
+    "A": {
+      "id": "044e5e76-aab0-4547-ac23-573e283c674e",
+      "code": "RFI-A-06c-BL01-CIV-694",
+      "stage": "Pending with EE (submitted)"
+    },
+    "B": {
+      "id": "111c4c3c-b16b-4f63-9dcd-5085ce6d14ca",
+      "code": "RFI-A-06c-BL01-CIV-695",
+      "stage": "Pending with QI (EE approved)"
+    },
+    "C": {
+      "id": "c6d51437-9fd8-4216-ac7b-8aa9910a0478",
+      "code": "RFI-A-06c-BL01-CIV-696",
+      "stage": "Pending with CI (rework, EE-rejected)"
+    },
+    "D": {
+      "id": "6f0e9d17-c0e0-43cd-aa11-796ba8c0b9a7",
+      "code": "RFI-A-06c-BL01-CIV-697",
+      "stage": "Pending with CI (rework, QI-rejected)"
+    },
+    "E": {
+      "id": "bc45034a-9cc3-4867-a9db-548a65ff8723",
+      "code": "RFI-A-06c-BL01-CIV-698",
+      "stage": "Approved"
+    }
+  },
+  "nc": {
+    "A": {
+      "id": "fc7dd0f2-51b8-4646-9456-0a8cf4dae561",
+      "code": "NC-A-06c-BL01-CIV-6",
+      "stage": "Pending with CI (raised)"
+    },
+    "B": {
+      "id": "a315b3d6-e2df-4864-a48a-60b4ee7b29aa",
+      "code": "NC-A-06c-BL01-CIV-7",
+      "stage": "Pending with EE"
+    },
+    "C": {
+      "id": "875073c6-37ef-49a9-9f2a-68dc921a8d35",
+      "code": "NC-A-06c-BL01-CIV-8",
+      "stage": "Pending with QI (final close)"
+    },
+    "D": {
+      "id": "9bab986a-fb3e-45b9-b014-28a98d74bdca",
+      "code": "NC-A-06c-BL01-CIV-9",
+      "stage": "Pending with CI (rework)"
+    },
+    "E": {
+      "id": "26fa92b4-5f4a-4e31-97e4-334edd8763f4",
+      "code": "NC-A-06c-BL01-CIV-10",
+      "stage": "Approved/Closed"
+    }
+  },
+  "resetAt": "2026-12-02T06:07:27.803Z"
+}

@@ -1,0 +1,662 @@
+{
+  "TC-01-QI": {
+    "ncId": "a1da2247-3f75-41fe-b42f-c2308e233dfd",
+    "ncCode": "NC-AUTO-WL-25112026-IFM-BL02-CIV-21",
+    "currentStepIndex": 3,
+    "currentVersion": "V1",
+    "status": "done",
+    "steps": [
+      {
+        "actor": "CI",
+        "action": "respond"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "approve"
+      }
+    ],
+    "creator": "QI",
+    "workArea": "BL02"
+  },
+  "TC-02-QI": {
+    "ncId": "df1183e7-3c00-4df9-a2ea-86eb8893b45d",
+    "ncCode": "NC-AUTO-WL-25112026-IFM-BL02-CIV-22",
+    "currentStepIndex": 5,
+    "currentVersion": "V1",
+    "status": "done",
+    "steps": [
+      {
+        "actor": "CI",
+        "action": "respond"
+      },
+      {
+        "actor": "EE",
+        "action": "reject"
+      },
+      {
+        "actor": "CI",
+        "action": "resubmit"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "approve"
+      }
+    ],
+    "creator": "QI",
+    "workArea": "BL02"
+  },
+  "TC-03-QI": {
+    "ncId": "71397f72-580e-486b-bda7-934d811569ad",
+    "ncCode": "NC-AUTO-WL-25112026-IFM-BL02-CIV-23",
+    "currentStepIndex": 6,
+    "currentVersion": "V1",
+    "status": "done",
+    "steps": [
+      {
+        "actor": "CI",
+        "action": "respond"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "reject"
+      },
+      {
+        "actor": "CI",
+        "action": "resubmit"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "approve"
+      }
+    ],
+    "creator": "QI",
+    "workArea": "BL02"
+  },
+  "TC-04-QI": {
+    "ncId": "07c02ce0-3ab9-4325-8333-52115ba3f4e0",
+    "ncCode": "NC-AUTO-WL-25112026-IFM-BL02-CIV-24",
+    "currentStepIndex": 8,
+    "currentVersion": "V1",
+    "status": "done",
+    "steps": [
+      {
+        "actor": "CI",
+        "action": "respond"
+      },
+      {
+        "actor": "EE",
+        "action": "reject"
+      },
+      {
+        "actor": "CI",
+        "action": "resubmit"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "reject"
+      },
+      {
+        "actor": "CI",
+        "action": "resubmit"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "approve"
+      }
+    ],
+    "creator": "QI",
+    "workArea": "BL02"
+  },
+  "TC-01-EE": {
+    "ncId": "2ea65639-7805-49b8-aa9b-4dbdda6188e9",
+    "ncCode": "NC-AUTO-WL-25112026-IFM-BL02-CIV-5",
+    "currentStepIndex": 3,
+    "currentVersion": "V1",
+    "status": "done",
+    "steps": [
+      {
+        "actor": "CI",
+        "action": "respond"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "approve"
+      }
+    ],
+    "creator": "EE",
+    "workArea": "BL02"
+  },
+  "TC-02-EE": {
+    "ncId": "32004141-24c4-41b8-a114-97cb306bb98a",
+    "ncCode": "NC-AUTO-WL-25112026-IFM-BL02-CIV-6",
+    "currentStepIndex": 5,
+    "currentVersion": "V1",
+    "status": "done",
+    "steps": [
+      {
+        "actor": "CI",
+        "action": "respond"
+      },
+      {
+        "actor": "EE",
+        "action": "reject"
+      },
+      {
+        "actor": "CI",
+        "action": "resubmit"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "approve"
+      }
+    ],
+    "creator": "EE",
+    "workArea": "BL02"
+  },
+  "TC-03-EE": {
+    "ncId": "5ebc694a-7af5-4dee-a408-1f063ab2259a",
+    "ncCode": "NC-AUTO-WL-25112026-IFM-BL02-CIV-7",
+    "currentStepIndex": 6,
+    "currentVersion": "V1",
+    "status": "done",
+    "steps": [
+      {
+        "actor": "CI",
+        "action": "respond"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "reject"
+      },
+      {
+        "actor": "CI",
+        "action": "resubmit"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "approve"
+      }
+    ],
+    "creator": "EE",
+    "workArea": "BL02"
+  },
+  "TC-04-EE": {
+    "ncId": "d5f29350-1a37-46e9-bcff-d758896eac6d",
+    "ncCode": "NC-AUTO-WL-25112026-IFM-BL02-CIV-8",
+    "currentStepIndex": 8,
+    "currentVersion": "V1",
+    "status": "done",
+    "steps": [
+      {
+        "actor": "CI",
+        "action": "respond"
+      },
+      {
+        "actor": "EE",
+        "action": "reject"
+      },
+      {
+        "actor": "CI",
+        "action": "resubmit"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "reject"
+      },
+      {
+        "actor": "CI",
+        "action": "resubmit"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "approve"
+      }
+    ],
+    "creator": "EE",
+    "workArea": "BL02"
+  },
+  "TC-01-PM": {
+    "ncId": "2317803a-dd0c-4ca4-8636-cbccd722e31b",
+    "ncCode": "NC-AUTO-WL-25112026-IFM-BL02-CIV-9",
+    "currentStepIndex": 3,
+    "currentVersion": "V1",
+    "status": "done",
+    "steps": [
+      {
+        "actor": "CI",
+        "action": "respond"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "approve"
+      }
+    ],
+    "creator": "PM",
+    "workArea": "BL02"
+  },
+  "TC-02-PM": {
+    "ncId": "485d8725-cef3-4b03-9d11-7f36f935973f",
+    "ncCode": "NC-AUTO-WL-25112026-IFM-BL02-CIV-10",
+    "currentStepIndex": 5,
+    "currentVersion": "V1",
+    "status": "done",
+    "steps": [
+      {
+        "actor": "CI",
+        "action": "respond"
+      },
+      {
+        "actor": "EE",
+        "action": "reject"
+      },
+      {
+        "actor": "CI",
+        "action": "resubmit"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "approve"
+      }
+    ],
+    "creator": "PM",
+    "workArea": "BL02"
+  },
+  "TC-03-PM": {
+    "ncId": "639731a2-02a5-4971-8710-61c9febe12e0",
+    "ncCode": "NC-AUTO-WL-25112026-IFM-BL02-CIV-11",
+    "currentStepIndex": 6,
+    "currentVersion": "V1",
+    "status": "done",
+    "steps": [
+      {
+        "actor": "CI",
+        "action": "respond"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "reject"
+      },
+      {
+        "actor": "CI",
+        "action": "resubmit"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "approve"
+      }
+    ],
+    "creator": "PM",
+    "workArea": "BL02"
+  },
+  "TC-04-PM": {
+    "ncId": "88ba3e95-2f2c-4720-b34c-a07a9e0bc738",
+    "ncCode": "NC-AUTO-WL-25112026-IFM-BL02-CIV-12",
+    "currentStepIndex": 8,
+    "currentVersion": "V1",
+    "status": "done",
+    "steps": [
+      {
+        "actor": "CI",
+        "action": "respond"
+      },
+      {
+        "actor": "EE",
+        "action": "reject"
+      },
+      {
+        "actor": "CI",
+        "action": "resubmit"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "reject"
+      },
+      {
+        "actor": "CI",
+        "action": "resubmit"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "approve"
+      }
+    ],
+    "creator": "PM",
+    "workArea": "BL02"
+  },
+  "TC-01-EL": {
+    "ncId": "86af1560-950d-4733-a01d-535905d0b757",
+    "ncCode": "NC-AUTO-WL-25112026-IFM-BL02-CIV-13",
+    "currentStepIndex": 3,
+    "currentVersion": "V1",
+    "status": "done",
+    "steps": [
+      {
+        "actor": "CI",
+        "action": "respond"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "approve"
+      }
+    ],
+    "creator": "EL",
+    "workArea": "BL02"
+  },
+  "TC-02-EL": {
+    "ncId": "edf05806-5086-48bc-bf6e-f61a31f690bc",
+    "ncCode": "NC-AUTO-WL-25112026-IFM-BL02-CIV-14",
+    "currentStepIndex": 5,
+    "currentVersion": "V1",
+    "status": "done",
+    "steps": [
+      {
+        "actor": "CI",
+        "action": "respond"
+      },
+      {
+        "actor": "EE",
+        "action": "reject"
+      },
+      {
+        "actor": "CI",
+        "action": "resubmit"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "approve"
+      }
+    ],
+    "creator": "EL",
+    "workArea": "BL02"
+  },
+  "TC-03-EL": {
+    "ncId": "7e0f3c62-60c2-4365-bfcc-7880db08eb99",
+    "ncCode": "NC-AUTO-WL-25112026-IFM-BL02-CIV-15",
+    "currentStepIndex": 6,
+    "currentVersion": "V1",
+    "status": "done",
+    "steps": [
+      {
+        "actor": "CI",
+        "action": "respond"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "reject"
+      },
+      {
+        "actor": "CI",
+        "action": "resubmit"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "approve"
+      }
+    ],
+    "creator": "EL",
+    "workArea": "BL02"
+  },
+  "TC-04-EL": {
+    "ncId": "375caf26-5018-4225-ae4c-322856b19685",
+    "ncCode": "NC-AUTO-WL-25112026-IFM-BL02-CIV-16",
+    "currentStepIndex": 8,
+    "currentVersion": "V1",
+    "status": "done",
+    "steps": [
+      {
+        "actor": "CI",
+        "action": "respond"
+      },
+      {
+        "actor": "EE",
+        "action": "reject"
+      },
+      {
+        "actor": "CI",
+        "action": "resubmit"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "reject"
+      },
+      {
+        "actor": "CI",
+        "action": "resubmit"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "approve"
+      }
+    ],
+    "creator": "EL",
+    "workArea": "BL02"
+  },
+  "TC-01-QL": {
+    "ncId": "964947ab-3bf2-497c-b74a-cc3a01ec0797",
+    "ncCode": "NC-AUTO-WL-25112026-IFM-BL02-CIV-17",
+    "currentStepIndex": 3,
+    "currentVersion": "V1",
+    "status": "done",
+    "steps": [
+      {
+        "actor": "CI",
+        "action": "respond"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "approve"
+      }
+    ],
+    "creator": "QL",
+    "workArea": "BL02"
+  },
+  "TC-02-QL": {
+    "ncId": "a99afe27-9877-4ff2-9b33-adf0db7167c8",
+    "ncCode": "NC-AUTO-WL-25112026-IFM-BL02-CIV-18",
+    "currentStepIndex": 5,
+    "currentVersion": "V1",
+    "status": "done",
+    "steps": [
+      {
+        "actor": "CI",
+        "action": "respond"
+      },
+      {
+        "actor": "EE",
+        "action": "reject"
+      },
+      {
+        "actor": "CI",
+        "action": "resubmit"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "approve"
+      }
+    ],
+    "creator": "QL",
+    "workArea": "BL02"
+  },
+  "TC-03-QL": {
+    "ncId": "ac484edf-124b-43b9-b6f7-cd4393261923",
+    "ncCode": "NC-AUTO-WL-25112026-IFM-BL02-CIV-19",
+    "currentStepIndex": 6,
+    "currentVersion": "V1",
+    "status": "done",
+    "steps": [
+      {
+        "actor": "CI",
+        "action": "respond"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "reject"
+      },
+      {
+        "actor": "CI",
+        "action": "resubmit"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "approve"
+      }
+    ],
+    "creator": "QL",
+    "workArea": "BL02"
+  },
+  "TC-04-QL": {
+    "ncId": "a1a48adf-2e04-4a05-a7e2-8cace6e9a78e",
+    "ncCode": "NC-AUTO-WL-25112026-IFM-BL02-CIV-20",
+    "currentStepIndex": 8,
+    "currentVersion": "V1",
+    "status": "done",
+    "steps": [
+      {
+        "actor": "CI",
+        "action": "respond"
+      },
+      {
+        "actor": "EE",
+        "action": "reject"
+      },
+      {
+        "actor": "CI",
+        "action": "resubmit"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "reject"
+      },
+      {
+        "actor": "CI",
+        "action": "resubmit"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "approve"
+      }
+    ],
+    "creator": "QL",
+    "workArea": "BL02"
+  }
+}

@@ -33,6 +33,16 @@ const { DrsProjectPage } = require('../pages/DrsProjectPage');
 const ENV = drsEnv();
 const OUT = path.resolve(__dirname, '../../../drs-explore/stage-d03');
 
+// Sub-versions (app owner, 2026-11-27 - catalog sub-version CR, see
+// docs/drs-catalog-versions-and-so-lines.md §2.6): a lock can now move every
+// Work Area on a main version to a new SUB-version automatically, so the tree
+// badge reads e.g. "All sites v1.1" for a Work Area pinned with the plain
+// "All sites v1" label - and which sub-version is current keeps changing as
+// more locks happen. So "is this Work Area on the version we asked for" means
+// the same MAIN version, not necessarily the exact same string.
+const escapeRegExp = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const onMainVersion = (badge, label) => badge === label || new RegExp(`^${escapeRegExp(label)}\\.\\d+$`).test(badge);
+
 test.describe.configure({ mode: 'serial' });
 
 let context, page, projects, dump, run;
@@ -77,8 +87,8 @@ test('D6. pin every Work Area of the run to its catalog version', async () => {
   for (const wa of run.workAreas) {
     const label = DATA.versionFor(wa);
     const current = await projects.workAreaVersionBadge(wa, { label: true });
-    if (current === label) {
-      console.log(`  ${wa}: already ${label}`);
+    if (onMainVersion(current, label)) {
+      console.log(`  ${wa}: already ${current || label}`);
       continue;
     }
     expect(current, `${wa} is already pinned to "${current}", planned "${label}" - not changing a pin`).toBe('');
@@ -99,7 +109,8 @@ test('D6. pin every Work Area of the run to its catalog version', async () => {
   const pinned = {};
   for (const wa of run.workAreas) {
     const badge = await projects.workAreaVersionBadge(wa, { label: true });
-    expect(badge, `${wa}: tree shows "${badge}" after pinning ${DATA.versionFor(wa)}`).toBe(DATA.versionFor(wa));
+    const label = DATA.versionFor(wa);
+    expect(onMainVersion(badge, label), `${wa}: tree shows "${badge}" after pinning ${label}`).toBe(true);
     pinned[wa] = badge;
   }
   await dump('tree-after-pinning');

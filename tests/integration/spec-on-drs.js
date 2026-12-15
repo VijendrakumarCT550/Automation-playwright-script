@@ -44,6 +44,14 @@ function specOnDrs({ roles = [], ground = {}, wam = null } = {}) {
       for (const r of roles) {
         set(`${r}_EMAIL`, users[r].email);
         set(`${r}_PASSWORD`, process.env.BULK_USER_DEFAULT_PASSWORD);
+        // rfi-dependency-flow.js's defaultAssignees() (and linked-nc-flow.js's
+        // FIXTURE, which has no assignees of its own) read EE_NAME/QI_NAME as
+        // the CI's own fallback picks on the "who do I assign this to" form -
+        // without this they default to whatever .env's EE_NAME/QI_NAME happen
+        // to be, a DIFFERENT account than the EE_EMAIL/QI_EMAIL this wrapper
+        // just pointed logins at (live 2026-11-27, IN10: "EE picker does not
+        // offer Jay Kishan Suthar" - the .env name, not this project's EE).
+        set(`${r}_NAME`, users[r].name);
       }
     }
     const wl = profile.workLocations[0];

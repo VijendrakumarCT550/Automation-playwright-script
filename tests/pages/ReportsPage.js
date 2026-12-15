@@ -86,10 +86,20 @@ class ReportsPage extends BasePage {
   // first one — this can only ever replace a premature 0 with the real
   // number; a role that genuinely has zero matching rows just exhausts the
   // timeout and returns 0 as before.
-  async waitForRealTotalCount({ timeout = 10000, intervalMs = 300 } = {}) {
+  // CONFIRMED LIVE 2026-12-02 (WAM report, Cluster Admin): for a role with a
+  // genuinely large result set, the grid keeps showing a "Loading more..."
+  // spinner (infinite-scroll pagination) for well past the old 10s budget,
+  // and Total Count stays frozen at the placeholder "0" the whole time it's
+  // fetching pages — it's not a role with zero access, it just hasn't
+  // finished loading. Waits out that spinner too, not just a non-zero count,
+  // and gives large datasets a much longer budget than the original 10s.
+  async waitForRealTotalCount({ timeout = 60000, intervalMs = 300 } = {}) {
     const deadline = Date.now() + timeout;
+    const loadingMore = this.page.getByText('Loading more', { exact: false });
     let count = await this.getTotalCount();
-    while (count === 0 && Date.now() < deadline) {
+    while (Date.now() < deadline) {
+      const stillLoading = await loadingMore.isVisible({ timeout: 500 }).catch(() => false);
+      if (count !== 0 && !stillLoading) break;
       await this.page.waitForTimeout(intervalMs);
       count = await this.getTotalCount();
     }
@@ -102,6 +112,35 @@ class ReportsPage extends BasePage {
   // field exist" without a dedicated locator per report.
   getFilterField(namePattern) {
     return this.filterPanel.getByRole('combobox', { name: namePattern }).first();
+  }
+
+  // EXACT accessible-name match — needed wherever one field's name is a
+  // substring of another's (e.g. "Select Package" / "Select Sub-Package",
+  // "Select Activity" / "Select Activity first" for Sub-Activity's
+  // placeholder) — a plain-string getByRole name match is SUBSTRING by
+  // default, so getFilterField() alone would grab the wrong field. Confirmed
+  // live, 2026-12-01 recon (00_inspect_rfi_status_report_fields.spec.js).
+  getFilterFieldExact(label) {
+    return this.filterPanel.getByRole('combobox', { name: label, exact: true }).first();
+  }
+
+  // Work Location / Work Area have NO accessible name at all (confirmed live,
+  // same recon) — only a `placeholder` attribute, and Work Area's changes
+  // ("Select a Work Location first" -> "Select Work Area" once Work Location
+  // is picked), so it's matched by a CSS attribute substring rather than an
+  // exact placeholder string.
+  getFilterFieldByPlaceholder(placeholderSubstring) {
+    return this.filterPanel.locator(`[placeholder*="${placeholderSubstring}"]`).first();
+  }
+
+  // Sub-Activity has NEITHER an accessible name NOR a placeholder, even once
+  // its Activity prerequisite is picked (confirmed live, 2026-12-01 recon) —
+  // the only reliable way to reach it is by its fixed position in the
+  // filter panel's own combobox order (confirmed stable across every recon
+  // pass so far: Cluster, Site, Project Type, Package, Sub-Package, Project,
+  // Vendor, Work Location, Work Area, Activity, Sub-Activity, Status[, Category]).
+  getFilterFieldByIndex(index) {
+    return this.filterPanel.getByRole('combobox').nth(index);
   }
 
   async openFilter() {
@@ -149,7 +188,7 @@ class ReportsPage extends BasePage {
   // backdrop blocks the Download button's click otherwise (confirmed live,
   // round 3 of the recon: an open filter panel made the download event never
   // fire at all, no error, just a silent timeout).
-  async downloadAndParse(labelForFilename = 'report') {
+  async downloadAndParse(labelForFilename = 'report', { downloadTimeout = 90000 } = {}) {
     await this.closeFilterIfOpen();
 
     // The bare "Timeout 30000ms exceeded while waiting for event download"
@@ -193,7 +232,7 @@ class ReportsPage extends BasePage {
     let download;
     try {
       [download] = await Promise.all([
-        this.page.waitForEvent('download', { timeout: 30000 }),
+        this.page.waitForEvent('download', { timeout: downloadTimeout }),
         this.downloadButton.click(),
       ]);
     } catch (err) {

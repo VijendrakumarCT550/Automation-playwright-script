@@ -77,18 +77,33 @@ class DrsProjectPage {
     const dialog = this.page.getByRole('dialog', { name: 'Import Locations from CSV' });
     await dialog.waitFor({ state: 'visible', timeout: 15000 });
     await dialog.locator('input[type="file"]').setInputFiles(csvPath);
+
     const commit = dialog.getByRole('button', { name: 'Commit' });
     await commit.waitFor({ state: 'visible', timeout: 30000 });
     await this.page.waitForFunction(
       // A ~4k-row CSV (13 × 300 sections) takes a while to preview.
       (el) => el && !el.disabled, await commit.elementHandle(), { timeout: 240000 },
     );
+    await commit.click();
+
+    // NEW (2026-11-27, drs-dev): a confirmation dialog ("Import this file?" -
+    // row count + the no-delete/Reason-column notes) now appears AFTER Commit
+    // is clicked, on top of the preview, and its own "Import" button is what
+    // actually fires the bulk-import call - Commit alone no longer does.
+    // Live 2026-11-27: neither a getByRole('dialog')-based locator for its
+    // container nor a getByRole('button', {name:'Import'}) locator for the
+    // button resolved, even though the dialog was visibly open
+    // (screenshot-confirmed) - its container isn't exposed with a reliable
+    // ARIA role and its accessible name didn't match either. Its testid does:
+    // <button data-testid="location-import-confirm-commit">Import</button>.
+    const confirmImport = this.page.getByTestId('location-import-confirm-commit');
+    await confirmImport.waitFor({ state: 'visible', timeout: 240000 });
     const response = this.page.waitForResponse(
       (r) => ['POST', 'PUT', 'PATCH'].includes(r.request().method()) && /\/api\//.test(r.url())
         && !/\/api\/v1\/query\//.test(r.url()),
       { timeout: 600000 }, // the bulk-import of ~4k rows
     );
-    await commit.click();
+    await confirmImport.click();
     const res = await response;
     return { status: res.status(), url: res.url(), body: await res.text().catch(() => '') };
   }
@@ -107,11 +122,17 @@ class DrsProjectPage {
     const text = await this.treeItem(workArea, 2).innerText().catch(() => '');
     // Skip the row's own NAME line: version Work Areas are named "BL04 S-v1", which
     // also ends in "v1" (live 2026-10-15: the name "WABL03 AS-v2" was read as a pin).
+    // Sub-versions (app owner, 2026-11-27 - catalog sub-version CR): the badge
+    // now reads the resolved SUB-version ("All sites v1.1", "Pulse-Site 06 v1.0"),
+    // not the bare main version it was pinned with ("All sites v1") - every
+    // locked change moves a Work Area to the newest sub-version of its main
+    // version automatically. `v\d+` alone stopped matching, so this now accepts
+    // an optional `.minor`.
     const line = text.split('\n').map((t) => t.replace(/∗/g, '').trim())
       .filter((t) => !t.includes(workArea))
-      .find((t) => /\bv\d+$/.test(t)) || '';
+      .find((t) => /\bv\d+(\.\d+)?$/.test(t)) || '';
     if (label) return line;
-    const m = line.match(/\bv\d+\b/);
+    const m = line.match(/\bv\d+(\.\d+)?\b/);
     return m ? m[0] : '';
   }
 

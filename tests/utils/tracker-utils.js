@@ -156,6 +156,7 @@ module.exports = {
   advanceStep: (tracker, tcId, { newVersion, newRfiId, newRfiCode } = {}) =>
     rfi.advanceStep(tracker, tcId, { newVersion, newId: newRfiId, newCode: newRfiCode }),
   markFailed: rfi.markFailed,
+  recordCheck: rfi.recordCheck,
   getLastRejectPage: rfi.getLastRejectPage,
   getLastRejectStep: rfi.getLastRejectStep,
 };

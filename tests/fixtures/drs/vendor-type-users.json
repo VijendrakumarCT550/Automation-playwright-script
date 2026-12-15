@@ -1,0 +1,48 @@
+{
+  "_readme": [
+    "USERS OF EVERY KIND AND ROLE - read by tests/specs/61_drs_vendor_type_users.spec.js (create) and the WAM specs 62-67, 70, 71.",
+    "Keyed by DRS_ENV. Naming (app owner, 2026-11-04): <kind>user<role code> + 3 letters + batch, e.g. AGELuserEEkqz253.",
+    "The record key in last-created-users.json is the prefix (<kind>user<role code>), e.g. AGELuserEE.",
+    "Kinds and their allowed roles: AGEL = every Pulse role except CI / CM; SC (Service Contractor) = CI / CM;",
+    "TPIA (Third-Party Inspection Agency) = EE / EL / QI / QL; TA (Testing Agency) = QI only (app owner, 2026-11-04: a TA user is not offered for Quality Lead).",
+    "vendor: the vendor a VENDOR kind's users are created under (spec 72 makes sure it exists). SC users must belong to the",
+    "vendor holding the SO at the place they are mapped to (A-06c: M S CHOUHAN, Civil and Electrical).",
+    "Mapping: tests/fixtures/drs/pulse-user-assignments.json, applied by spec 57."
+  ],
+  "dev": {
+    "kinds": {
+      "AGEL": {
+        "userType": "AGEL",
+        "roles": {
+          "EE": "Execution Engineer",
+          "EL": "Execution Lead",
+          "QI": "Quality Inspector",
+          "QL": "Quality Lead",
+          "PM": "Project Manager",
+          "PAD": "Plot Admin",
+          "SAD": "Site Admin",
+          "SH": "Site Head",
+          "CAD": "Cluster Admin",
+          "ADM": "Admin",
+          "MU": "Management User",
+          "SUPADM": "Super Admin"
+        }
+      },
+      "SC": {
+        "userType": "VENDOR",
+        "vendor": "M S CHOUHAN INFRAVENTURES PVT LTD",
+        "roles": { "CIC": "Contractor Incharge", "CM": "Contractor Manager" }
+      },
+      "TPIA": {
+        "userType": "VENDOR",
+        "vendor": "AUTOMATION THIRD PARTY INSPECTION AGENCY",
+        "roles": { "EE": "Execution Engineer", "EL": "Execution Lead", "QI": "Quality Inspector", "QL": "Quality Lead" }
+      },
+      "TA": {
+        "userType": "VENDOR",
+        "vendor": "AUTOMATION TESTING AGENCY",
+        "roles": { "QI": "Quality Inspector" }
+      }
+    }
+  }
+}

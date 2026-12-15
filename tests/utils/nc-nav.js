@@ -65,27 +65,38 @@ async function openFromPendingWithMe(page, ncCode) {
       console.log(`  [observe] ROW_LATE ${ncCode}: found after ${Math.round((Date.now() - started) / 1000)}s of retries (timing, not a missing record)`);
     } catch {
       console.log(`  [observe] ROW_MISSING ${ncCode}: still not usable after a reload`);
-      // WHAT THE LOOKUP SAW — grid scroll (openRowByCode scrolls right to the
-      // Actions column), the row's cell boxes, selection and eye icon. NC's own
-      // copy of the RFI diagnostic, per the NC/RFI separation rule.
-      const diag = await list.grid.evaluate((grid, code) => {
-        const rows = [...grid.querySelectorAll('.rdg-row[role="row"]')];
-        const row = rows.find((r) => {
-          const c = r.querySelector('[aria-colindex="1"]');
-          return c && c.textContent.includes(code);
-        });
-        const box = (el) => { const b = el.getBoundingClientRect(); return [Math.round(b.x), Math.round(b.y), Math.round(b.width), Math.round(b.height)]; };
-        return {
-          rows: rows.length,
-          scrollLeft: grid.scrollLeft, scrollWidth: grid.scrollWidth, clientWidth: grid.clientWidth,
-          scrollTop: grid.scrollTop,
-          rowFound: !!row,
-          rowIndex: row && row.getAttribute('aria-rowindex'),
-          cells: row ? [...row.querySelectorAll('[role="gridcell"]')].map((c) => `${c.getAttribute('aria-colindex')}:${box(c).join('x')}${c.getAttribute('aria-selected') === 'true' ? ':sel' : ''}`) : [],
-          eyeIcon: !!(row && row.querySelector('svg.lucide-eye')),
-        };
-      }, ncCode).catch((e) => ({ error: e.message }));
-      const rowLoc = list.getRowByCode(ncCode);
+      // WHAT THE LOOKUP SAW — layout-aware (2026-12-15): querying the desktop
+      // grid unconditionally burned a guaranteed 30s evaluate-timeout on
+      // mobile, where there is no [role="grid"] at all (cards layout) — found
+      // live on PDS19's NC flow matrix. hasGrid() is one immediate check, not
+      // a wait, but by this point either layout should already be settled.
+      const onGrid = await list.hasGrid();
+      const diag = onGrid
+        ? await list.grid.evaluate((grid, code) => {
+          const rows = [...grid.querySelectorAll('.rdg-row[role="row"]')];
+          const row = rows.find((r) => [...r.querySelectorAll('[role="gridcell"]')]
+            .some((c) => c.textContent.includes(code)));
+          const box = (el) => { const b = el.getBoundingClientRect(); return [Math.round(b.x), Math.round(b.y), Math.round(b.width), Math.round(b.height)]; };
+          return {
+            layout: 'grid', rows: rows.length,
+            scrollLeft: grid.scrollLeft, scrollWidth: grid.scrollWidth, clientWidth: grid.clientWidth,
+            scrollTop: grid.scrollTop,
+            rowFound: !!row,
+            rowIndex: row && row.getAttribute('aria-rowindex'),
+            cells: row ? [...row.querySelectorAll('[role="gridcell"]')].map((c) => `${c.getAttribute('aria-colindex')}:${box(c).join('x')}${c.getAttribute('aria-selected') === 'true' ? ':sel' : ''}`) : [],
+            eyeIcon: !!(row && row.querySelector('svg.lucide-eye')),
+          };
+        }, ncCode).catch((e) => ({ layout: 'grid', error: e.message }))
+        : await page.evaluate((code) => {
+          const cards = [...document.querySelectorAll('div[data-index]')];
+          const card = cards.find((c) => c.textContent.includes(code));
+          return {
+            layout: 'cards', cards: cards.length, cardFound: !!card,
+            reviewVisible: !!(card && [...card.querySelectorAll('button')]
+              .some((b) => /review/i.test(b.textContent) && b.getClientRects().length > 0)),
+          };
+        }, ncCode).catch((e) => ({ layout: 'cards', error: e.message }));
+      const rowLoc = onGrid ? list.getRowByCode(ncCode) : list.cardByCode(ncCode);
       diag.playwrightMatches = await rowLoc.count().catch(() => -1);
       diag.playwrightVisible = await rowLoc.first().isVisible().catch(() => false);
       console.log(`  [observe] ROW_DIAG ${ncCode}: ${JSON.stringify(diag)}`);

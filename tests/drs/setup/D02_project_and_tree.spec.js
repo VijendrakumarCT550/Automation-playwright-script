@@ -27,7 +27,11 @@ const { DrsProjectPage, buildLocationCsv, writeCsv } = require('../pages/DrsProj
 
 const ENV = drsEnv();
 const OUT = path.resolve(__dirname, '../../../drs-explore/stage-d02');
-const WORK_AREAS = Number(process.env.DRS_WORK_AREAS || 2);
+// Default 13 (not 2): one project setup must be able to run the FULL
+// tests/integration/ suite (IN01-IN16, including IN07's 13-area smoke-chain
+// ground) without a later E02 top-up or a second project. Override down only
+// for a deliberately small one-off (app owner, 2026-11-30).
+const WORK_AREAS = Number(process.env.DRS_WORK_AREAS || 13);
 // ~300 Work Sections in EACH BL Work Area (app owner, 2026-09-26) — see buildLocationCsv.
 const SECTIONS_PER_AREA = Number(process.env.DRS_SECTIONS_PER_AREA || 300);
 const VERSION_AREAS = process.env.DRS_VERSION_AREAS === '0' ? [] : DATA.versionAreaNames(WORK_AREAS, state.envRecord(ENV.key));

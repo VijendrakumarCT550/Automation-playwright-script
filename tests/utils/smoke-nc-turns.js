@@ -77,7 +77,7 @@ function patchTc(tracker, tcId, fields) {
   tracker.save(t);
 }
 
-function makeNcContext({ profile, tracker, workArea, viewport, log = console.log }) {
+function makeNcContext({ profile, tracker, workArea, viewport, users, log = console.log }) {
   const nc = profile.nc;
   if (!nc) {
     throw new Error(
@@ -87,13 +87,33 @@ function makeNcContext({ profile, tracker, workArea, viewport, log = console.log
     );
   }
   return {
-    profile, tracker, viewport, log,
+    profile, tracker, viewport, log, users,
     // Everything NCCreatePage.fillForm expects, with the work area resolved for
     // this (flow, viewport) rather than taken from the profile's default.
+    // `assignees` is NOT baked in here — see ncAssigneesFor()'s comment: who the
+    // CREATE form must pick depends on WHO is creating, so createFor() computes
+    // it fresh per TC from `ctx.users`.
     ncData: { ...nc, workArea },
     workArea,
     problems: [],
   };
+}
+
+// THE CREATOR PICKS THE OTHER WORKFLOW USERS (CR5) — docs/cr-drs-user-
+// management-and-assignment-model.md §7: "a creator who is part of it picks
+// the other two (QI -> CI + EE), anyone else picks all three (PM -> CI + EE +
+// QI)". QI and EE both review as well as (sometimes) create, so when either of
+// them is the creator the form only asks for the other two; PM/EL/QL never
+// review, so they pick all three. Found live 2026-11-25 (same root cause as
+// the RFI stage's fix): profile.nc carries no `assignees` at all, so without
+// this every smoke NC create would throw "the form gives no assignees.<ROLE>"
+// the moment a picker is found, same failure mode spec 60/61 already protect
+// against on the DRS CR specs.
+function ncAssigneesFor(creatorRole, users = {}) {
+  const name = (role) => users[role] && users[role].name;
+  if (creatorRole === 'QI') return { CI: name('CI'), EE: name('EE') };
+  if (creatorRole === 'EE') return { CI: name('CI'), QI: name('QI') };
+  return { CI: name('CI'), EE: name('EE'), QI: name('QI') };
 }
 
 async function captureFailureEvidence(page, tcId, stage) {
@@ -206,7 +226,8 @@ async function createFor(page, ctx, tcId, creatorRole = 'QI') {
   const create = new NCCreatePage(page);
   await create.goto();
   await create.clickCreateNC();
-  await create.fillForm({ ...ctx.ncData, ncDescription: `Automated smoke NC - ${tcId} (raised by ${creatorRole})` });
+  const assignees = ncAssigneesFor(creatorRole, ctx.users);
+  await create.fillForm({ ...ctx.ncData, assignees, ncDescription: `Automated smoke NC - ${tcId} (raised by ${creatorRole})` });
   await create.submitNC();
 
   // NC's post-submit URL has NO /view suffix, unlike RFI's — confirmed live and

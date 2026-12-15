@@ -8,6 +8,8 @@ const { expectedNames, siteChecklists } = require('./pc-data');
 const ChecklistsConfiguratorPage = require('./ChecklistsConfiguratorPage');
 const counter = require('./pc-counter');
 
+const escapeRe = (s) => String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
 // ===========================================================================
 // SITE CATALOG VERSIONS - AUTOMATION SITE v1 and v2 (app owner, 2026-10-15).
 //
@@ -51,7 +53,15 @@ const OUT = path.resolve(__dirname, '../../drs-explore/catalog-site-versions');
 // From S3 on (CHECKLISTS_FROM) the build also makes our six checklists and binds
 // them on the Civil P-code's .2.1 / .2.2 checkpoints only, with the a -> b -> c
 // dependencies there (docs/drs-checklists.md). S1/S2 were built before that.
+//
+// CATALOG_SKIP_CHECKLISTS=1 (2026-11-28, DRS currently answers checklist
+// creation with HTTP 409 CHECKLIST_AUTHORING_DISABLED): skips the checklist
+// step entirely so the regular sub-package/activity/checkpoint tree still
+// gets built and the version can still be locked. A version locked this way
+// NEVER gets checklists later (lock is permanent) - only use this when the
+// app owner has explicitly decided a version does not need them.
 const CHECKLISTS_FROM = 3;
+const SKIP_CHECKLISTS = process.env.CATALOG_SKIP_CHECKLISTS === '1';
 const stepNo = (key) => Number(String(key).replace(/^S/, ''));
 function planSteps() {
   const recorded = Object.keys(cats()).filter((k) => /^S\d+$/.test(k)).sort((a, b) => stepNo(a) - stepNo(b));
@@ -64,7 +74,7 @@ function planSteps() {
   }
   return keys.map((key) => ({
     key,
-    withChecklists: stepNo(key) >= CHECKLISTS_FROM,
+    withChecklists: stepNo(key) >= CHECKLISTS_FROM && !SKIP_CHECKLISTS,
     source: (c) => {
       if (key === 'S1') return 'All sites v1';
       const prev = c[`S${stepNo(key) - 1}`];
@@ -319,7 +329,10 @@ for (const step of planSteps()) {
     await pc.goto();
     await pc.selectProjectTypeAndSite(SITE);
     const offered = await pc.optionLabels('Catalog version');
-    expect(offered, `${rec.label} is not listed as locked`).toContain(`${rec.label} — locked`);
+    // Sub-versions: this first lock of the version reads "<label>.0 — locked"
+    // (the decimal CR), not the bare "<label> — locked" - match tolerantly.
+    const lockedRe = new RegExp(`^${escapeRe(rec.label)}(\\.\\d+)?\\s+—\\s+locked$`, 'i');
+    expect(offered.some((l) => lockedRe.test(l)), `${rec.label} is not listed as locked (offered: ${JSON.stringify(offered)})`).toBe(true);
     await pc.chooseVersion(rec.label);
     expect(await pc.isLockedVersion()).toBe(true);
     rec = putCat(step.key, { status: 'locked', lockedAt: new Date().toISOString() });

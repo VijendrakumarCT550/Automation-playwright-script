@@ -1,3 +1,5 @@
+const { expect } = require('@playwright/test');
+
 class BasePage {
   constructor(page) {
     this.page = page;
@@ -650,6 +652,150 @@ class BasePage {
       `a[aria-current="page"][href="${path}"] (expected on mobile, which has no ` +
       `breadcrumb) and no element's textContent looked like an RFI/NC code either.`
     );
+  }
+
+  // ---- RFI checklist: images PER QUESTION (2026-11-02, pulse-qa) -------------
+  // Measured (tests/specs/inspection/00_inspect_rfi_question_attachments): every
+  // checklist question is its own collapsible block (data-scope=collapsible
+  // data-part=root) holding exactly one "Use Camera" box - 16 on the Micro Pile
+  // Checklist - on the CI's checklist AND on the EE / QI review screen. A
+  // question takes several images; each thumbnail has its own "x" remove button
+  // (no confirm popup). A resubmit KEEPS the images of the previous round until
+  // they are removed. Reviewers see the same per-question images inline.
+  //
+  // Questions are found by that one-box rule and tagged data-auto-q="1..N" so a
+  // caller can address question N; the tags are rewritten on every call, so they
+  // never go stale after a re-render.
+  async checklistImageCounts() {
+    return this.page.evaluate(() => {
+      const isBox = (n) => n.children.length === 0 && /use camera/i.test(n.textContent || '');
+      const boxes = (el) => [...el.querySelectorAll('*')].filter(isBox).length;
+      return [...document.querySelectorAll('body *')].filter(isBox).map((leaf, i) => {
+        let q = leaf;
+        while (q.parentElement && boxes(q.parentElement) === 1) q = q.parentElement;
+        q.setAttribute('data-auto-q', String(i + 1));
+        return q.querySelectorAll('img').length;
+      });
+    });
+  }
+
+  checklistQuestion(q) {
+    return this.page.locator(`[data-auto-q="${q}"]`);
+  }
+
+  // Attaches `count` images to question q; returns its image count afterwards.
+  async attachPhotosToQuestion(q, count) {
+    for (let i = 0; i < count; i += 1) {
+      const before = (await this.checklistImageCounts())[q - 1];
+      await this.capturePhoto(this.checklistQuestion(q));
+      // The thumbnail mounts a beat after the camera closes.
+      for (let t = 0; t < 20 && (await this.checklistImageCounts())[q - 1] <= before; t += 1) {
+        await this.page.waitForTimeout(500);
+      }
+    }
+    return (await this.checklistImageCounts())[q - 1];
+  }
+
+  // Removes every image on question q with its thumbnail's "x"; returns what is left.
+  async removePhotosFromQuestion(q) {
+    for (let i = 0; i < 20 && (await this.checklistImageCounts())[q - 1] > 0; i += 1) {
+      const before = (await this.checklistImageCounts())[q - 1];
+      await this.checklistQuestion(q).locator('button:has(svg.lucide-x), [role="button"]:has(svg.lucide-x)').first()
+        .click({ force: true });
+      for (let t = 0; t < 10 && (await this.checklistImageCounts())[q - 1] >= before; t += 1) {
+        await this.page.waitForTimeout(400);
+      }
+    }
+    return (await this.checklistImageCounts())[q - 1];
+  }
+
+  // ---- RFI / NC create: the CR5 form (2026-11-02, pulse-qa) -----------------
+  // docs/cr-drs-user-management-and-assignment-model.md §7. On the new model:
+  //   * the cascade order is Work Location -> PACKAGE -> WORK AREA (it was
+  //     Work Area -> Package), each list scoped by the creator's WAM;
+  //   * then the creator PICKS the users in the flow - a creator who is part
+  //     of the flow picks the other two (RFI as CI: EE + QI; NC as QI: CI + EE),
+  //     anyone else picks all three (NC as PM: CI + EE + QI). The pickers stay
+  //     disabled until Location / Package / Area are chosen, and offer the users
+  //     WAM maps there, by NAME (short names like "2" exist - match exactly).
+  // Both helpers adapt to the form they find, so the old-model environments
+  // keep the old order and simply show no pickers.
+
+  // True when Package renders above Work Area (the new order).
+  async isPackageBeforeWorkArea(packageDropdown, workAreaDropdown) {
+    await packageDropdown.waitFor({ state: 'visible', timeout: 15000 });
+    const handle = await workAreaDropdown.elementHandle({ timeout: 15000 });
+    return packageDropdown.evaluate((pkg, area) =>
+      !!(pkg.compareDocumentPosition(area) & Node.DOCUMENT_POSITION_FOLLOWING), handle);
+  }
+
+  // assignees: { CI?, EE?, QI? } -> user names. Fills every picker the form
+  // shows and returns what it picked; a picker the form shows with no name
+  // given fails. The option is matched by its ACCESSIBLE NAME, exactly: its raw
+  // text carries more than the shown name (2026-11-02 - an anchored hasText
+  // regex on "CICRomdUser252" never matched the option showing just that).
+  // `assignees: null` = leave the pickers alone on purpose (24 v2's draft
+  // levels that stop before them). No existing caller passes null.
+  // Reports whether the add-photo widget offers BOTH its camera capture
+  // option and a device-upload option — confirmed live 2026-12-01 (app
+  // owner): two buttons, "Use Camera" and "From Gallery", each with its own
+  // icon, at every point in the app that accepts a photo (checklist item,
+  // NC create/response, review). Scoped to `container` the same way
+  // capturePhoto() is, so a caller can check one checklist question rather
+  // than the whole page.
+  async hasPhotoCaptureWidget(container = this.page) {
+    const camera = await container.getByText('Use Camera', { exact: false }).first()
+      .isVisible({ timeout: 10000 }).catch(() => false);
+    const gallery = await container.getByText('From Gallery', { exact: false }).first()
+      .isVisible({ timeout: 10000 }).catch(() => false);
+    return { camera, gallery };
+  }
+
+  // The CIC -> EE -> QI step markers that replaced the old stage tiles
+  // (app owner, confirmed live 2026-12-01, desktop AND mobile, RFI and NC
+  // alike — see docs/app-owner-decisions-and-conventions.md §3.13). Three
+  // boxes, one per role, each naming that step's assigned person. Reads
+  // presence only (not per-box state/colour, which is cosmetic) — good
+  // enough to prove the markers exist on a given screen.
+  // NOT isVisible({timeout}) — confirmed elsewhere in this suite (and again
+  // here, live) that it is a single immediate check despite accepting a
+  // timeout, not a poll. The step-marker boxes can mount a beat after a
+  // client-side route transition (openFromPendingWithMe), so a bare
+  // isVisible() read `false` for a box that was genuinely there a moment
+  // later. waitFor is what actually polls.
+  async hasStepMarkers(container = this.page) {
+    const check = async (locator) => locator.first().waitFor({ state: 'visible', timeout: 10000 }).then(() => true).catch(() => false);
+    const cic = await check(container.getByText('CIC', { exact: false }));
+    const ee = await check(container.getByText(/^\s*EE\s*$/));
+    const qi = await check(container.getByText(/^\s*QI\s*$/));
+    return { cic, ee, qi };
+  }
+
+  async selectAssignees(assignees = {}) {
+    if (assignees === null) return {};
+    const pickers = { CI: /^\s*Contractor Incharge/i, EE: /^\s*AGEL Execution Engineer/i, QI: /^\s*AGEL Quality Inspector/i };
+    const picked = {};
+    for (const [role, label] of Object.entries(pickers)) {
+      const combo = this.page.getByRole('combobox', { name: label }).first();
+      if (!(await combo.count())) continue;
+      const name = assignees[role];
+      if (!name) {
+        throw new Error(`The form asks for a ${role} (${label.source}) but the data gives no assignees.${role}`);
+      }
+      await expect(combo, `${role} picker should enable once Location / Package / Area are chosen`).toBeEnabled({ timeout: 15000 });
+      // RFICreatePage has its own (retrying) opener; the rest use BasePage's.
+      const listbox = await (this._openDropdown ? this._openDropdown(combo) : this.openDropdown(combo));
+      const option = listbox.getByRole('option', { name, exact: true }).first();
+      await option.waitFor({ state: 'attached', timeout: 15000 })
+        .catch(() => { throw new Error(`${role} picker does not offer "${name}" - is that user mapped (WAM) at this Location / Package / Area?`); });
+      await option.scrollIntoViewIfNeeded().catch(() => {});
+      await option.click();
+      await this.page.waitForTimeout(300);
+      const shown = await combo.evaluate((el) => el.value || el.innerText || '');
+      if (!shown.includes(name)) throw new Error(`${role} picker shows "${shown}" after picking "${name}"`);
+      picked[role] = name;
+    }
+    return picked;
   }
 }
 

@@ -1,0 +1,1442 @@
+{
+  "TC-01": {
+    "rfiId": "41283900-f132-4b01-9cc8-6f6544c90871",
+    "rfiCode": "RFI-S05b-BL01-CIV-327",
+    "currentStepIndex": 2,
+    "currentVersion": "v1",
+    "status": "done",
+    "steps": [
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "approve"
+      }
+    ],
+    "checks": [
+      {
+        "at": "2026-12-14T06:21:07.986Z",
+        "who": "CI",
+        "version": 1,
+        "check": "images on the form",
+        "result": "Q1:1"
+      },
+      {
+        "at": "2026-12-14T06:24:45.017Z",
+        "who": "EE",
+        "version": 1,
+        "check": "images per question",
+        "result": "Q1:1"
+      },
+      {
+        "at": "2026-12-14T06:24:45.029Z",
+        "who": "EE",
+        "version": 1,
+        "check": "answers per question",
+        "result": "16/16 as expected; changed so far: none changed"
+      },
+      {
+        "at": "2026-12-14T06:26:32.677Z",
+        "who": "QI",
+        "version": 1,
+        "check": "images per question",
+        "result": "Q1:1"
+      },
+      {
+        "at": "2026-12-14T06:26:32.688Z",
+        "who": "QI",
+        "version": 1,
+        "check": "answers per question",
+        "result": "16/16 as expected; changed so far: none changed"
+      }
+    ]
+  },
+  "TC-02": {
+    "rfiId": "f1140c12-3c17-49a7-ba04-76c9ae60a658",
+    "rfiCode": "RFI-S05b-BL01-CIV-328",
+    "currentStepIndex": 4,
+    "currentVersion": "v2",
+    "status": "done",
+    "steps": [
+      {
+        "actor": "EE",
+        "action": "reject",
+        "page": "P1"
+      },
+      {
+        "actor": "CI",
+        "action": "resubmit"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "approve"
+      }
+    ],
+    "checks": [
+      {
+        "at": "2026-12-14T06:21:27.518Z",
+        "who": "CI",
+        "version": 1,
+        "check": "images on the form",
+        "result": "Q2:1"
+      },
+      {
+        "at": "2026-12-14T06:24:54.772Z",
+        "who": "EE",
+        "version": 1,
+        "check": "images per question",
+        "result": "Q2:1"
+      },
+      {
+        "at": "2026-12-14T06:24:54.784Z",
+        "who": "EE",
+        "version": 1,
+        "check": "answers per question",
+        "result": "16/16 as expected; changed so far: none changed"
+      },
+      {
+        "at": "2026-12-14T06:27:04.645Z",
+        "who": "CI",
+        "version": 2,
+        "check": "answers on the form",
+        "result": "16/16 as expected; kept V1's, changed Q3 Q11"
+      },
+      {
+        "at": "2026-12-14T06:27:08.610Z",
+        "who": "CI",
+        "version": 2,
+        "check": "images on the form",
+        "result": "Q2:1 Q3:2"
+      },
+      {
+        "at": "2026-12-14T06:29:36.698Z",
+        "who": "EE",
+        "version": 2,
+        "check": "images per question",
+        "result": "Q2:1 Q3:2"
+      },
+      {
+        "at": "2026-12-14T06:29:36.713Z",
+        "who": "EE",
+        "version": 2,
+        "check": "answers per question",
+        "result": "16/16 as expected; changed so far: Q3 Q11"
+      },
+      {
+        "at": "2026-12-14T06:31:17.338Z",
+        "who": "QI",
+        "version": 2,
+        "check": "images per question",
+        "result": "Q2:1 Q3:2"
+      },
+      {
+        "at": "2026-12-14T06:31:17.352Z",
+        "who": "QI",
+        "version": 2,
+        "check": "answers per question",
+        "result": "16/16 as expected; changed so far: Q3 Q11"
+      }
+    ]
+  },
+  "TC-03": {
+    "rfiId": "d45238d0-b694-4303-b05d-366dc4623581",
+    "rfiCode": "RFI-S05b-BL01-CIV-329",
+    "currentStepIndex": 4,
+    "currentVersion": "v2",
+    "status": "done",
+    "steps": [
+      {
+        "actor": "EE",
+        "action": "reject",
+        "page": "P2"
+      },
+      {
+        "actor": "CI",
+        "action": "resubmit"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "approve"
+      }
+    ],
+    "checks": [
+      {
+        "at": "2026-12-14T06:21:47.491Z",
+        "who": "CI",
+        "version": 1,
+        "check": "images on the form",
+        "result": "Q3:1"
+      },
+      {
+        "at": "2026-12-14T06:25:04.363Z",
+        "who": "EE",
+        "version": 1,
+        "check": "images per question",
+        "result": "Q3:1"
+      },
+      {
+        "at": "2026-12-14T06:25:04.379Z",
+        "who": "EE",
+        "version": 1,
+        "check": "answers per question",
+        "result": "16/16 as expected; changed so far: none changed"
+      },
+      {
+        "at": "2026-12-14T06:27:18.028Z",
+        "who": "CI",
+        "version": 2,
+        "check": "answers on the form",
+        "result": "16/16 as expected; kept V1's, changed Q4 Q12"
+      },
+      {
+        "at": "2026-12-14T06:27:22.009Z",
+        "who": "CI",
+        "version": 2,
+        "check": "images on the form",
+        "result": "Q3:1 Q4:2"
+      },
+      {
+        "at": "2026-12-14T06:29:46.542Z",
+        "who": "EE",
+        "version": 2,
+        "check": "images per question",
+        "result": "Q3:1 Q4:2"
+      },
+      {
+        "at": "2026-12-14T06:29:46.555Z",
+        "who": "EE",
+        "version": 2,
+        "check": "answers per question",
+        "result": "16/16 as expected; changed so far: Q4 Q12"
+      },
+      {
+        "at": "2026-12-14T06:31:27.192Z",
+        "who": "QI",
+        "version": 2,
+        "check": "images per question",
+        "result": "Q3:1 Q4:2"
+      },
+      {
+        "at": "2026-12-14T06:31:27.205Z",
+        "who": "QI",
+        "version": 2,
+        "check": "answers per question",
+        "result": "16/16 as expected; changed so far: Q4 Q12"
+      }
+    ]
+  },
+  "TC-04": {
+    "rfiId": "04211268-dfe1-4643-b083-cc5a98910682",
+    "rfiCode": "RFI-S05b-BL01-CIV-330",
+    "currentStepIndex": 5,
+    "currentVersion": "v2",
+    "status": "done",
+    "steps": [
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "reject",
+        "page": "P1"
+      },
+      {
+        "actor": "CI",
+        "action": "resubmit"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "approve"
+      }
+    ],
+    "checks": [
+      {
+        "at": "2026-12-14T06:22:07.333Z",
+        "who": "CI",
+        "version": 1,
+        "check": "images on the form",
+        "result": "Q4:1"
+      },
+      {
+        "at": "2026-12-14T06:25:14.286Z",
+        "who": "EE",
+        "version": 1,
+        "check": "images per question",
+        "result": "Q4:1"
+      },
+      {
+        "at": "2026-12-14T06:25:14.301Z",
+        "who": "EE",
+        "version": 1,
+        "check": "answers per question",
+        "result": "16/16 as expected; changed so far: none changed"
+      },
+      {
+        "at": "2026-12-14T06:26:42.065Z",
+        "who": "QI",
+        "version": 1,
+        "check": "images per question",
+        "result": "Q4:1"
+      },
+      {
+        "at": "2026-12-14T06:26:42.079Z",
+        "who": "QI",
+        "version": 1,
+        "check": "answers per question",
+        "result": "16/16 as expected; changed so far: none changed"
+      },
+      {
+        "at": "2026-12-14T06:27:32.084Z",
+        "who": "CI",
+        "version": 2,
+        "check": "answers on the form",
+        "result": "16/16 as expected; kept V1's, changed Q5 Q13"
+      },
+      {
+        "at": "2026-12-14T06:27:36.065Z",
+        "who": "CI",
+        "version": 2,
+        "check": "images on the form",
+        "result": "Q4:1 Q5:2"
+      },
+      {
+        "at": "2026-12-14T06:29:56.321Z",
+        "who": "EE",
+        "version": 2,
+        "check": "images per question",
+        "result": "Q4:1 Q5:2"
+      },
+      {
+        "at": "2026-12-14T06:29:56.338Z",
+        "who": "EE",
+        "version": 2,
+        "check": "answers per question",
+        "result": "16/16 as expected; changed so far: Q5 Q13"
+      },
+      {
+        "at": "2026-12-14T06:31:37.122Z",
+        "who": "QI",
+        "version": 2,
+        "check": "images per question",
+        "result": "Q4:1 Q5:2"
+      },
+      {
+        "at": "2026-12-14T06:31:37.137Z",
+        "who": "QI",
+        "version": 2,
+        "check": "answers per question",
+        "result": "16/16 as expected; changed so far: Q5 Q13"
+      }
+    ]
+  },
+  "TC-05": {
+    "rfiId": "be6b83e2-8a6d-4e82-b52f-e5df6fb743b9",
+    "rfiCode": "RFI-S05b-BL01-CIV-331",
+    "currentStepIndex": 5,
+    "currentVersion": "v2",
+    "status": "done",
+    "steps": [
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "reject",
+        "page": "P2"
+      },
+      {
+        "actor": "CI",
+        "action": "resubmit"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "approve"
+      }
+    ],
+    "checks": [
+      {
+        "at": "2026-12-14T06:22:26.935Z",
+        "who": "CI",
+        "version": 1,
+        "check": "images on the form",
+        "result": "Q5:1"
+      },
+      {
+        "at": "2026-12-14T06:25:23.777Z",
+        "who": "EE",
+        "version": 1,
+        "check": "images per question",
+        "result": "Q5:1"
+      },
+      {
+        "at": "2026-12-14T06:25:23.789Z",
+        "who": "EE",
+        "version": 1,
+        "check": "answers per question",
+        "result": "16/16 as expected; changed so far: none changed"
+      },
+      {
+        "at": "2026-12-14T06:26:51.655Z",
+        "who": "QI",
+        "version": 1,
+        "check": "images per question",
+        "result": "Q5:1"
+      },
+      {
+        "at": "2026-12-14T06:26:51.672Z",
+        "who": "QI",
+        "version": 1,
+        "check": "answers per question",
+        "result": "16/16 as expected; changed so far: none changed"
+      },
+      {
+        "at": "2026-12-14T06:27:45.660Z",
+        "who": "CI",
+        "version": 2,
+        "check": "answers on the form",
+        "result": "16/16 as expected; kept V1's, changed Q6 Q14"
+      },
+      {
+        "at": "2026-12-14T06:27:49.696Z",
+        "who": "CI",
+        "version": 2,
+        "check": "images on the form",
+        "result": "Q5:1 Q6:2"
+      },
+      {
+        "at": "2026-12-14T06:30:06.582Z",
+        "who": "EE",
+        "version": 2,
+        "check": "images per question",
+        "result": "Q5:1 Q6:2"
+      },
+      {
+        "at": "2026-12-14T06:30:06.597Z",
+        "who": "EE",
+        "version": 2,
+        "check": "answers per question",
+        "result": "16/16 as expected; changed so far: Q6 Q14"
+      },
+      {
+        "at": "2026-12-14T06:31:47.015Z",
+        "who": "QI",
+        "version": 2,
+        "check": "images per question",
+        "result": "Q5:1 Q6:2"
+      },
+      {
+        "at": "2026-12-14T06:31:47.029Z",
+        "who": "QI",
+        "version": 2,
+        "check": "answers per question",
+        "result": "16/16 as expected; changed so far: Q6 Q14"
+      }
+    ]
+  },
+  "TC-06": {
+    "rfiId": "f0d916e8-0ca7-424f-8f99-862e65eeedd0",
+    "rfiCode": "RFI-S05b-BL01-CIV-332",
+    "currentStepIndex": 7,
+    "currentVersion": "v3",
+    "status": "done",
+    "steps": [
+      {
+        "actor": "EE",
+        "action": "reject",
+        "page": "P1"
+      },
+      {
+        "actor": "CI",
+        "action": "resubmit"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "reject",
+        "page": "P1"
+      },
+      {
+        "actor": "CI",
+        "action": "resubmit"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "approve"
+      }
+    ],
+    "checks": [
+      {
+        "at": "2026-12-14T06:22:46.346Z",
+        "who": "CI",
+        "version": 1,
+        "check": "images on the form",
+        "result": "Q6:1"
+      },
+      {
+        "at": "2026-12-14T06:25:33.863Z",
+        "who": "EE",
+        "version": 1,
+        "check": "images per question",
+        "result": "Q6:1"
+      },
+      {
+        "at": "2026-12-14T06:25:33.882Z",
+        "who": "EE",
+        "version": 1,
+        "check": "answers per question",
+        "result": "16/16 as expected; changed so far: none changed"
+      },
+      {
+        "at": "2026-12-14T06:27:59.355Z",
+        "who": "CI",
+        "version": 2,
+        "check": "answers on the form",
+        "result": "16/16 as expected; kept V1's, changed Q7 Q15"
+      },
+      {
+        "at": "2026-12-14T06:28:03.284Z",
+        "who": "CI",
+        "version": 2,
+        "check": "images on the form",
+        "result": "Q6:1 Q7:2"
+      },
+      {
+        "at": "2026-12-14T06:30:16.566Z",
+        "who": "EE",
+        "version": 2,
+        "check": "images per question",
+        "result": "Q6:1 Q7:2"
+      },
+      {
+        "at": "2026-12-14T06:30:16.588Z",
+        "who": "EE",
+        "version": 2,
+        "check": "answers per question",
+        "result": "16/16 as expected; changed so far: Q7 Q15"
+      },
+      {
+        "at": "2026-12-14T06:31:57.270Z",
+        "who": "QI",
+        "version": 2,
+        "check": "images per question",
+        "result": "Q6:1 Q7:2"
+      },
+      {
+        "at": "2026-12-14T06:31:57.283Z",
+        "who": "QI",
+        "version": 2,
+        "check": "answers per question",
+        "result": "16/16 as expected; changed so far: Q7 Q15"
+      },
+      {
+        "at": "2026-12-14T06:33:02.324Z",
+        "who": "CI",
+        "version": 3,
+        "check": "answers on the form",
+        "result": "16/16 as expected; kept V2's, changed Q8 Q16"
+      },
+      {
+        "at": "2026-12-14T06:33:08.471Z",
+        "who": "CI",
+        "version": 3,
+        "check": "images on the form",
+        "result": "Q7:2 Q8:3"
+      },
+      {
+        "at": "2026-12-14T06:34:45.302Z",
+        "who": "EE",
+        "version": 3,
+        "check": "images per question",
+        "result": "Q7:2 Q8:3"
+      },
+      {
+        "at": "2026-12-14T06:34:45.317Z",
+        "who": "EE",
+        "version": 3,
+        "check": "answers per question",
+        "result": "16/16 as expected; changed so far: Q7 Q8 Q15 Q16"
+      },
+      {
+        "at": "2026-12-14T06:35:45.818Z",
+        "who": "QI",
+        "version": 3,
+        "check": "images per question",
+        "result": "Q7:2 Q8:3"
+      },
+      {
+        "at": "2026-12-14T06:35:45.832Z",
+        "who": "QI",
+        "version": 3,
+        "check": "answers per question",
+        "result": "16/16 as expected; changed so far: Q7 Q8 Q15 Q16"
+      }
+    ]
+  },
+  "TC-07": {
+    "rfiId": "882cfc94-9070-463e-a99a-3bdbcb66ab06",
+    "rfiCode": "RFI-S05b-BL01-CIV-333",
+    "currentStepIndex": 7,
+    "currentVersion": "v3",
+    "status": "done",
+    "steps": [
+      {
+        "actor": "EE",
+        "action": "reject",
+        "page": "P1"
+      },
+      {
+        "actor": "CI",
+        "action": "resubmit"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "reject",
+        "page": "P2"
+      },
+      {
+        "actor": "CI",
+        "action": "resubmit"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "approve"
+      }
+    ],
+    "checks": [
+      {
+        "at": "2026-12-14T06:23:05.389Z",
+        "who": "CI",
+        "version": 1,
+        "check": "images on the form",
+        "result": "Q7:1"
+      },
+      {
+        "at": "2026-12-14T06:25:43.419Z",
+        "who": "EE",
+        "version": 1,
+        "check": "images per question",
+        "result": "Q7:1"
+      },
+      {
+        "at": "2026-12-14T06:25:43.433Z",
+        "who": "EE",
+        "version": 1,
+        "check": "answers per question",
+        "result": "16/16 as expected; changed so far: none changed"
+      },
+      {
+        "at": "2026-12-14T06:28:13.315Z",
+        "who": "CI",
+        "version": 2,
+        "check": "answers on the form",
+        "result": "16/16 as expected; kept V1's, changed Q8 Q16"
+      },
+      {
+        "at": "2026-12-14T06:28:17.248Z",
+        "who": "CI",
+        "version": 2,
+        "check": "images on the form",
+        "result": "Q7:1 Q8:2"
+      },
+      {
+        "at": "2026-12-14T06:30:26.907Z",
+        "who": "EE",
+        "version": 2,
+        "check": "images per question",
+        "result": "Q7:1 Q8:2"
+      },
+      {
+        "at": "2026-12-14T06:30:26.921Z",
+        "who": "EE",
+        "version": 2,
+        "check": "answers per question",
+        "result": "16/16 as expected; changed so far: Q8 Q16"
+      },
+      {
+        "at": "2026-12-14T06:32:07.530Z",
+        "who": "QI",
+        "version": 2,
+        "check": "images per question",
+        "result": "Q7:1 Q8:2"
+      },
+      {
+        "at": "2026-12-14T06:32:07.543Z",
+        "who": "QI",
+        "version": 2,
+        "check": "answers per question",
+        "result": "16/16 as expected; changed so far: Q8 Q16"
+      },
+      {
+        "at": "2026-12-14T06:33:17.790Z",
+        "who": "CI",
+        "version": 3,
+        "check": "answers on the form",
+        "result": "16/16 as expected; kept V2's, changed Q9 Q1"
+      },
+      {
+        "at": "2026-12-14T06:33:24.002Z",
+        "who": "CI",
+        "version": 3,
+        "check": "images on the form",
+        "result": "Q8:2 Q9:3"
+      },
+      {
+        "at": "2026-12-14T06:34:55.347Z",
+        "who": "EE",
+        "version": 3,
+        "check": "images per question",
+        "result": "Q8:2 Q9:3"
+      },
+      {
+        "at": "2026-12-14T06:34:55.362Z",
+        "who": "EE",
+        "version": 3,
+        "check": "answers per question",
+        "result": "16/16 as expected; changed so far: Q1 Q8 Q9 Q16"
+      },
+      {
+        "at": "2026-12-14T06:35:56.018Z",
+        "who": "QI",
+        "version": 3,
+        "check": "images per question",
+        "result": "Q8:2 Q9:3"
+      },
+      {
+        "at": "2026-12-14T06:35:56.032Z",
+        "who": "QI",
+        "version": 3,
+        "check": "answers per question",
+        "result": "16/16 as expected; changed so far: Q1 Q8 Q9 Q16"
+      }
+    ]
+  },
+  "TC-08": {
+    "rfiId": "cb62ff03-9084-4df2-9c57-63dc9f8af979",
+    "rfiCode": "RFI-S05b-BL01-CIV-334",
+    "currentStepIndex": 7,
+    "currentVersion": "v3",
+    "status": "done",
+    "steps": [
+      {
+        "actor": "EE",
+        "action": "reject",
+        "page": "P2"
+      },
+      {
+        "actor": "CI",
+        "action": "resubmit"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "reject",
+        "page": "P1"
+      },
+      {
+        "actor": "CI",
+        "action": "resubmit"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "approve"
+      }
+    ],
+    "checks": [
+      {
+        "at": "2026-12-14T06:23:24.375Z",
+        "who": "CI",
+        "version": 1,
+        "check": "images on the form",
+        "result": "Q8:1"
+      },
+      {
+        "at": "2026-12-14T06:25:53.474Z",
+        "who": "EE",
+        "version": 1,
+        "check": "images per question",
+        "result": "Q8:1"
+      },
+      {
+        "at": "2026-12-14T06:25:53.490Z",
+        "who": "EE",
+        "version": 1,
+        "check": "answers per question",
+        "result": "16/16 as expected; changed so far: none changed"
+      },
+      {
+        "at": "2026-12-14T06:28:26.716Z",
+        "who": "CI",
+        "version": 2,
+        "check": "answers on the form",
+        "result": "16/16 as expected; kept V1's, changed Q9 Q1"
+      },
+      {
+        "at": "2026-12-14T06:28:30.711Z",
+        "who": "CI",
+        "version": 2,
+        "check": "images on the form",
+        "result": "Q8:1 Q9:2"
+      },
+      {
+        "at": "2026-12-14T06:30:37.097Z",
+        "who": "EE",
+        "version": 2,
+        "check": "images per question",
+        "result": "Q8:1 Q9:2"
+      },
+      {
+        "at": "2026-12-14T06:30:37.115Z",
+        "who": "EE",
+        "version": 2,
+        "check": "answers per question",
+        "result": "16/16 as expected; changed so far: Q1 Q9"
+      },
+      {
+        "at": "2026-12-14T06:32:18.257Z",
+        "who": "QI",
+        "version": 2,
+        "check": "images per question",
+        "result": "Q8:1 Q9:2"
+      },
+      {
+        "at": "2026-12-14T06:32:18.273Z",
+        "who": "QI",
+        "version": 2,
+        "check": "answers per question",
+        "result": "16/16 as expected; changed so far: Q1 Q9"
+      },
+      {
+        "at": "2026-12-14T06:33:34.636Z",
+        "who": "CI",
+        "version": 3,
+        "check": "answers on the form",
+        "result": "16/16 as expected; kept V2's, changed Q10 Q2"
+      },
+      {
+        "at": "2026-12-14T06:33:40.807Z",
+        "who": "CI",
+        "version": 3,
+        "check": "images on the form",
+        "result": "Q9:2 Q10:3"
+      },
+      {
+        "at": "2026-12-14T06:35:05.416Z",
+        "who": "EE",
+        "version": 3,
+        "check": "images per question",
+        "result": "Q9:2 Q10:3"
+      },
+      {
+        "at": "2026-12-14T06:35:05.429Z",
+        "who": "EE",
+        "version": 3,
+        "check": "answers per question",
+        "result": "16/16 as expected; changed so far: Q1 Q2 Q9 Q10"
+      },
+      {
+        "at": "2026-12-14T06:36:06.782Z",
+        "who": "QI",
+        "version": 3,
+        "check": "images per question",
+        "result": "Q9:2 Q10:3"
+      },
+      {
+        "at": "2026-12-14T06:36:06.796Z",
+        "who": "QI",
+        "version": 3,
+        "check": "answers per question",
+        "result": "16/16 as expected; changed so far: Q1 Q2 Q9 Q10"
+      }
+    ]
+  },
+  "TC-09": {
+    "rfiId": "6abd6e88-62c6-41e3-924a-50c744796879",
+    "rfiCode": "RFI-S05b-BL01-CIV-335",
+    "currentStepIndex": 7,
+    "currentVersion": "v3",
+    "status": "done",
+    "steps": [
+      {
+        "actor": "EE",
+        "action": "reject",
+        "page": "P2"
+      },
+      {
+        "actor": "CI",
+        "action": "resubmit"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "reject",
+        "page": "P2"
+      },
+      {
+        "actor": "CI",
+        "action": "resubmit"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "approve"
+      }
+    ],
+    "checks": [
+      {
+        "at": "2026-12-14T06:23:43.782Z",
+        "who": "CI",
+        "version": 1,
+        "check": "images on the form",
+        "result": "Q9:1"
+      },
+      {
+        "at": "2026-12-14T06:26:03.738Z",
+        "who": "EE",
+        "version": 1,
+        "check": "images per question",
+        "result": "Q9:1"
+      },
+      {
+        "at": "2026-12-14T06:26:03.753Z",
+        "who": "EE",
+        "version": 1,
+        "check": "answers per question",
+        "result": "16/16 as expected; changed so far: none changed"
+      },
+      {
+        "at": "2026-12-14T06:28:40.838Z",
+        "who": "CI",
+        "version": 2,
+        "check": "answers on the form",
+        "result": "16/16 as expected; kept V1's, changed Q10 Q2"
+      },
+      {
+        "at": "2026-12-14T06:28:44.859Z",
+        "who": "CI",
+        "version": 2,
+        "check": "images on the form",
+        "result": "Q9:1 Q10:2"
+      },
+      {
+        "at": "2026-12-14T06:30:47.113Z",
+        "who": "EE",
+        "version": 2,
+        "check": "images per question",
+        "result": "Q9:1 Q10:2"
+      },
+      {
+        "at": "2026-12-14T06:30:47.131Z",
+        "who": "EE",
+        "version": 2,
+        "check": "answers per question",
+        "result": "16/16 as expected; changed so far: Q2 Q10"
+      },
+      {
+        "at": "2026-12-14T06:32:28.408Z",
+        "who": "QI",
+        "version": 2,
+        "check": "images per question",
+        "result": "Q9:1 Q10:2"
+      },
+      {
+        "at": "2026-12-14T06:32:28.423Z",
+        "who": "QI",
+        "version": 2,
+        "check": "answers per question",
+        "result": "16/16 as expected; changed so far: Q2 Q10"
+      },
+      {
+        "at": "2026-12-14T06:33:49.934Z",
+        "who": "CI",
+        "version": 3,
+        "check": "answers on the form",
+        "result": "16/16 as expected; kept V2's, changed Q11 Q3"
+      },
+      {
+        "at": "2026-12-14T06:33:56.133Z",
+        "who": "CI",
+        "version": 3,
+        "check": "images on the form",
+        "result": "Q10:2 Q11:3"
+      },
+      {
+        "at": "2026-12-14T06:35:15.427Z",
+        "who": "EE",
+        "version": 3,
+        "check": "images per question",
+        "result": "Q10:2 Q11:3"
+      },
+      {
+        "at": "2026-12-14T06:35:15.441Z",
+        "who": "EE",
+        "version": 3,
+        "check": "answers per question",
+        "result": "16/16 as expected; changed so far: Q2 Q3 Q10 Q11"
+      },
+      {
+        "at": "2026-12-14T06:36:16.986Z",
+        "who": "QI",
+        "version": 3,
+        "check": "images per question",
+        "result": "Q10:2 Q11:3"
+      },
+      {
+        "at": "2026-12-14T06:36:17.004Z",
+        "who": "QI",
+        "version": 3,
+        "check": "answers per question",
+        "result": "16/16 as expected; changed so far: Q2 Q3 Q10 Q11"
+      }
+    ]
+  },
+  "TC-10": {
+    "rfiId": "669f8465-c6a0-4b05-bf4a-fa1f07e999be",
+    "rfiCode": "RFI-S05b-BL01-CIV-336",
+    "currentStepIndex": 10,
+    "currentVersion": "v4",
+    "status": "done",
+    "steps": [
+      {
+        "actor": "EE",
+        "action": "reject",
+        "page": "P1"
+      },
+      {
+        "actor": "CI",
+        "action": "resubmit"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "reject",
+        "page": "P1"
+      },
+      {
+        "actor": "CI",
+        "action": "resubmit"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "reject",
+        "page": "P2"
+      },
+      {
+        "actor": "CI",
+        "action": "resubmit"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "approve"
+      }
+    ],
+    "checks": [
+      {
+        "at": "2026-12-14T06:24:03.103Z",
+        "who": "CI",
+        "version": 1,
+        "check": "images on the form",
+        "result": "Q10:1"
+      },
+      {
+        "at": "2026-12-14T06:26:13.372Z",
+        "who": "EE",
+        "version": 1,
+        "check": "images per question",
+        "result": "Q10:1"
+      },
+      {
+        "at": "2026-12-14T06:26:13.384Z",
+        "who": "EE",
+        "version": 1,
+        "check": "answers per question",
+        "result": "16/16 as expected; changed so far: none changed"
+      },
+      {
+        "at": "2026-12-14T06:28:54.300Z",
+        "who": "CI",
+        "version": 2,
+        "check": "answers on the form",
+        "result": "16/16 as expected; kept V1's, changed Q11 Q3"
+      },
+      {
+        "at": "2026-12-14T06:28:58.255Z",
+        "who": "CI",
+        "version": 2,
+        "check": "images on the form",
+        "result": "Q10:1 Q11:2"
+      },
+      {
+        "at": "2026-12-14T06:30:57.257Z",
+        "who": "EE",
+        "version": 2,
+        "check": "images per question",
+        "result": "Q10:1 Q11:2"
+      },
+      {
+        "at": "2026-12-14T06:30:57.272Z",
+        "who": "EE",
+        "version": 2,
+        "check": "answers per question",
+        "result": "16/16 as expected; changed so far: Q3 Q11"
+      },
+      {
+        "at": "2026-12-14T06:32:39.182Z",
+        "who": "QI",
+        "version": 2,
+        "check": "images per question",
+        "result": "Q10:1 Q11:2"
+      },
+      {
+        "at": "2026-12-14T06:32:39.196Z",
+        "who": "QI",
+        "version": 2,
+        "check": "answers per question",
+        "result": "16/16 as expected; changed so far: Q3 Q11"
+      },
+      {
+        "at": "2026-12-14T06:34:05.343Z",
+        "who": "CI",
+        "version": 3,
+        "check": "answers on the form",
+        "result": "16/16 as expected; kept V2's, changed Q12 Q4"
+      },
+      {
+        "at": "2026-12-14T06:34:11.465Z",
+        "who": "CI",
+        "version": 3,
+        "check": "images on the form",
+        "result": "Q11:2 Q12:3"
+      },
+      {
+        "at": "2026-12-14T06:35:25.592Z",
+        "who": "EE",
+        "version": 3,
+        "check": "images per question",
+        "result": "Q11:2 Q12:3"
+      },
+      {
+        "at": "2026-12-14T06:35:25.620Z",
+        "who": "EE",
+        "version": 3,
+        "check": "answers per question",
+        "result": "16/16 as expected; changed so far: Q3 Q4 Q11 Q12"
+      },
+      {
+        "at": "2026-12-14T06:36:27.385Z",
+        "who": "QI",
+        "version": 3,
+        "check": "images per question",
+        "result": "Q11:2 Q12:3"
+      },
+      {
+        "at": "2026-12-14T06:36:27.401Z",
+        "who": "QI",
+        "version": 3,
+        "check": "answers per question",
+        "result": "16/16 as expected; changed so far: Q3 Q4 Q11 Q12"
+      },
+      {
+        "at": "2026-12-14T06:36:50.685Z",
+        "who": "CI",
+        "version": 4,
+        "check": "answers on the form",
+        "result": "16/16 as expected; kept V3's, changed Q13 Q5"
+      },
+      {
+        "at": "2026-12-14T06:36:59.005Z",
+        "who": "CI",
+        "version": 4,
+        "check": "images on the form",
+        "result": "Q12:3 Q13:4"
+      },
+      {
+        "at": "2026-12-14T06:37:28.562Z",
+        "who": "EE",
+        "version": 4,
+        "check": "images per question",
+        "result": "Q12:3 Q13:4"
+      },
+      {
+        "at": "2026-12-14T06:37:28.591Z",
+        "who": "EE",
+        "version": 4,
+        "check": "answers per question",
+        "result": "16/16 as expected; changed so far: Q3 Q4 Q5 Q11 Q12 Q13"
+      },
+      {
+        "at": "2026-12-14T06:37:48.805Z",
+        "who": "QI",
+        "version": 4,
+        "check": "images per question",
+        "result": "Q12:3 Q13:4"
+      },
+      {
+        "at": "2026-12-14T06:37:48.819Z",
+        "who": "QI",
+        "version": 4,
+        "check": "answers per question",
+        "result": "16/16 as expected; changed so far: Q3 Q4 Q5 Q11 Q12 Q13"
+      }
+    ]
+  },
+  "TC-11": {
+    "rfiId": "19dbb947-a802-4607-9af8-24f4325de0dc",
+    "rfiCode": "RFI-S05b-BL01-CIV-337",
+    "currentStepIndex": 10,
+    "currentVersion": "v4",
+    "status": "done",
+    "steps": [
+      {
+        "actor": "EE",
+        "action": "reject",
+        "page": "P2"
+      },
+      {
+        "actor": "CI",
+        "action": "resubmit"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "reject",
+        "page": "P1"
+      },
+      {
+        "actor": "CI",
+        "action": "resubmit"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "reject",
+        "page": "P2"
+      },
+      {
+        "actor": "CI",
+        "action": "resubmit"
+      },
+      {
+        "actor": "EE",
+        "action": "approve"
+      },
+      {
+        "actor": "QI",
+        "action": "approve"
+      }
+    ],
+    "checks": [
+      {
+        "at": "2026-12-14T06:24:21.824Z",
+        "who": "CI",
+        "version": 1,
+        "check": "images on the form",
+        "result": "Q11:1"
+      },
+      {
+        "at": "2026-12-14T06:26:22.510Z",
+        "who": "EE",
+        "version": 1,
+        "check": "images per question",
+        "result": "Q11:1"
+      },
+      {
+        "at": "2026-12-14T06:26:22.524Z",
+        "who": "EE",
+        "version": 1,
+        "check": "answers per question",
+        "result": "16/16 as expected; changed so far: none changed"
+      },
+      {
+        "at": "2026-12-14T06:29:07.526Z",
+        "who": "CI",
+        "version": 2,
+        "check": "answers on the form",
+        "result": "16/16 as expected; kept V1's, changed Q12 Q4"
+      },
+      {
+        "at": "2026-12-14T06:29:11.539Z",
+        "who": "CI",
+        "version": 2,
+        "check": "images on the form",
+        "result": "Q11:1 Q12:2"
+      },
+      {
+        "at": "2026-12-14T06:31:07.346Z",
+        "who": "EE",
+        "version": 2,
+        "check": "images per question",
+        "result": "Q11:1 Q12:2"
+      },
+      {
+        "at": "2026-12-14T06:31:07.362Z",
+        "who": "EE",
+        "version": 2,
+        "check": "answers per question",
+        "result": "16/16 as expected; changed so far: Q4 Q12"
+      },
+      {
+        "at": "2026-12-14T06:32:49.147Z",
+        "who": "QI",
+        "version": 2,
+        "check": "images per question",
+        "result": "Q11:1 Q12:2"
+      },
+      {
+        "at": "2026-12-14T06:32:49.161Z",
+        "who": "QI",
+        "version": 2,
+        "check": "answers per question",
+        "result": "16/16 as expected; changed so far: Q4 Q12"
+      },
+      {
+        "at": "2026-12-14T06:34:21.225Z",
+        "who": "CI",
+        "version": 3,
+        "check": "answers on the form",
+        "result": "16/16 as expected; kept V2's, changed Q13 Q5"
+      },
+      {
+        "at": "2026-12-14T06:34:27.404Z",
+        "who": "CI",
+        "version": 3,
+        "check": "images on the form",
+        "result": "Q12:2 Q13:3"
+      },
+      {
+        "at": "2026-12-14T06:35:35.925Z",
+        "who": "EE",
+        "version": 3,
+        "check": "images per question",
+        "result": "Q12:2 Q13:3"
+      },
+      {
+        "at": "2026-12-14T06:35:35.943Z",
+        "who": "EE",
+        "version": 3,
+        "check": "answers per question",
+        "result": "16/16 as expected; changed so far: Q4 Q5 Q12 Q13"
+      },
+      {
+        "at": "2026-12-14T06:36:37.417Z",
+        "who": "QI",
+        "version": 3,
+        "check": "images per question",
+        "result": "Q12:2 Q13:3"
+      },
+      {
+        "at": "2026-12-14T06:36:37.432Z",
+        "who": "QI",
+        "version": 3,
+        "check": "answers per question",
+        "result": "16/16 as expected; changed so far: Q4 Q5 Q12 Q13"
+      },
+      {
+        "at": "2026-12-14T06:37:08.673Z",
+        "who": "CI",
+        "version": 4,
+        "check": "answers on the form",
+        "result": "16/16 as expected; kept V3's, changed Q14 Q6"
+      },
+      {
+        "at": "2026-12-14T06:37:17.006Z",
+        "who": "CI",
+        "version": 4,
+        "check": "images on the form",
+        "result": "Q13:3 Q14:4"
+      },
+      {
+        "at": "2026-12-14T06:37:38.678Z",
+        "who": "EE",
+        "version": 4,
+        "check": "images per question",
+        "result": "Q13:3 Q14:4"
+      },
+      {
+        "at": "2026-12-14T06:37:38.691Z",
+        "who": "EE",
+        "version": 4,
+        "check": "answers per question",
+        "result": "16/16 as expected; changed so far: Q4 Q5 Q6 Q12 Q13 Q14"
+      },
+      {
+        "at": "2026-12-14T06:37:59.170Z",
+        "who": "QI",
+        "version": 4,
+        "check": "images per question",
+        "result": "Q13:3 Q14:4"
+      },
+      {
+        "at": "2026-12-14T06:37:59.185Z",
+        "who": "QI",
+        "version": 4,
+        "check": "answers per question",
+        "result": "16/16 as expected; changed so far: Q4 Q5 Q6 Q12 Q13 Q14"
+      }
+    ]
+  }
+}

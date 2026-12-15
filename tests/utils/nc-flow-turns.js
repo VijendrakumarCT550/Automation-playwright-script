@@ -69,11 +69,30 @@ const NC_DATA = {
   // fillResponse/NCReviewPage.approve|reject — not repeated here.
 };
 
+// NEW ASSIGNMENT MODEL (2026-11-02): the QI creating the NC picks the CI and EE
+// on the form, and the lists are scoped by WAM. On an environment with an `nc`
+// block in tests/fixtures/pulse-create-data.json, the Work Location / Area /
+// vendor come from there (where specs 56/57 mapped the users) and the picks are
+// the flow's own CI and EE from .env (CI_NAME / EE_NAME) - the users
+// loginAsRole('CI' / 'EE') logs in. Old-model environments keep NC_DATA as is.
+function ncDataForThisEnv() {
+  const { createData, envAssignees } = require('./create-data');
+  const data = createData() || {};
+  if (!data.nc) return NC_DATA;
+  return {
+    ...NC_DATA,
+    workLocation: data.nc.form.workLocation,
+    workArea: data.nc.form.workArea,
+    vendorName: data.nc.form.vendorName,
+    assignees: envAssignees(['CI', 'EE']),
+  };
+}
+
 async function createNewNc(page, tcId) {
   const ncCreate = new NCCreatePage(page);
   await ncCreate.goto();
   await ncCreate.clickCreateNC();
-  await ncCreate.fillForm({ ...NC_DATA, ncDescription: `Automated NC flow - ${tcId}` });
+  await ncCreate.fillForm({ ...ncDataForThisEnv(), ncDescription: `Automated NC flow - ${tcId}` });
   await ncCreate.submitNC();
 
   const match = page.url().match(/nc\/([a-f0-9-]+)$/i);

@@ -63,7 +63,7 @@ const T = target();
 
 // One sub-activity's chain: baseData + its three checkpoints, each with the checklist
 // it binds (name + SFQP).
-function chainFor(subKey) {
+function chainFor(subKey, users) {
   const tree = buildTree(T.code, { checklists: T.step.checklists, dependencies: true });
   const [a, s] = subKey.split('.').map(Number);
   const activity = tree.activities[a - 1];
@@ -75,7 +75,7 @@ function chainFor(subKey) {
       subPackage: tree.name, activity: activity.name, workSection: null, rfiQuantity: null, unit: null, subContractor: null,
       checkpointChain: [{ subActivity: sub.name, checkpoint: sub.checkpoints[0].name, checklist: sub.checkpoints[0].checklist.chip }],
     },
-  }).baseData;
+  }, { users }).baseData;
   const checkpoints = sub.checkpoints.map((c) => {
     const n = SITE_CHECKLIST_BINDING[subKey][c.key];
     return { name: c.name, checklist: c.checklist.chip, drs: T.step.checklists[n], n };
@@ -145,7 +145,7 @@ for (const subKey of Object.keys(SITE_CHECKLIST_BINDING)) {
     expect(Object.keys(expectedQuestions).length, 'IN16a did not read the DRS checklists').toBe(6);
     const users = drsUsers(profile, ROLES);
     const loginAs = (p, role) => loginAsFlowUser(p, users[role].email, PASSWORD);
-    const { base, checkpoints: [a, b, c], subActivity } = chainFor(subKey);
+    const { base, checkpoints: [a, b, c], subActivity } = chainFor(subKey, users);
     console.log(`  ${base.workLocation} / ${base.workArea} / ${base.subPackage} / ${base.activity} / ${subActivity}`);
 
     const context = await browser.newContext({ permissions: ['geolocation', 'camera'], geolocation: { latitude: 23.0225, longitude: 72.5714 } });

@@ -1,2201 +1,1592 @@
 {
   "version": 2,
   "environments": {
-    "test": {
-      "CISL": {
-        "name": "CISLuzqUser249",
-        "email": "CISLuzqUser249@adani.com",
-        "phone": "7786835438",
-        "number": 249,
-        "role": "Contractor Incharge",
-        "userType": "VENDOR",
-        "profileKey": "solar-e2e",
-        "baseUrl": "https://pulse-test.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "S05b"
-        ],
-        "vendor": "M S CHOUHAN INFRAVENTURES"
-      },
-      "CMSL": {
-        "name": "CMSLvkgUser249",
-        "email": "CMSLvkgUser249@adani.com",
-        "phone": "6749822973",
-        "number": 249,
-        "role": "Contractor Manager",
-        "userType": "VENDOR",
-        "profileKey": "solar-e2e",
-        "baseUrl": "https://pulse-test.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "S05b"
-        ],
-        "vendor": "M S CHOUHAN INFRAVENTURES"
-      },
-      "QISL": {
-        "name": "QISLkqlUser249",
-        "email": "QISLkqlUser249@adani.com",
-        "phone": "6939170201",
-        "number": 249,
-        "role": "Quality Inspector",
-        "userType": "AGEL",
-        "profileKey": "solar-e2e",
-        "baseUrl": "https://pulse-test.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "S05b"
-        ],
-        "vendor": null
-      },
-      "ELSL": {
-        "name": "ELSLtqkUser249",
-        "email": "ELSLtqkUser249@adani.com",
-        "phone": "9552236063",
-        "number": 249,
-        "role": "Execution Lead",
-        "userType": "AGEL",
-        "profileKey": "solar-e2e",
-        "baseUrl": "https://pulse-test.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "S05b"
-        ],
-        "vendor": null
-      },
-      "QLSL": {
-        "name": "QLSLmceUser249",
-        "email": "QLSLmceUser249@adani.com",
-        "phone": "6493879139",
-        "number": 249,
-        "role": "Quality Lead",
-        "userType": "AGEL",
-        "profileKey": "solar-e2e",
-        "baseUrl": "https://pulse-test.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "S05b"
-        ],
-        "vendor": null
-      },
-      "PMSL": {
-        "name": "PMSLnhvUser249",
-        "email": "PMSLnhvUser249@adani.com",
-        "phone": "7185305926",
-        "number": 249,
-        "role": "Project Manager",
-        "userType": "AGEL",
-        "profileKey": "solar-e2e",
-        "baseUrl": "https://pulse-test.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "S05b"
-        ],
-        "vendor": null
-      },
-      "PADSL": {
-        "name": "PADSLlewUser249",
-        "email": "PADSLlewUser249@adani.com",
-        "phone": "9961864832",
-        "number": 249,
-        "role": "Plot Admin",
-        "userType": "AGEL",
-        "profileKey": "solar-e2e",
-        "baseUrl": "https://pulse-test.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "S05b"
-        ],
-        "vendor": null
-      },
-      "SADSL": {
-        "name": "SADSLepdUser249",
-        "email": "SADSLepdUser249@adani.com",
-        "phone": "7142316829",
-        "number": 249,
-        "role": "Site Admin",
-        "userType": "AGEL",
-        "profileKey": "solar-e2e",
-        "baseUrl": "https://pulse-test.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "S05b"
-        ],
-        "vendor": null
-      },
-      "CADSL": {
-        "name": "CADSLcwvUser249",
-        "email": "CADSLcwvUser249@adani.com",
-        "phone": "9287561404",
-        "number": 249,
-        "role": "Cluster Admin",
-        "userType": "AGEL",
-        "profileKey": "solar-e2e",
-        "baseUrl": "https://pulse-test.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "S05b"
-        ],
-        "vendor": null
-      },
-      "EESM": {
-        "name": "EESMfhsUser250",
-        "email": "EESMfhsUser250@adani.com",
-        "phone": "8097992361",
-        "number": 250,
+    "dev": {
+      "EECR": {
+        "name": "EECRqhfUser291",
+        "email": "EECRqhfUser291@adani.com",
+        "phone": "7898145758",
+        "number": 291,
         "role": "Execution Engineer",
         "userType": "AGEL",
-        "profileKey": "solar-e2e",
-        "baseUrl": "https://pulse-test.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "S05b"
-        ],
-        "vendor": null
+        "vendor": null,
+        "baseUrl": "https://pulse-dev.cfapps.ap11.hana.ondemand.com",
+        "createdIn": "drs-dev user management",
+        "roleGranted": true,
+        "createdAt": "2026-11-26T11:04:50.766Z",
+        "places": [
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "S05b"
+          },
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "A-06c"
+          }
+        ]
       },
-      "QISM": {
-        "name": "QISMuqzUser250",
-        "email": "QISMuqzUser250@adani.com",
-        "phone": "9580135077",
-        "number": 250,
+      "QICR": {
+        "name": "QICRargUser291",
+        "email": "QICRargUser291@adani.com",
+        "phone": "9813678809",
+        "number": 291,
         "role": "Quality Inspector",
         "userType": "AGEL",
-        "profileKey": "solar-e2e",
-        "baseUrl": "https://pulse-test.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "S05b"
-        ],
-        "vendor": null
+        "vendor": null,
+        "baseUrl": "https://pulse-dev.cfapps.ap11.hana.ondemand.com",
+        "createdIn": "drs-dev user management",
+        "roleGranted": true,
+        "createdAt": "2026-11-26T11:04:53.567Z",
+        "places": [
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "S05b"
+          },
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "A-06c"
+          }
+        ]
       },
-      "ELSM": {
-        "name": "ELSMsifUser250",
-        "email": "ELSMsifUser250@adani.com",
-        "phone": "7981572143",
-        "number": 250,
+      "ELCR": {
+        "name": "ELCRbxaUser291",
+        "email": "ELCRbxaUser291@adani.com",
+        "phone": "8404175078",
+        "number": 291,
         "role": "Execution Lead",
         "userType": "AGEL",
-        "profileKey": "solar-e2e",
-        "baseUrl": "https://pulse-test.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "S05b"
-        ],
-        "vendor": null
+        "vendor": null,
+        "baseUrl": "https://pulse-dev.cfapps.ap11.hana.ondemand.com",
+        "createdIn": "drs-dev user management",
+        "roleGranted": true,
+        "createdAt": "2026-11-26T11:04:56.660Z",
+        "places": [
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "S05b"
+          },
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "A-06c"
+          }
+        ]
       },
-      "QLSM": {
-        "name": "QLSMxplUser250",
-        "email": "QLSMxplUser250@adani.com",
-        "phone": "9088281413",
-        "number": 250,
+      "QLCR": {
+        "name": "QLCRczyUser291",
+        "email": "QLCRczyUser291@adani.com",
+        "phone": "6348722454",
+        "number": 291,
         "role": "Quality Lead",
         "userType": "AGEL",
-        "profileKey": "solar-e2e",
-        "baseUrl": "https://pulse-test.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "S05b"
-        ],
-        "vendor": null
+        "vendor": null,
+        "baseUrl": "https://pulse-dev.cfapps.ap11.hana.ondemand.com",
+        "createdIn": "drs-dev user management",
+        "roleGranted": true,
+        "createdAt": "2026-11-26T11:04:59.527Z",
+        "places": [
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "S05b"
+          },
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "A-06c"
+          }
+        ]
       },
-      "PMSM": {
-        "name": "PMSMzbdUser250",
-        "email": "PMSMzbdUser250@adani.com",
-        "phone": "7329429719",
-        "number": 250,
+      "PMCR": {
+        "name": "PMCRvshUser291",
+        "email": "PMCRvshUser291@adani.com",
+        "phone": "8374947643",
+        "number": 291,
         "role": "Project Manager",
         "userType": "AGEL",
-        "profileKey": "solar-e2e",
-        "baseUrl": "https://pulse-test.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "S05b"
-        ],
-        "vendor": null
+        "vendor": null,
+        "baseUrl": "https://pulse-dev.cfapps.ap11.hana.ondemand.com",
+        "createdIn": "drs-dev user management",
+        "roleGranted": true,
+        "createdAt": "2026-11-26T11:05:02.457Z",
+        "places": [
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "S05b"
+          },
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "A-06c"
+          }
+        ]
       },
-      "PADSM": {
-        "name": "PADSMqpeUser250",
-        "email": "PADSMqpeUser250@adani.com",
-        "phone": "6697522058",
-        "number": 250,
+      "PADCR": {
+        "name": "PADCRbkxUser291",
+        "email": "PADCRbkxUser291@adani.com",
+        "phone": "8194051079",
+        "number": 291,
         "role": "Plot Admin",
         "userType": "AGEL",
-        "profileKey": "solar-e2e",
-        "baseUrl": "https://pulse-test.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "S05b"
-        ],
-        "vendor": null
+        "vendor": null,
+        "baseUrl": "https://pulse-dev.cfapps.ap11.hana.ondemand.com",
+        "createdIn": "drs-dev user management",
+        "roleGranted": true,
+        "createdAt": "2026-11-26T11:05:05.385Z",
+        "places": [
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "S05b"
+          },
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "A-06c"
+          }
+        ]
       },
-      "SADSM": {
-        "name": "SADSMhucUser250",
-        "email": "SADSMhucUser250@adani.com",
-        "phone": "7132473629",
-        "number": 250,
+      "SADCR": {
+        "name": "SADCRhzvUser291",
+        "email": "SADCRhzvUser291@adani.com",
+        "phone": "7110799143",
+        "number": 291,
         "role": "Site Admin",
         "userType": "AGEL",
-        "profileKey": "solar-e2e",
-        "baseUrl": "https://pulse-test.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "S05b"
-        ],
-        "vendor": null
+        "vendor": null,
+        "baseUrl": "https://pulse-dev.cfapps.ap11.hana.ondemand.com",
+        "createdIn": "drs-dev user management",
+        "roleGranted": true,
+        "createdAt": "2026-11-26T11:05:08.241Z",
+        "places": [
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda"
+          }
+        ]
       },
-      "CADSM": {
-        "name": "CADSMivdUser250",
-        "email": "CADSMivdUser250@adani.com",
-        "phone": "7216917162",
-        "number": 250,
+      "CADCR": {
+        "name": "CADCRajqUser291",
+        "email": "CADCRajqUser291@adani.com",
+        "phone": "7373920273",
+        "number": 291,
         "role": "Cluster Admin",
         "userType": "AGEL",
-        "profileKey": "solar-e2e",
-        "baseUrl": "https://pulse-test.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "S05b"
-        ],
-        "vendor": null
+        "vendor": null,
+        "baseUrl": "https://pulse-dev.cfapps.ap11.hana.ondemand.com",
+        "createdIn": "drs-dev user management",
+        "roleGranted": true,
+        "createdAt": "2026-11-26T11:05:11.358Z",
+        "places": [
+          {
+            "cluster": "Gujarat"
+          }
+        ]
       },
-      "ADMSM": {
-        "name": "ADMSMbwiUser250",
-        "email": "ADMSMbwiUser250@adani.com",
-        "phone": "6016359450",
-        "number": 250,
+      "ADMCR": {
+        "name": "ADMCRgngUser291",
+        "email": "ADMCRgngUser291@adani.com",
+        "phone": "7920228938",
+        "number": 291,
         "role": "Admin",
         "userType": "AGEL",
-        "profileKey": "solar-e2e",
-        "baseUrl": "https://pulse-test.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "S05b"
-        ],
-        "vendor": null
+        "vendor": null,
+        "baseUrl": "https://pulse-dev.cfapps.ap11.hana.ondemand.com",
+        "createdIn": "drs-dev user management",
+        "roleGranted": true,
+        "createdAt": "2026-11-26T11:05:14.167Z",
+        "places": [
+          {}
+        ]
       },
-      "CICSM": {
-        "name": "CICSMoviUser250",
-        "email": "CICSMoviUser250@adani.com",
-        "phone": "8467911862",
-        "number": 250,
+      "CICR": {
+        "name": "CICRpljUser291",
+        "email": "CICRpljUser291@adani.com",
+        "phone": "8125159424",
+        "number": 291,
         "role": "Contractor Incharge",
         "userType": "VENDOR",
-        "profileKey": "solar-e2e",
-        "baseUrl": "https://pulse-test.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "S05b"
-        ],
-        "vendor": "M S CHOUHAN INFRAVENTURES"
+        "vendor": "M S CHOUHAN INFRAVENTURES PVT LTD",
+        "baseUrl": "https://pulse-dev.cfapps.ap11.hana.ondemand.com",
+        "createdIn": "drs-dev user management",
+        "roleGranted": true,
+        "createdAt": "2026-11-26T11:05:17.788Z",
+        "places": [
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "S05b"
+          },
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "A-06c"
+          }
+        ]
       },
-      "CMSM": {
-        "name": "CMSMdzsUser250",
-        "email": "CMSMdzsUser250@adani.com",
-        "phone": "6312885047",
-        "number": 250,
+      "CMCR": {
+        "name": "CMCRipmUser291",
+        "email": "CMCRipmUser291@adani.com",
+        "phone": "8217387779",
+        "number": 291,
         "role": "Contractor Manager",
         "userType": "VENDOR",
-        "profileKey": "solar-e2e",
-        "baseUrl": "https://pulse-test.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "S05b"
-        ],
-        "vendor": "M S CHOUHAN INFRAVENTURES"
-      },
-      "EESL": {
-        "name": "EESLoblUser249",
-        "email": "EESLoblUser249@adani.com",
-        "phone": "9907478369",
-        "number": 249,
-        "role": "Execution Engineer",
-        "userType": "AGEL",
-        "profileKey": "solar-e2e",
-        "baseUrl": "https://pulse-test.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "S05b"
-        ],
-        "vendor": null
-      }
-    },
-    "uat": {
-      "CISL": {
-        "name": "CISLfdwUser116",
-        "email": "CISLfdwUser116@adani.com",
-        "phone": "6499048360",
-        "number": 116,
-        "role": "Contractor Incharge",
-        "userType": "VENDOR",
-        "profileKey": "solar-e2e",
-        "baseUrl": "https://pulse-uat.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "S05b"
-        ],
-        "vendor": "M S CHOUHAN INFRAVENTURES"
-      },
-      "CMSL": {
-        "name": "CMSLcamUser116",
-        "email": "CMSLcamUser116@adani.com",
-        "phone": "6564362861",
-        "number": 116,
-        "role": "Contractor Manager",
-        "userType": "VENDOR",
-        "profileKey": "solar-e2e",
-        "baseUrl": "https://pulse-uat.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "S05b"
-        ],
-        "vendor": "M S CHOUHAN INFRAVENTURES"
-      },
-      "EESL": {
-        "name": "EESLicwUser116",
-        "email": "EESLicwUser116@adani.com",
-        "phone": "6514796813",
-        "number": 116,
-        "role": "Execution Engineer",
-        "userType": "AGEL",
-        "profileKey": "solar-e2e",
-        "baseUrl": "https://pulse-uat.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "S05b"
-        ],
-        "vendor": null
-      },
-      "QISL": {
-        "name": "QISLnykUser116",
-        "email": "QISLnykUser116@adani.com",
-        "phone": "9507335512",
-        "number": 116,
-        "role": "Quality Inspector",
-        "userType": "AGEL",
-        "profileKey": "solar-e2e",
-        "baseUrl": "https://pulse-uat.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "S05b"
-        ],
-        "vendor": null
-      },
-      "ELSL": {
-        "name": "ELSLpqlUser116",
-        "email": "ELSLpqlUser116@adani.com",
-        "phone": "7594653903",
-        "number": 116,
-        "role": "Execution Lead",
-        "userType": "AGEL",
-        "profileKey": "solar-e2e",
-        "baseUrl": "https://pulse-uat.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "S05b"
-        ],
-        "vendor": null
-      },
-      "QLSL": {
-        "name": "QLSLmjvUser116",
-        "email": "QLSLmjvUser116@adani.com",
-        "phone": "9458864667",
-        "number": 116,
-        "role": "Quality Lead",
-        "userType": "AGEL",
-        "profileKey": "solar-e2e",
-        "baseUrl": "https://pulse-uat.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "S05b"
-        ],
-        "vendor": null
-      },
-      "PMSL": {
-        "name": "PMSLfhdUser116",
-        "email": "PMSLfhdUser116@adani.com",
-        "phone": "9613982172",
-        "number": 116,
-        "role": "Project Manager",
-        "userType": "AGEL",
-        "profileKey": "solar-e2e",
-        "baseUrl": "https://pulse-uat.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "S05b"
-        ],
-        "vendor": null
-      },
-      "PADSL": {
-        "name": "PADSLspyUser116",
-        "email": "PADSLspyUser116@adani.com",
-        "phone": "9350330210",
-        "number": 116,
-        "role": "Plot Admin",
-        "userType": "AGEL",
-        "profileKey": "solar-e2e",
-        "baseUrl": "https://pulse-uat.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "S05b"
-        ],
-        "vendor": null
-      },
-      "SADSL": {
-        "name": "SADSLisqUser116",
-        "email": "SADSLisqUser116@adani.com",
-        "phone": "9617832246",
-        "number": 116,
-        "role": "Site Admin",
-        "userType": "AGEL",
-        "profileKey": "solar-e2e",
-        "baseUrl": "https://pulse-uat.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "S05b"
-        ],
-        "vendor": null
-      },
-      "CADSL": {
-        "name": "CADSLogcUser116",
-        "email": "CADSLogcUser116@adani.com",
-        "phone": "6076091079",
-        "number": 116,
-        "role": "Cluster Admin",
-        "userType": "AGEL",
-        "profileKey": "solar-e2e",
-        "baseUrl": "https://pulse-uat.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "S05b"
-        ],
-        "vendor": null
-      },
-      "EESM": {
-        "name": "EESMubnUser233",
-        "email": "EESMubnUser233@adani.com",
-        "phone": "8585768981",
-        "number": 233,
-        "role": "Execution Engineer",
-        "userType": "AGEL",
-        "profileKey": "drs-solar-21102026-OB6",
-        "baseUrl": "https://pulse-uat.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "AUTO-WL-21102026-OB6"
-        ],
-        "vendor": null
-      },
-      "QISM": {
-        "name": "QISMovhUser233",
-        "email": "QISMovhUser233@adani.com",
-        "phone": "9259463458",
-        "number": 233,
-        "role": "Quality Inspector",
-        "userType": "AGEL",
-        "profileKey": "drs-solar-21102026-OB6",
-        "baseUrl": "https://pulse-uat.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "AUTO-WL-21102026-OB6"
-        ],
-        "vendor": null
-      },
-      "ELSM": {
-        "name": "ELSMsqvUser233",
-        "email": "ELSMsqvUser233@adani.com",
-        "phone": "7128376379",
-        "number": 233,
-        "role": "Execution Lead",
-        "userType": "AGEL",
-        "profileKey": "drs-solar-21102026-OB6",
-        "baseUrl": "https://pulse-uat.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "AUTO-WL-21102026-OB6"
-        ],
-        "vendor": null
-      },
-      "QLSM": {
-        "name": "QLSMbuiUser233",
-        "email": "QLSMbuiUser233@adani.com",
-        "phone": "7710273677",
-        "number": 233,
-        "role": "Quality Lead",
-        "userType": "AGEL",
-        "profileKey": "drs-solar-21102026-OB6",
-        "baseUrl": "https://pulse-uat.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "AUTO-WL-21102026-OB6"
-        ],
-        "vendor": null
-      },
-      "PMSM": {
-        "name": "PMSMjmyUser233",
-        "email": "PMSMjmyUser233@adani.com",
-        "phone": "6806584571",
-        "number": 233,
-        "role": "Project Manager",
-        "userType": "AGEL",
-        "profileKey": "drs-solar-21102026-OB6",
-        "baseUrl": "https://pulse-uat.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "AUTO-WL-21102026-OB6"
-        ],
-        "vendor": null
-      },
-      "PADSM": {
-        "name": "PADSMnlvUser233",
-        "email": "PADSMnlvUser233@adani.com",
-        "phone": "9548616072",
-        "number": 233,
-        "role": "Plot Admin",
-        "userType": "AGEL",
-        "profileKey": "drs-solar-21102026-OB6",
-        "baseUrl": "https://pulse-uat.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "AUTO-WL-21102026-OB6"
-        ],
-        "vendor": null
-      },
-      "SADSM": {
-        "name": "SADSMkcfUser233",
-        "email": "SADSMkcfUser233@adani.com",
-        "phone": "7974005050",
-        "number": 233,
-        "role": "Site Admin",
-        "userType": "AGEL",
-        "profileKey": "drs-solar-21102026-OB6",
-        "baseUrl": "https://pulse-uat.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "AUTO-WL-21102026-OB6"
-        ],
-        "vendor": null
-      },
-      "CADSM": {
-        "name": "CADSMhalUser233",
-        "email": "CADSMhalUser233@adani.com",
-        "phone": "9482261163",
-        "number": 233,
-        "role": "Cluster Admin",
-        "userType": "AGEL",
-        "profileKey": "drs-solar-21102026-OB6",
-        "baseUrl": "https://pulse-uat.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "AUTO-WL-21102026-OB6"
-        ],
-        "vendor": null
-      },
-      "ADMSM": {
-        "name": "ADMSMrewUser233",
-        "email": "ADMSMrewUser233@adani.com",
-        "phone": "7700908709",
-        "number": 233,
-        "role": "Admin",
-        "userType": "AGEL",
-        "profileKey": "drs-solar-21102026-OB6",
-        "baseUrl": "https://pulse-uat.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "AUTO-WL-21102026-OB6"
-        ],
-        "vendor": null
+        "vendor": "M S CHOUHAN INFRAVENTURES PVT LTD",
+        "baseUrl": "https://pulse-dev.cfapps.ap11.hana.ondemand.com",
+        "createdIn": "drs-dev user management",
+        "roleGranted": true,
+        "createdAt": "2026-11-26T11:05:21.423Z",
+        "places": [
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "S05b"
+          },
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "A-06c"
+          }
+        ]
       },
       "CIDRS": {
-        "name": "CIDRSgsxUser234",
-        "email": "CIDRSgsxUser234@adani.com",
-        "phone": "8492598623",
-        "number": 234,
-        "role": "Contractor Incharge",
-        "userType": "VENDOR",
-        "profileKey": "drs-solar-21102026-OB6",
-        "baseUrl": "https://pulse-uat.cfapps.ap11.hana.ondemand.com",
+        "profileKey": "drs-solar-25112026-IFM",
+        "baseUrl": "https://pulse-dev.cfapps.ap11.hana.ondemand.com",
         "projectType": "SOLAR",
         "workLocations": [
-          "AUTO-WL-21102026-OB6"
+          "AUTO-WL-25112026-IFM"
         ],
+        "createdIn": "drs user management (smoke, post-2026-10-27 CR)",
+        "roleGranted": true,
+        "number": 292,
+        "name": "CIDRSswiUser292",
+        "email": "CIDRSswiUser292@adani.com",
+        "role": "Contractor Incharge",
+        "userType": "VENDOR",
         "vendor": "AUTOMATION SERVICE CONTRACTOR"
       },
       "EEDRS": {
-        "name": "EEDRSqvmUser234",
-        "email": "EEDRSqvmUser234@adani.com",
-        "phone": "9897589663",
-        "number": 234,
-        "role": "Execution Engineer",
-        "userType": "AGEL",
-        "profileKey": "drs-solar-21102026-OB6",
-        "baseUrl": "https://pulse-uat.cfapps.ap11.hana.ondemand.com",
+        "profileKey": "drs-solar-25112026-IFM",
+        "baseUrl": "https://pulse-dev.cfapps.ap11.hana.ondemand.com",
         "projectType": "SOLAR",
         "workLocations": [
-          "AUTO-WL-21102026-OB6"
+          "AUTO-WL-25112026-IFM"
         ],
+        "createdIn": "drs user management (smoke, post-2026-10-27 CR)",
+        "roleGranted": true,
+        "number": 292,
+        "name": "EEDRSzxgUser292",
+        "email": "EEDRSzxgUser292@adani.com",
+        "role": "Execution Engineer",
+        "userType": "AGEL",
         "vendor": null
       },
       "QIDRS": {
-        "name": "QIDRSowbUser234",
-        "email": "QIDRSowbUser234@adani.com",
-        "phone": "7793468419",
-        "number": 234,
+        "profileKey": "drs-solar-25112026-IFM",
+        "baseUrl": "https://pulse-dev.cfapps.ap11.hana.ondemand.com",
+        "projectType": "SOLAR",
+        "workLocations": [
+          "AUTO-WL-25112026-IFM"
+        ],
+        "createdIn": "drs user management (smoke, post-2026-10-27 CR)",
+        "roleGranted": true,
+        "number": 292,
+        "name": "QIDRSrczUser292",
+        "email": "QIDRSrczUser292@adani.com",
         "role": "Quality Inspector",
         "userType": "AGEL",
-        "profileKey": "drs-solar-21102026-OB6",
-        "baseUrl": "https://pulse-uat.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "AUTO-WL-21102026-OB6"
-        ],
-        "vendor": null
-      },
-      "CMDRS": {
-        "name": "CMDRSezjUser234",
-        "email": "CMDRSezjUser234@adani.com",
-        "phone": "8999551414",
-        "number": 234,
-        "role": "Contractor Manager",
-        "userType": "VENDOR",
-        "profileKey": "drs-solar-21102026-OB6",
-        "baseUrl": "https://pulse-uat.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "AUTO-WL-21102026-OB6"
-        ],
-        "vendor": "AUTOMATION SERVICE CONTRACTOR"
-      },
-      "ELDRS": {
-        "name": "ELDRSyffUser234",
-        "email": "ELDRSyffUser234@adani.com",
-        "phone": "7845394783",
-        "number": 234,
-        "role": "Execution Lead",
-        "userType": "AGEL",
-        "profileKey": "drs-solar-21102026-OB6",
-        "baseUrl": "https://pulse-uat.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "AUTO-WL-21102026-OB6"
-        ],
-        "vendor": null
-      },
-      "QLDRS": {
-        "name": "QLDRSpguUser234",
-        "email": "QLDRSpguUser234@adani.com",
-        "phone": "9325436272",
-        "number": 234,
-        "role": "Quality Lead",
-        "userType": "AGEL",
-        "profileKey": "drs-solar-21102026-OB6",
-        "baseUrl": "https://pulse-uat.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "AUTO-WL-21102026-OB6"
-        ],
         "vendor": null
       },
       "PMDRS": {
-        "name": "PMDRStmmUser247",
-        "email": "PMDRStmmUser247@adani.com",
-        "phone": "6618127827",
-        "number": 247,
+        "profileKey": "drs-solar-25112026-IFM",
+        "baseUrl": "https://pulse-dev.cfapps.ap11.hana.ondemand.com",
+        "projectType": "SOLAR",
+        "workLocations": [
+          "AUTO-WL-25112026-IFM"
+        ],
+        "createdIn": "drs user management (smoke, post-2026-10-27 CR)",
+        "roleGranted": true,
+        "number": 292,
+        "name": "PMDRSapvUser292",
+        "email": "PMDRSapvUser292@adani.com",
         "role": "Project Manager",
         "userType": "AGEL",
-        "profileKey": "drs-solar-21102026-OB6",
-        "baseUrl": "https://pulse-uat.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "AUTO-WL-21102026-OB6"
-        ],
         "vendor": null
       },
-      "PADDRS": {
-        "name": "PADDRSeddUser234",
-        "email": "PADDRSeddUser234@adani.com",
-        "phone": "6681792473",
-        "number": 234,
-        "role": "Plot Admin",
+      "ELDRS": {
+        "profileKey": "drs-solar-25112026-IFM",
+        "baseUrl": "https://pulse-dev.cfapps.ap11.hana.ondemand.com",
+        "projectType": "SOLAR",
+        "workLocations": [
+          "AUTO-WL-25112026-IFM"
+        ],
+        "createdIn": "drs user management (smoke, post-2026-10-27 CR)",
+        "roleGranted": true,
+        "number": 292,
+        "name": "ELDRSezyUser292",
+        "email": "ELDRSezyUser292@adani.com",
+        "role": "Execution Lead",
         "userType": "AGEL",
-        "profileKey": "drs-solar-21102026-OB6",
-        "baseUrl": "https://pulse-uat.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "AUTO-WL-21102026-OB6"
-        ],
         "vendor": null
       },
-      "SADDRS": {
-        "name": "SADDRSnlaUser234",
-        "email": "SADDRSnlaUser234@adani.com",
-        "phone": "9016992751",
-        "number": 234,
-        "role": "Site Admin",
+      "QLDRS": {
+        "profileKey": "drs-solar-25112026-IFM",
+        "baseUrl": "https://pulse-dev.cfapps.ap11.hana.ondemand.com",
+        "projectType": "SOLAR",
+        "workLocations": [
+          "AUTO-WL-25112026-IFM"
+        ],
+        "createdIn": "drs user management (smoke, post-2026-10-27 CR)",
+        "roleGranted": true,
+        "number": 292,
+        "name": "QLDRSeuzUser292",
+        "email": "QLDRSeuzUser292@adani.com",
+        "role": "Quality Lead",
         "userType": "AGEL",
-        "profileKey": "drs-solar-21102026-OB6",
-        "baseUrl": "https://pulse-uat.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "AUTO-WL-21102026-OB6"
-        ],
         "vendor": null
-      },
-      "CADDRS": {
-        "name": "CADDRSjxzUser234",
-        "email": "CADDRSjxzUser234@adani.com",
-        "phone": "7656066590",
-        "number": 234,
-        "role": "Cluster Admin",
-        "userType": "AGEL",
-        "profileKey": "drs-solar-21102026-OB6",
-        "baseUrl": "https://pulse-uat.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "AUTO-WL-21102026-OB6"
-        ],
-        "vendor": null
-      },
-      "CICSM": {
-        "name": "CICSMszaUser233",
-        "email": "CICSMszaUser233@adani.com",
-        "phone": "8337828212",
-        "number": 233,
-        "role": "Contractor Incharge",
-        "userType": "VENDOR",
-        "profileKey": "drs-solar-21102026-OB6",
-        "baseUrl": "https://pulse-uat.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "AUTO-WL-21102026-OB6"
-        ],
-        "vendor": "AUTOMATION SERVICE CONTRACTOR"
-      },
-      "CMSM": {
-        "name": "CMSMmmhUser233",
-        "email": "CMSMmmhUser233@adani.com",
-        "phone": "8340297155",
-        "number": 233,
-        "role": "Contractor Manager",
-        "userType": "VENDOR",
-        "profileKey": "drs-solar-21102026-OB6",
-        "baseUrl": "https://pulse-uat.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "AUTO-WL-21102026-OB6"
-        ],
-        "vendor": "AUTOMATION SERVICE CONTRACTOR"
       },
       "CIEDRS": {
-        "name": "CIEDRSgswUser231",
-        "email": "CIEDRSgswUser231@adani.com",
-        "phone": "9106977861",
-        "number": 231,
+        "name": "CIEDRSghrUser292",
+        "email": "CIEDRSghrUser292@adani.com",
+        "phone": "7087093915",
+        "number": 292,
         "role": "Contractor Incharge",
         "userType": "VENDOR",
-        "profileKey": "drs-solar-21102026-OB6",
-        "baseUrl": "https://pulse-uat.cfapps.ap11.hana.ondemand.com",
+        "profileKey": "drs-solar-25112026-IFM",
+        "baseUrl": "https://pulse-dev.cfapps.ap11.hana.ondemand.com",
         "projectType": "SOLAR",
         "workLocations": [
-          "AUTO-WL-21102026-OB6"
+          "AUTO-WL-25112026-IFM"
         ],
-        "vendor": "AUTOMATION ELECTRICAL CONTRACTOR"
+        "vendor": "AUTOMATION ELECTRICAL CONTRACTOR",
+        "createdIn": "drs user management (smoke, post-2026-10-27 CR)",
+        "roleGranted": false
       },
-      "CIDRSV02": {
-        "name": "CIDRSV02rueUser245",
-        "email": "CIDRSV02rueUser245@adani.com",
-        "phone": "9169861513",
-        "number": 245,
-        "role": "Contractor Incharge",
-        "userType": "VENDOR",
-        "profileKey": "drs-solar-21102026-OB6-v02",
-        "baseUrl": "https://pulse-uat.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "AUTO-WL-21102026-OB6"
-        ],
-        "vendor": "AUTOMATION SERVICE CONTRACTOR"
-      },
-      "CIDRSV03": {
-        "name": "CIDRSV03rrqUser243",
-        "email": "CIDRSV03rrqUser243@adani.com",
-        "phone": "7444403316",
-        "number": 243,
-        "role": "Contractor Incharge",
-        "userType": "VENDOR",
-        "profileKey": "drs-solar-21102026-OB6-v03",
-        "baseUrl": "https://pulse-uat.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "AUTO-WL-21102026-OB6"
-        ],
-        "vendor": "AUTOMATION SERVICE CONTRACTOR"
-      },
-      "CMDRSV02": {
-        "name": "CMDRSV02dhwUser245",
-        "email": "CMDRSV02dhwUser245@adani.com",
-        "phone": "7899377022",
-        "number": 245,
+      "CMDRS": {
+        "name": "CMDRSqizUser293",
+        "email": "CMDRSqizUser293@adani.com",
+        "phone": "8693895250",
+        "number": 293,
         "role": "Contractor Manager",
         "userType": "VENDOR",
-        "profileKey": "drs-solar-21102026-OB6-v02",
-        "baseUrl": "https://pulse-uat.cfapps.ap11.hana.ondemand.com",
+        "profileKey": "drs-solar-25112026-IFM",
+        "baseUrl": "https://pulse-dev.cfapps.ap11.hana.ondemand.com",
         "projectType": "SOLAR",
         "workLocations": [
-          "AUTO-WL-21102026-OB6"
+          "AUTO-WL-25112026-IFM"
         ],
-        "vendor": "AUTOMATION SERVICE CONTRACTOR"
+        "vendor": "AUTOMATION SERVICE CONTRACTOR",
+        "createdIn": "drs user management (smoke, post-2026-10-27 CR)",
+        "roleGranted": false
       },
-      "CMDRSV04": {
-        "name": "CMDRSV04uhkUser244",
-        "email": "CMDRSV04uhkUser244@adani.com",
-        "phone": "7704527785",
-        "number": 244,
-        "role": "Contractor Manager",
-        "userType": "VENDOR",
-        "profileKey": "drs-solar-21102026-OB6-v04",
-        "baseUrl": "https://pulse-uat.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "AUTO-WL-21102026-OB6"
-        ],
-        "vendor": "AUTOMATION SERVICE CONTRACTOR"
-      },
-      "CMDRSV03": {
-        "name": "CMDRSV03caxUser243",
-        "email": "CMDRSV03caxUser243@adani.com",
-        "phone": "7219424802",
-        "number": 243,
-        "role": "Contractor Manager",
-        "userType": "VENDOR",
-        "profileKey": "drs-solar-21102026-OB6-v03",
-        "baseUrl": "https://pulse-uat.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "AUTO-WL-21102026-OB6"
-        ],
-        "vendor": "AUTOMATION SERVICE CONTRACTOR"
-      },
-      "EEDRSV02": {
-        "name": "EEDRSV02kgwUser245",
-        "email": "EEDRSV02kgwUser245@adani.com",
-        "phone": "7162696480",
-        "number": 245,
-        "role": "Execution Engineer",
-        "userType": "AGEL",
-        "profileKey": "drs-solar-21102026-OB6-v02",
-        "baseUrl": "https://pulse-uat.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "AUTO-WL-21102026-OB6"
-        ],
-        "vendor": null
-      },
-      "EEDRSV04": {
-        "name": "EEDRSV04omiUser244",
-        "email": "EEDRSV04omiUser244@adani.com",
-        "phone": "9137254414",
-        "number": 244,
-        "role": "Execution Engineer",
-        "userType": "AGEL",
-        "profileKey": "drs-solar-21102026-OB6-v04",
-        "baseUrl": "https://pulse-uat.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "AUTO-WL-21102026-OB6"
-        ],
-        "vendor": null
-      },
-      "EEDRSV03": {
-        "name": "EEDRSV03satUser243",
-        "email": "EEDRSV03satUser243@adani.com",
-        "phone": "7001274724",
-        "number": 243,
-        "role": "Execution Engineer",
-        "userType": "AGEL",
-        "profileKey": "drs-solar-21102026-OB6-v03",
-        "baseUrl": "https://pulse-uat.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "AUTO-WL-21102026-OB6"
-        ],
-        "vendor": null
-      },
-      "QIDRSV02": {
-        "name": "QIDRSV02yzsUser245",
-        "email": "QIDRSV02yzsUser245@adani.com",
-        "phone": "7746095185",
-        "number": 245,
-        "role": "Quality Inspector",
-        "userType": "AGEL",
-        "profileKey": "drs-solar-21102026-OB6-v02",
-        "baseUrl": "https://pulse-uat.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "AUTO-WL-21102026-OB6"
-        ],
-        "vendor": null
-      },
-      "QIDRSV04": {
-        "name": "QIDRSV04hyvUser244",
-        "email": "QIDRSV04hyvUser244@adani.com",
-        "phone": "8610823457",
-        "number": 244,
-        "role": "Quality Inspector",
-        "userType": "AGEL",
-        "profileKey": "drs-solar-21102026-OB6-v04",
-        "baseUrl": "https://pulse-uat.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "AUTO-WL-21102026-OB6"
-        ],
-        "vendor": null
-      },
-      "QIDRSV03": {
-        "name": "QIDRSV03pwsUser243",
-        "email": "QIDRSV03pwsUser243@adani.com",
-        "phone": "7027673036",
-        "number": 243,
-        "role": "Quality Inspector",
-        "userType": "AGEL",
-        "profileKey": "drs-solar-21102026-OB6-v03",
-        "baseUrl": "https://pulse-uat.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "AUTO-WL-21102026-OB6"
-        ],
-        "vendor": null
-      },
-      "ELDRSV02": {
-        "name": "ELDRSV02siwUser245",
-        "email": "ELDRSV02siwUser245@adani.com",
-        "phone": "9856125625",
-        "number": 245,
-        "role": "Execution Lead",
-        "userType": "AGEL",
-        "profileKey": "drs-solar-21102026-OB6-v02",
-        "baseUrl": "https://pulse-uat.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "AUTO-WL-21102026-OB6"
-        ],
-        "vendor": null
-      },
-      "ELDRSV04": {
-        "name": "ELDRSV04ayrUser244",
-        "email": "ELDRSV04ayrUser244@adani.com",
-        "phone": "8994476595",
-        "number": 244,
-        "role": "Execution Lead",
-        "userType": "AGEL",
-        "profileKey": "drs-solar-21102026-OB6-v04",
-        "baseUrl": "https://pulse-uat.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "AUTO-WL-21102026-OB6"
-        ],
-        "vendor": null
-      },
-      "ELDRSV03": {
-        "name": "ELDRSV03avlUser243",
-        "email": "ELDRSV03avlUser243@adani.com",
-        "phone": "7981639294",
-        "number": 243,
-        "role": "Execution Lead",
-        "userType": "AGEL",
-        "profileKey": "drs-solar-21102026-OB6-v03",
-        "baseUrl": "https://pulse-uat.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "AUTO-WL-21102026-OB6"
-        ],
-        "vendor": null
-      },
-      "QLDRSV02": {
-        "name": "QLDRSV02gvdUser245",
-        "email": "QLDRSV02gvdUser245@adani.com",
-        "phone": "7659120143",
-        "number": 245,
-        "role": "Quality Lead",
-        "userType": "AGEL",
-        "profileKey": "drs-solar-21102026-OB6-v02",
-        "baseUrl": "https://pulse-uat.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "AUTO-WL-21102026-OB6"
-        ],
-        "vendor": null
-      },
-      "QLDRSV04": {
-        "name": "QLDRSV04wqzUser244",
-        "email": "QLDRSV04wqzUser244@adani.com",
-        "phone": "7946483603",
-        "number": 244,
-        "role": "Quality Lead",
-        "userType": "AGEL",
-        "profileKey": "drs-solar-21102026-OB6-v04",
-        "baseUrl": "https://pulse-uat.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "AUTO-WL-21102026-OB6"
-        ],
-        "vendor": null
-      },
-      "QLDRSV03": {
-        "name": "QLDRSV03tyoUser243",
-        "email": "QLDRSV03tyoUser243@adani.com",
-        "phone": "6588265940",
-        "number": 243,
-        "role": "Quality Lead",
-        "userType": "AGEL",
-        "profileKey": "drs-solar-21102026-OB6-v03",
-        "baseUrl": "https://pulse-uat.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "AUTO-WL-21102026-OB6"
-        ],
-        "vendor": null
-      },
-      "PMDRSV02": {
-        "name": "PMDRSV02kkgUser241",
-        "email": "PMDRSV02kkgUser241@adani.com",
-        "phone": "7962890378",
-        "number": 241,
-        "role": "Project Manager",
-        "userType": "AGEL",
-        "profileKey": "drs-solar-21102026-OB6-v02",
-        "baseUrl": "https://pulse-uat.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "AUTO-WL-21102026-OB6"
-        ],
-        "vendor": null
-      },
-      "PMDRSV04": {
-        "name": "PMDRSV04kycUser240",
-        "email": "PMDRSV04kycUser240@adani.com",
-        "phone": "8773895638",
-        "number": 240,
-        "role": "Project Manager",
-        "userType": "AGEL",
-        "profileKey": "drs-solar-21102026-OB6-v04",
-        "baseUrl": "https://pulse-uat.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "AUTO-WL-21102026-OB6"
-        ],
-        "vendor": null
-      },
-      "PMDRSV03": {
-        "name": "PMDRSV03lpiUser242",
-        "email": "PMDRSV03lpiUser242@adani.com",
-        "phone": "8265470360",
-        "number": 242,
-        "role": "Project Manager",
-        "userType": "AGEL",
-        "profileKey": "drs-solar-21102026-OB6-v03",
-        "baseUrl": "https://pulse-uat.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "AUTO-WL-21102026-OB6"
-        ],
-        "vendor": null
-      },
-      "PADDRSV02": {
-        "name": "PADDRSV02mcoUser245",
-        "email": "PADDRSV02mcoUser245@adani.com",
-        "phone": "8691851816",
-        "number": 245,
+      "PADDRS": {
+        "name": "PADDRSstyUser293",
+        "email": "PADDRSstyUser293@adani.com",
+        "phone": "7325348021",
+        "number": 293,
         "role": "Plot Admin",
         "userType": "AGEL",
-        "profileKey": "drs-solar-21102026-OB6-v02",
-        "baseUrl": "https://pulse-uat.cfapps.ap11.hana.ondemand.com",
+        "profileKey": "drs-solar-25112026-IFM",
+        "baseUrl": "https://pulse-dev.cfapps.ap11.hana.ondemand.com",
         "projectType": "SOLAR",
         "workLocations": [
-          "AUTO-WL-21102026-OB6"
+          "AUTO-WL-25112026-IFM"
         ],
-        "vendor": null
+        "vendor": null,
+        "createdIn": "drs user management (smoke, post-2026-10-27 CR)",
+        "roleGranted": false
       },
-      "PADDRSV04": {
-        "name": "PADDRSV04yqlUser244",
-        "email": "PADDRSV04yqlUser244@adani.com",
-        "phone": "9389903280",
-        "number": 244,
-        "role": "Plot Admin",
-        "userType": "AGEL",
-        "profileKey": "drs-solar-21102026-OB6-v04",
-        "baseUrl": "https://pulse-uat.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "AUTO-WL-21102026-OB6"
-        ],
-        "vendor": null
-      },
-      "PADDRSV03": {
-        "name": "PADDRSV03cclUser243",
-        "email": "PADDRSV03cclUser243@adani.com",
-        "phone": "6526317218",
-        "number": 243,
-        "role": "Plot Admin",
-        "userType": "AGEL",
-        "profileKey": "drs-solar-21102026-OB6-v03",
-        "baseUrl": "https://pulse-uat.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "AUTO-WL-21102026-OB6"
-        ],
-        "vendor": null
-      },
-      "SADDRSV02": {
-        "name": "SADDRSV02jgfUser245",
-        "email": "SADDRSV02jgfUser245@adani.com",
-        "phone": "6869076371",
-        "number": 245,
+      "SADDRS": {
+        "name": "SADDRSktgUser293",
+        "email": "SADDRSktgUser293@adani.com",
+        "phone": "7315650615",
+        "number": 293,
         "role": "Site Admin",
         "userType": "AGEL",
-        "profileKey": "drs-solar-21102026-OB6-v02",
-        "baseUrl": "https://pulse-uat.cfapps.ap11.hana.ondemand.com",
+        "profileKey": "drs-solar-25112026-IFM",
+        "baseUrl": "https://pulse-dev.cfapps.ap11.hana.ondemand.com",
         "projectType": "SOLAR",
         "workLocations": [
-          "AUTO-WL-21102026-OB6"
+          "AUTO-WL-25112026-IFM"
         ],
-        "vendor": null
+        "vendor": null,
+        "createdIn": "drs user management (smoke, post-2026-10-27 CR)",
+        "roleGranted": false
       },
-      "SADDRSV04": {
-        "name": "SADDRSV04breUser244",
-        "email": "SADDRSV04breUser244@adani.com",
-        "phone": "7565277735",
-        "number": 244,
-        "role": "Site Admin",
-        "userType": "AGEL",
-        "profileKey": "drs-solar-21102026-OB6-v04",
-        "baseUrl": "https://pulse-uat.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "AUTO-WL-21102026-OB6"
-        ],
-        "vendor": null
-      },
-      "SADDRSV03": {
-        "name": "SADDRSV03chrUser243",
-        "email": "SADDRSV03chrUser243@adani.com",
-        "phone": "7073526663",
-        "number": 243,
-        "role": "Site Admin",
-        "userType": "AGEL",
-        "profileKey": "drs-solar-21102026-OB6-v03",
-        "baseUrl": "https://pulse-uat.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "AUTO-WL-21102026-OB6"
-        ],
-        "vendor": null
-      },
-      "CADDRSV02": {
-        "name": "CADDRSV02nzoUser245",
-        "email": "CADDRSV02nzoUser245@adani.com",
-        "phone": "7694687549",
-        "number": 245,
+      "CADDRS": {
+        "name": "CADDRSavkUser293",
+        "email": "CADDRSavkUser293@adani.com",
+        "phone": "6005674676",
+        "number": 293,
         "role": "Cluster Admin",
         "userType": "AGEL",
-        "profileKey": "drs-solar-21102026-OB6-v02",
-        "baseUrl": "https://pulse-uat.cfapps.ap11.hana.ondemand.com",
+        "profileKey": "drs-solar-25112026-IFM",
+        "baseUrl": "https://pulse-dev.cfapps.ap11.hana.ondemand.com",
         "projectType": "SOLAR",
         "workLocations": [
-          "AUTO-WL-21102026-OB6"
+          "AUTO-WL-25112026-IFM"
         ],
-        "vendor": null
-      },
-      "CADDRSV04": {
-        "name": "CADDRSV04osyUser244",
-        "email": "CADDRSV04osyUser244@adani.com",
-        "phone": "6082886024",
-        "number": 244,
-        "role": "Cluster Admin",
-        "userType": "AGEL",
-        "profileKey": "drs-solar-21102026-OB6-v04",
-        "baseUrl": "https://pulse-uat.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "AUTO-WL-21102026-OB6"
-        ],
-        "vendor": null
-      },
-      "CADDRSV03": {
-        "name": "CADDRSV03wxsUser243",
-        "email": "CADDRSV03wxsUser243@adani.com",
-        "phone": "8539995926",
-        "number": 243,
-        "role": "Cluster Admin",
-        "userType": "AGEL",
-        "profileKey": "drs-solar-21102026-OB6-v03",
-        "baseUrl": "https://pulse-uat.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "AUTO-WL-21102026-OB6"
-        ],
-        "vendor": null
-      },
-      "CIDRSV04": {
-        "name": "CIDRSV04eimUser244",
-        "email": "CIDRSV04eimUser244@adani.com",
-        "phone": "9241436822",
-        "number": 244,
-        "role": "Contractor Incharge",
-        "userType": "VENDOR",
-        "profileKey": "drs-solar-21102026-OB6-v04",
-        "baseUrl": "https://pulse-uat.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "AUTO-WL-21102026-OB6"
-        ],
-        "vendor": "AUTOMATION SERVICE CONTRACTOR"
-      },
-      "CIDRSV05": {
-        "name": "CIDRSV05alvUser246",
-        "email": "CIDRSV05alvUser246@adani.com",
-        "phone": "8087153990",
-        "number": 246,
-        "role": "Contractor Incharge",
-        "userType": "VENDOR",
-        "profileKey": "drs-solar-21102026-OB6-v05",
-        "baseUrl": "https://pulse-uat.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "AUTO-WL-21102026-OB6"
-        ],
-        "vendor": "AUTOMATION SERVICE CONTRACTOR"
-      },
-      "CMDRSV05": {
-        "name": "CMDRSV05qaoUser246",
-        "email": "CMDRSV05qaoUser246@adani.com",
-        "phone": "9750938426",
-        "number": 246,
-        "role": "Contractor Manager",
-        "userType": "VENDOR",
-        "profileKey": "drs-solar-21102026-OB6-v05",
-        "baseUrl": "https://pulse-uat.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "AUTO-WL-21102026-OB6"
-        ],
-        "vendor": "AUTOMATION SERVICE CONTRACTOR"
-      },
-      "EEDRSV05": {
-        "name": "EEDRSV05otoUser246",
-        "email": "EEDRSV05otoUser246@adani.com",
-        "phone": "6795103975",
-        "number": 246,
-        "role": "Execution Engineer",
-        "userType": "AGEL",
-        "profileKey": "drs-solar-21102026-OB6-v05",
-        "baseUrl": "https://pulse-uat.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "AUTO-WL-21102026-OB6"
-        ],
-        "vendor": null
-      },
-      "QIDRSV05": {
-        "name": "QIDRSV05jozUser246",
-        "email": "QIDRSV05jozUser246@adani.com",
-        "phone": "9186608701",
-        "number": 246,
-        "role": "Quality Inspector",
-        "userType": "AGEL",
-        "profileKey": "drs-solar-21102026-OB6-v05",
-        "baseUrl": "https://pulse-uat.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "AUTO-WL-21102026-OB6"
-        ],
-        "vendor": null
-      },
-      "ELDRSV05": {
-        "name": "ELDRSV05dywUser246",
-        "email": "ELDRSV05dywUser246@adani.com",
-        "phone": "9600682198",
-        "number": 246,
-        "role": "Execution Lead",
-        "userType": "AGEL",
-        "profileKey": "drs-solar-21102026-OB6-v05",
-        "baseUrl": "https://pulse-uat.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "AUTO-WL-21102026-OB6"
-        ],
-        "vendor": null
-      },
-      "QLDRSV05": {
-        "name": "QLDRSV05ofrUser246",
-        "email": "QLDRSV05ofrUser246@adani.com",
-        "phone": "8898476263",
-        "number": 246,
-        "role": "Quality Lead",
-        "userType": "AGEL",
-        "profileKey": "drs-solar-21102026-OB6-v05",
-        "baseUrl": "https://pulse-uat.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "AUTO-WL-21102026-OB6"
-        ],
-        "vendor": null
-      },
-      "PADDRSV05": {
-        "name": "PADDRSV05iorUser246",
-        "email": "PADDRSV05iorUser246@adani.com",
-        "phone": "8226338912",
-        "number": 246,
-        "role": "Plot Admin",
-        "userType": "AGEL",
-        "profileKey": "drs-solar-21102026-OB6-v05",
-        "baseUrl": "https://pulse-uat.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "AUTO-WL-21102026-OB6"
-        ],
-        "vendor": null
-      },
-      "SADDRSV05": {
-        "name": "SADDRSV05ajfUser246",
-        "email": "SADDRSV05ajfUser246@adani.com",
-        "phone": "7043070843",
-        "number": 246,
-        "role": "Site Admin",
-        "userType": "AGEL",
-        "profileKey": "drs-solar-21102026-OB6-v05",
-        "baseUrl": "https://pulse-uat.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "AUTO-WL-21102026-OB6"
-        ],
-        "vendor": null
-      },
-      "CADDRSV05": {
-        "name": "CADDRSV05kgzUser246",
-        "email": "CADDRSV05kgzUser246@adani.com",
-        "phone": "8752439250",
-        "number": 246,
-        "role": "Cluster Admin",
-        "userType": "AGEL",
-        "profileKey": "drs-solar-21102026-OB6-v05",
-        "baseUrl": "https://pulse-uat.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "AUTO-WL-21102026-OB6"
-        ],
-        "vendor": null
-      },
-      "CIDRSV06": {
-        "name": "CIDRSV06jfiUser247",
-        "email": "CIDRSV06jfiUser247@adani.com",
-        "phone": "6412787791",
-        "number": 247,
-        "role": "Contractor Incharge",
-        "userType": "VENDOR",
-        "profileKey": "drs-solar-21102026-OB6-v06",
-        "baseUrl": "https://pulse-uat.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "AUTO-WL-21102026-OB6"
-        ],
-        "vendor": "AUTOMATION SERVICE CONTRACTOR"
-      },
-      "CMDRSV06": {
-        "name": "CMDRSV06mutUser247",
-        "email": "CMDRSV06mutUser247@adani.com",
-        "phone": "6102948779",
-        "number": 247,
-        "role": "Contractor Manager",
-        "userType": "VENDOR",
-        "profileKey": "drs-solar-21102026-OB6-v06",
-        "baseUrl": "https://pulse-uat.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "AUTO-WL-21102026-OB6"
-        ],
-        "vendor": "AUTOMATION SERVICE CONTRACTOR"
-      },
-      "EEDRSV06": {
-        "name": "EEDRSV06wwjUser247",
-        "email": "EEDRSV06wwjUser247@adani.com",
-        "phone": "7342534418",
-        "number": 247,
-        "role": "Execution Engineer",
-        "userType": "AGEL",
-        "profileKey": "drs-solar-21102026-OB6-v06",
-        "baseUrl": "https://pulse-uat.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "AUTO-WL-21102026-OB6"
-        ],
-        "vendor": null
-      },
-      "QIDRSV06": {
-        "name": "QIDRSV06useUser247",
-        "email": "QIDRSV06useUser247@adani.com",
-        "phone": "9618857731",
-        "number": 247,
-        "role": "Quality Inspector",
-        "userType": "AGEL",
-        "profileKey": "drs-solar-21102026-OB6-v06",
-        "baseUrl": "https://pulse-uat.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "AUTO-WL-21102026-OB6"
-        ],
-        "vendor": null
-      },
-      "ELDRSV06": {
-        "name": "ELDRSV06xioUser247",
-        "email": "ELDRSV06xioUser247@adani.com",
-        "phone": "9703267251",
-        "number": 247,
-        "role": "Execution Lead",
-        "userType": "AGEL",
-        "profileKey": "drs-solar-21102026-OB6-v06",
-        "baseUrl": "https://pulse-uat.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "AUTO-WL-21102026-OB6"
-        ],
-        "vendor": null
-      },
-      "QLDRSV06": {
-        "name": "QLDRSV06zmpUser247",
-        "email": "QLDRSV06zmpUser247@adani.com",
-        "phone": "6951649968",
-        "number": 247,
-        "role": "Quality Lead",
-        "userType": "AGEL",
-        "profileKey": "drs-solar-21102026-OB6-v06",
-        "baseUrl": "https://pulse-uat.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "AUTO-WL-21102026-OB6"
-        ],
-        "vendor": null
-      },
-      "PADDRSV06": {
-        "name": "PADDRSV06kwhUser247",
-        "email": "PADDRSV06kwhUser247@adani.com",
-        "phone": "9249830104",
-        "number": 247,
-        "role": "Plot Admin",
-        "userType": "AGEL",
-        "profileKey": "drs-solar-21102026-OB6-v06",
-        "baseUrl": "https://pulse-uat.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "AUTO-WL-21102026-OB6"
-        ],
-        "vendor": null
-      },
-      "SADDRSV06": {
-        "name": "SADDRSV06szsUser247",
-        "email": "SADDRSV06szsUser247@adani.com",
-        "phone": "6139059289",
-        "number": 247,
-        "role": "Site Admin",
-        "userType": "AGEL",
-        "profileKey": "drs-solar-21102026-OB6-v06",
-        "baseUrl": "https://pulse-uat.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "AUTO-WL-21102026-OB6"
-        ],
-        "vendor": null
-      },
-      "CADDRSV06": {
-        "name": "CADDRSV06ynkUser247",
-        "email": "CADDRSV06ynkUser247@adani.com",
-        "phone": "7996104494",
-        "number": 247,
-        "role": "Cluster Admin",
-        "userType": "AGEL",
-        "profileKey": "drs-solar-21102026-OB6-v06",
-        "baseUrl": "https://pulse-uat.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "AUTO-WL-21102026-OB6"
-        ],
-        "vendor": null
+        "vendor": null,
+        "createdIn": "drs user management (smoke, post-2026-10-27 CR)",
+        "roleGranted": false
       }
     },
     "qa": {
-      "CISL": {
-        "name": "CISLtofUser197",
-        "email": "CISLtofUser197@adani.com",
-        "phone": "9915815744",
-        "number": 197,
-        "role": "Contractor Incharge",
-        "userType": "VENDOR",
-        "profileKey": "solar-e2e",
-        "baseUrl": "https://pulse-qa.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "S05b"
-        ],
-        "vendor": "M S CHOUHAN INFRAVENTURES"
-      },
-      "CMSL": {
-        "name": "CMSLydmUser197",
-        "email": "CMSLydmUser197@adani.com",
-        "phone": "8929602837",
-        "number": 197,
-        "role": "Contractor Manager",
-        "userType": "VENDOR",
-        "profileKey": "solar-e2e",
-        "baseUrl": "https://pulse-qa.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "S05b"
-        ],
-        "vendor": "M S CHOUHAN INFRAVENTURES"
-      },
-      "EESL": {
-        "name": "EESLkhuUser197",
-        "email": "EESLkhuUser197@adani.com",
-        "phone": "6004353411",
-        "number": 197,
+      "EECR": {
+        "name": "EECRsyaUser298",
+        "email": "EECRsyaUser298@adani.com",
+        "phone": "6355932477",
+        "number": 298,
         "role": "Execution Engineer",
         "userType": "AGEL",
-        "profileKey": "solar-e2e",
+        "vendor": null,
         "baseUrl": "https://pulse-qa.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "S05b"
-        ],
-        "vendor": null
+        "createdIn": "drs-dev user management",
+        "roleGranted": true,
+        "createdAt": "2026-12-01T05:59:31.214Z",
+        "places": [
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "S05b"
+          },
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "A-06c"
+          }
+        ]
       },
-      "QISL": {
-        "name": "QISLohbUser197",
-        "email": "QISLohbUser197@adani.com",
-        "phone": "6515047228",
-        "number": 197,
+      "QICR": {
+        "name": "QICRlavUser298",
+        "email": "QICRlavUser298@adani.com",
+        "phone": "9505223436",
+        "number": 298,
         "role": "Quality Inspector",
         "userType": "AGEL",
-        "profileKey": "solar-e2e",
+        "vendor": null,
         "baseUrl": "https://pulse-qa.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "S05b"
-        ],
-        "vendor": null
+        "createdIn": "drs-dev user management",
+        "roleGranted": true,
+        "createdAt": "2026-12-01T05:59:34.241Z",
+        "places": [
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "S05b"
+          },
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "A-06c"
+          }
+        ]
       },
-      "ELSL": {
-        "name": "ELSLmvsUser197",
-        "email": "ELSLmvsUser197@adani.com",
-        "phone": "9868493014",
-        "number": 197,
+      "ELCR": {
+        "name": "ELCRowuUser298",
+        "email": "ELCRowuUser298@adani.com",
+        "phone": "6537209315",
+        "number": 298,
         "role": "Execution Lead",
         "userType": "AGEL",
-        "profileKey": "solar-e2e",
+        "vendor": null,
         "baseUrl": "https://pulse-qa.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "S05b"
-        ],
-        "vendor": null
+        "createdIn": "drs-dev user management",
+        "roleGranted": true,
+        "createdAt": "2026-12-01T05:59:37.217Z",
+        "places": [
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "S05b"
+          },
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "A-06c"
+          }
+        ]
       },
-      "QLSL": {
-        "name": "QLSLhfjUser197",
-        "email": "QLSLhfjUser197@adani.com",
-        "phone": "7417433962",
-        "number": 197,
+      "QLCR": {
+        "name": "QLCRjajUser298",
+        "email": "QLCRjajUser298@adani.com",
+        "phone": "7775507408",
+        "number": 298,
         "role": "Quality Lead",
         "userType": "AGEL",
-        "profileKey": "solar-e2e",
+        "vendor": null,
         "baseUrl": "https://pulse-qa.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "S05b"
-        ],
-        "vendor": null
+        "createdIn": "drs-dev user management",
+        "roleGranted": true,
+        "createdAt": "2026-12-01T05:59:40.135Z",
+        "places": [
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "S05b"
+          },
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "A-06c"
+          }
+        ]
       },
-      "PMSL": {
-        "name": "PMSLlmtUser151",
-        "email": "PMSLlmtUser151@adani.com",
-        "phone": "7168767499",
-        "number": 151,
+      "PMCR": {
+        "name": "PMCRptoUser298",
+        "email": "PMCRptoUser298@adani.com",
+        "phone": "7752666290",
+        "number": 298,
         "role": "Project Manager",
         "userType": "AGEL",
-        "profileKey": "solar-e2e",
+        "vendor": null,
         "baseUrl": "https://pulse-qa.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "S05b"
-        ],
-        "vendor": null
+        "createdIn": "drs-dev user management",
+        "roleGranted": true,
+        "createdAt": "2026-12-01T05:59:43.019Z",
+        "places": [
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "S05b"
+          },
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "A-06c"
+          }
+        ]
       },
-      "PADSL": {
-        "name": "PADSLsneUser151",
-        "email": "PADSLsneUser151@adani.com",
-        "phone": "9943254472",
-        "number": 151,
+      "PADCR": {
+        "name": "PADCRvtqUser298",
+        "email": "PADCRvtqUser298@adani.com",
+        "phone": "9812181258",
+        "number": 298,
         "role": "Plot Admin",
         "userType": "AGEL",
-        "profileKey": "solar-e2e",
+        "vendor": null,
         "baseUrl": "https://pulse-qa.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "S05b"
-        ],
-        "vendor": null
+        "createdIn": "drs-dev user management",
+        "roleGranted": true,
+        "createdAt": "2026-12-01T05:59:46.521Z",
+        "places": [
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "S05b"
+          },
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "A-06c"
+          }
+        ]
       },
-      "SADSL": {
-        "name": "SADSLsifUser187",
-        "email": "SADSLsifUser187@adani.com",
-        "phone": "9441384394",
-        "number": 187,
+      "SADCR": {
+        "name": "SADCRfvxUser298",
+        "email": "SADCRfvxUser298@adani.com",
+        "phone": "7356611209",
+        "number": 298,
         "role": "Site Admin",
         "userType": "AGEL",
-        "profileKey": "solar-e2e",
+        "vendor": null,
         "baseUrl": "https://pulse-qa.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "S05b"
-        ],
-        "vendor": null
+        "createdIn": "drs-dev user management",
+        "roleGranted": true,
+        "createdAt": "2026-12-01T05:59:49.409Z",
+        "places": [
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda"
+          }
+        ]
       },
-      "CADSL": {
-        "name": "CADSLxlcUser187",
-        "email": "CADSLxlcUser187@adani.com",
-        "phone": "6497775043",
-        "number": 187,
+      "CADCR": {
+        "name": "CADCRadcUser298",
+        "email": "CADCRadcUser298@adani.com",
+        "phone": "7507206634",
+        "number": 298,
         "role": "Cluster Admin",
         "userType": "AGEL",
-        "profileKey": "solar-e2e",
+        "vendor": null,
         "baseUrl": "https://pulse-qa.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "S05b"
-        ],
-        "vendor": null
+        "createdIn": "drs-dev user management",
+        "roleGranted": true,
+        "createdAt": "2026-12-01T05:59:53.084Z",
+        "places": [
+          {
+            "cluster": "Gujarat"
+          }
+        ]
       },
-      "EESM": {
-        "name": "EESMcvwUser152",
-        "email": "EESMcvwUser152@adani.com",
-        "phone": "9944525733",
-        "number": 152,
-        "role": "Execution Engineer",
-        "userType": "AGEL",
-        "profileKey": "solar-e2e",
-        "baseUrl": "https://pulse-qa.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "S05b"
-        ],
-        "vendor": null
-      },
-      "QISM": {
-        "name": "QISMhlaUser152",
-        "email": "QISMhlaUser152@adani.com",
-        "phone": "6099374045",
-        "number": 152,
-        "role": "Quality Inspector",
-        "userType": "AGEL",
-        "profileKey": "solar-e2e",
-        "baseUrl": "https://pulse-qa.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "S05b"
-        ],
-        "vendor": null
-      },
-      "QLSM": {
-        "name": "QLSMadtUser153",
-        "email": "QLSMadtUser153@adani.com",
-        "phone": "8957667392",
-        "number": 153,
-        "role": "Quality Lead",
-        "userType": "AGEL",
-        "profileKey": "solar-e2e",
-        "baseUrl": "https://pulse-qa.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "S05b"
-        ],
-        "vendor": null
-      },
-      "PMSM": {
-        "name": "PMSMosdUser153",
-        "email": "PMSMosdUser153@adani.com",
-        "phone": "7097623263",
-        "number": 153,
-        "role": "Project Manager",
-        "userType": "AGEL",
-        "profileKey": "solar-e2e",
-        "baseUrl": "https://pulse-qa.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "S05b"
-        ],
-        "vendor": null
-      },
-      "PADSM": {
-        "name": "PADSMrtlUser153",
-        "email": "PADSMrtlUser153@adani.com",
-        "phone": "9430340807",
-        "number": 153,
-        "role": "Plot Admin",
-        "userType": "AGEL",
-        "profileKey": "solar-e2e",
-        "baseUrl": "https://pulse-qa.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "S05b"
-        ],
-        "vendor": null
-      },
-      "SADSM": {
-        "name": "SADSMmtrUser194",
-        "email": "SADSMmtrUser194@adani.com",
-        "phone": "9458147025",
-        "number": 194,
-        "role": "Site Admin",
-        "userType": "AGEL",
-        "profileKey": "solar-e2e",
-        "baseUrl": "https://pulse-qa.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "S05b"
-        ],
-        "vendor": null
-      },
-      "CADSM": {
-        "name": "CADSMymkUser194",
-        "email": "CADSMymkUser194@adani.com",
-        "phone": "7876310651",
-        "number": 194,
-        "role": "Cluster Admin",
-        "userType": "AGEL",
-        "profileKey": "solar-e2e",
-        "baseUrl": "https://pulse-qa.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "S05b"
-        ],
-        "vendor": null
-      },
-      "ADMSM": {
-        "name": "ADMSMycnUser194",
-        "email": "ADMSMycnUser194@adani.com",
-        "phone": "9130823381",
-        "number": 194,
+      "ADMCR": {
+        "name": "ADMCRqowUser298",
+        "email": "ADMCRqowUser298@adani.com",
+        "phone": "8271187206",
+        "number": 298,
         "role": "Admin",
         "userType": "AGEL",
-        "profileKey": "solar-e2e",
+        "vendor": null,
         "baseUrl": "https://pulse-qa.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "S05b"
-        ],
-        "vendor": null
+        "createdIn": "drs-dev user management",
+        "roleGranted": true,
+        "createdAt": "2026-12-01T05:59:56.292Z",
+        "places": []
       },
-      "CICSM": {
-        "name": "CICSMjzlUser153",
-        "email": "CICSMjzlUser153@adani.com",
-        "phone": "8694702766",
-        "number": 153,
+      "CICR": {
+        "name": "CICRyzeUser298",
+        "email": "CICRyzeUser298@adani.com",
+        "phone": "9024561883",
+        "number": 298,
         "role": "Contractor Incharge",
         "userType": "VENDOR",
-        "profileKey": "solar-e2e",
+        "vendor": "M S CHOUHAN INFRAVENTURES PVT LTD",
         "baseUrl": "https://pulse-qa.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "S05b"
-        ],
-        "vendor": "M S CHOUHAN INFRAVENTURES"
+        "createdIn": "drs-dev user management",
+        "roleGranted": true,
+        "createdAt": "2026-12-01T06:00:00.399Z",
+        "places": [
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "S05b"
+          },
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "A-06c"
+          }
+        ]
       },
-      "CMSM": {
-        "name": "CMSMrmqUser153",
-        "email": "CMSMrmqUser153@adani.com",
-        "phone": "6440864127",
-        "number": 153,
+      "CMCR": {
+        "name": "CMCRhxhUser298",
+        "email": "CMCRhxhUser298@adani.com",
+        "phone": "8136139311",
+        "number": 298,
         "role": "Contractor Manager",
         "userType": "VENDOR",
-        "profileKey": "solar-e2e",
+        "vendor": "M S CHOUHAN INFRAVENTURES PVT LTD",
         "baseUrl": "https://pulse-qa.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "S05b"
-        ],
-        "vendor": "M S CHOUHAN INFRAVENTURES"
+        "createdIn": "drs-dev user management",
+        "roleGranted": true,
+        "createdAt": "2026-12-01T06:00:04.575Z",
+        "places": [
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "S05b"
+          },
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "A-06c"
+          }
+        ]
+      },
+      "AGELuserEE": {
+        "name": "AGELuserEEerv281",
+        "email": "AGELuserEEerv281@adani.com",
+        "phone": "7318395940",
+        "number": 281,
+        "role": "Execution Engineer",
+        "kind": "AGEL",
+        "userType": "AGEL",
+        "vendor": null,
+        "baseUrl": "https://pulse-qa.cfapps.ap11.hana.ondemand.com",
+        "createdIn": "drs-dev user management",
+        "roleGranted": true,
+        "createdAt": "2026-11-26T08:35:53.983Z",
+        "places": [
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "A-06c"
+          }
+        ]
+      },
+      "AGELuserEL": {
+        "name": "AGELuserELblr281",
+        "email": "AGELuserELblr281@adani.com",
+        "phone": "6240413612",
+        "number": 281,
+        "role": "Execution Lead",
+        "kind": "AGEL",
+        "userType": "AGEL",
+        "vendor": null,
+        "baseUrl": "https://pulse-qa.cfapps.ap11.hana.ondemand.com",
+        "createdIn": "drs-dev user management",
+        "roleGranted": true,
+        "createdAt": "2026-11-26T08:35:56.781Z",
+        "places": [
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "A-06c"
+          }
+        ]
+      },
+      "AGELuserQI": {
+        "name": "AGELuserQIzjm281",
+        "email": "AGELuserQIzjm281@adani.com",
+        "phone": "6563970669",
+        "number": 281,
+        "role": "Quality Inspector",
+        "kind": "AGEL",
+        "userType": "AGEL",
+        "vendor": null,
+        "baseUrl": "https://pulse-qa.cfapps.ap11.hana.ondemand.com",
+        "createdIn": "drs-dev user management",
+        "roleGranted": true,
+        "createdAt": "2026-11-26T08:35:59.598Z",
+        "places": [
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "A-06c"
+          }
+        ]
+      },
+      "AGELuserQL": {
+        "name": "AGELuserQLjil281",
+        "email": "AGELuserQLjil281@adani.com",
+        "phone": "6558755545",
+        "number": 281,
+        "role": "Quality Lead",
+        "kind": "AGEL",
+        "userType": "AGEL",
+        "vendor": null,
+        "baseUrl": "https://pulse-qa.cfapps.ap11.hana.ondemand.com",
+        "createdIn": "drs-dev user management",
+        "roleGranted": true,
+        "createdAt": "2026-11-26T08:36:02.297Z",
+        "places": [
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "A-06c"
+          }
+        ]
+      },
+      "AGELuserPM": {
+        "name": "AGELuserPMlzs281",
+        "email": "AGELuserPMlzs281@adani.com",
+        "phone": "9176952392",
+        "number": 281,
+        "role": "Project Manager",
+        "kind": "AGEL",
+        "userType": "AGEL",
+        "vendor": null,
+        "baseUrl": "https://pulse-qa.cfapps.ap11.hana.ondemand.com",
+        "createdIn": "drs-dev user management",
+        "roleGranted": true,
+        "createdAt": "2026-11-26T08:36:05.040Z",
+        "places": [
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "A-06c"
+          }
+        ]
+      },
+      "AGELuserPAD": {
+        "name": "AGELuserPADzpp281",
+        "email": "AGELuserPADzpp281@adani.com",
+        "phone": "9813448554",
+        "number": 281,
+        "role": "Plot Admin",
+        "kind": "AGEL",
+        "userType": "AGEL",
+        "vendor": null,
+        "baseUrl": "https://pulse-qa.cfapps.ap11.hana.ondemand.com",
+        "createdIn": "drs-dev user management",
+        "roleGranted": true,
+        "createdAt": "2026-11-26T08:36:08.015Z",
+        "places": [
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "A-06c"
+          }
+        ]
+      },
+      "AGELuserSAD": {
+        "name": "AGELuserSADnak281",
+        "email": "AGELuserSADnak281@adani.com",
+        "phone": "8313456732",
+        "number": 281,
+        "role": "Site Admin",
+        "kind": "AGEL",
+        "userType": "AGEL",
+        "vendor": null,
+        "baseUrl": "https://pulse-qa.cfapps.ap11.hana.ondemand.com",
+        "createdIn": "drs-dev user management",
+        "roleGranted": true,
+        "createdAt": "2026-11-26T08:36:10.856Z",
+        "places": [
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda"
+          }
+        ]
+      },
+      "AGELuserSH": {
+        "name": "AGELuserSHcib281",
+        "email": "AGELuserSHcib281@adani.com",
+        "phone": "8670580066",
+        "number": 281,
+        "role": "Site Head",
+        "kind": "AGEL",
+        "userType": "AGEL",
+        "vendor": null,
+        "baseUrl": "https://pulse-qa.cfapps.ap11.hana.ondemand.com",
+        "createdIn": "drs-dev user management",
+        "roleGranted": true,
+        "createdAt": "2026-11-26T08:36:13.620Z",
+        "places": [
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda"
+          }
+        ]
+      },
+      "AGELuserCAD": {
+        "name": "AGELuserCADlhh281",
+        "email": "AGELuserCADlhh281@adani.com",
+        "phone": "6792317460",
+        "number": 281,
+        "role": "Cluster Admin",
+        "kind": "AGEL",
+        "userType": "AGEL",
+        "vendor": null,
+        "baseUrl": "https://pulse-qa.cfapps.ap11.hana.ondemand.com",
+        "createdIn": "drs-dev user management",
+        "roleGranted": true,
+        "createdAt": "2026-11-26T08:36:16.380Z",
+        "places": [
+          {
+            "cluster": "Gujarat"
+          }
+        ]
+      },
+      "AGELuserADM": {
+        "name": "AGELuserADMuqn281",
+        "email": "AGELuserADMuqn281@adani.com",
+        "phone": "8286407136",
+        "number": 281,
+        "role": "Admin",
+        "kind": "AGEL",
+        "userType": "AGEL",
+        "vendor": null,
+        "baseUrl": "https://pulse-qa.cfapps.ap11.hana.ondemand.com",
+        "createdIn": "drs-dev user management",
+        "roleGranted": true,
+        "createdAt": "2026-11-26T08:36:19.248Z",
+        "places": [
+          {}
+        ]
+      },
+      "AGELuserMU": {
+        "name": "AGELuserMUwpy281",
+        "email": "AGELuserMUwpy281@adani.com",
+        "phone": "6708598012",
+        "number": 281,
+        "role": "Management User",
+        "kind": "AGEL",
+        "userType": "AGEL",
+        "vendor": null,
+        "baseUrl": "https://pulse-qa.cfapps.ap11.hana.ondemand.com",
+        "createdIn": "drs-dev user management",
+        "roleGranted": true,
+        "createdAt": "2026-11-26T08:36:22.112Z",
+        "places": [
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "A-06c"
+          }
+        ]
+      },
+      "AGELuserSUPADM": {
+        "name": "AGELuserSUPADMhyz281",
+        "email": "AGELuserSUPADMhyz281@adani.com",
+        "phone": "9432408718",
+        "number": 281,
+        "role": "Super Admin",
+        "kind": "AGEL",
+        "userType": "AGEL",
+        "vendor": null,
+        "baseUrl": "https://pulse-qa.cfapps.ap11.hana.ondemand.com",
+        "createdIn": "drs-dev user management",
+        "roleGranted": true,
+        "createdAt": "2026-11-26T08:36:24.880Z",
+        "places": [
+          {}
+        ]
+      },
+      "SCuserCIC": {
+        "name": "SCuserCICkbw281",
+        "email": "SCuserCICkbw281@adani.com",
+        "phone": "9176919634",
+        "number": 281,
+        "role": "Contractor Incharge",
+        "kind": "SC",
+        "userType": "VENDOR",
+        "vendor": "M S CHOUHAN INFRAVENTURES PVT LTD",
+        "baseUrl": "https://pulse-qa.cfapps.ap11.hana.ondemand.com",
+        "createdIn": "drs-dev user management",
+        "roleGranted": true,
+        "createdAt": "2026-11-26T08:36:28.463Z",
+        "places": [
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "A-06c"
+          }
+        ]
+      },
+      "SCuserCM": {
+        "name": "SCuserCMcdx281",
+        "email": "SCuserCMcdx281@adani.com",
+        "phone": "7934377584",
+        "number": 281,
+        "role": "Contractor Manager",
+        "kind": "SC",
+        "userType": "VENDOR",
+        "vendor": "M S CHOUHAN INFRAVENTURES PVT LTD",
+        "baseUrl": "https://pulse-qa.cfapps.ap11.hana.ondemand.com",
+        "createdIn": "drs-dev user management",
+        "roleGranted": true,
+        "createdAt": "2026-11-26T08:36:32.262Z",
+        "places": [
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "A-06c"
+          }
+        ]
+      },
+      "TPIAuserEE": {
+        "name": "TPIAuserEEgcq281",
+        "email": "TPIAuserEEgcq281@adani.com",
+        "phone": "7535895795",
+        "number": 281,
+        "role": "Execution Engineer",
+        "kind": "TPIA",
+        "userType": "VENDOR",
+        "vendor": "AUTOMATION THIRD PARTY INSPECTION AGENCY",
+        "baseUrl": "https://pulse-qa.cfapps.ap11.hana.ondemand.com",
+        "createdIn": "drs-dev user management",
+        "roleGranted": true,
+        "createdAt": "2026-11-26T08:36:36.097Z",
+        "places": [
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "A-06c"
+          }
+        ]
+      },
+      "TPIAuserEL": {
+        "name": "TPIAuserELixj281",
+        "email": "TPIAuserELixj281@adani.com",
+        "phone": "6706791031",
+        "number": 281,
+        "role": "Execution Lead",
+        "kind": "TPIA",
+        "userType": "VENDOR",
+        "vendor": "AUTOMATION THIRD PARTY INSPECTION AGENCY",
+        "baseUrl": "https://pulse-qa.cfapps.ap11.hana.ondemand.com",
+        "createdIn": "drs-dev user management",
+        "roleGranted": true,
+        "createdAt": "2026-11-26T08:36:39.747Z",
+        "places": [
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "A-06c"
+          }
+        ]
+      },
+      "TPIAuserQI": {
+        "name": "TPIAuserQIuwf281",
+        "email": "TPIAuserQIuwf281@adani.com",
+        "phone": "7727923974",
+        "number": 281,
+        "role": "Quality Inspector",
+        "kind": "TPIA",
+        "userType": "VENDOR",
+        "vendor": "AUTOMATION THIRD PARTY INSPECTION AGENCY",
+        "baseUrl": "https://pulse-qa.cfapps.ap11.hana.ondemand.com",
+        "createdIn": "drs-dev user management",
+        "roleGranted": true,
+        "createdAt": "2026-11-26T08:36:43.315Z",
+        "places": [
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "A-06c"
+          }
+        ]
+      },
+      "TPIAuserQL": {
+        "name": "TPIAuserQLcif281",
+        "email": "TPIAuserQLcif281@adani.com",
+        "phone": "9088735237",
+        "number": 281,
+        "role": "Quality Lead",
+        "kind": "TPIA",
+        "userType": "VENDOR",
+        "vendor": "AUTOMATION THIRD PARTY INSPECTION AGENCY",
+        "baseUrl": "https://pulse-qa.cfapps.ap11.hana.ondemand.com",
+        "createdIn": "drs-dev user management",
+        "roleGranted": true,
+        "createdAt": "2026-11-26T08:36:46.774Z",
+        "places": [
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "A-06c"
+          }
+        ]
+      },
+      "TAuserQI": {
+        "name": "TAuserQIcnm281",
+        "email": "TAuserQIcnm281@adani.com",
+        "phone": "7300743902",
+        "number": 281,
+        "role": "Quality Inspector",
+        "kind": "TA",
+        "userType": "VENDOR",
+        "vendor": "AUTOMATION TESTING AGENCY",
+        "baseUrl": "https://pulse-qa.cfapps.ap11.hana.ondemand.com",
+        "createdIn": "drs-dev user management",
+        "roleGranted": true,
+        "createdAt": "2026-11-26T08:36:50.356Z",
+        "places": [
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "A-06c"
+          }
+        ]
       }
     },
-    "dev": {
-      "CISL": {
-        "name": "CISLrdbUser175",
-        "email": "CISLrdbUser175@adani.com",
-        "phone": "7981666819",
-        "number": 175,
+    "test": {
+      "CIDRS": {
+        "name": "CIDRSckmUser296",
+        "email": "CIDRSckmUser296@adani.com",
+        "phone": "8924098947",
+        "number": 296,
         "role": "Contractor Incharge",
         "userType": "VENDOR",
-        "profileKey": "solar-e2e",
-        "baseUrl": "https://pulse-dev.cfapps.ap11.hana.ondemand.com",
+        "profileKey": "drs-solar-30112026-DKS",
+        "baseUrl": "https://pulse-test.cfapps.ap11.hana.ondemand.com",
         "projectType": "SOLAR",
         "workLocations": [
-          "S05b"
+          "AUTO-WL-30112026-DKS"
         ],
-        "vendor": "M S CHOUHAN INFRAVENTURES"
+        "vendor": "AUTOMATION SERVICE CONTRACTOR",
+        "createdIn": "drs user management (smoke, post-2026-10-27 CR)",
+        "roleGranted": false
       },
-      "CMSL": {
-        "name": "CMSLtlpUser175",
-        "email": "CMSLtlpUser175@adani.com",
-        "phone": "9367952562",
-        "number": 175,
+      "EEDRS": {
+        "name": "EEDRSiabUser295",
+        "email": "EEDRSiabUser295@adani.com",
+        "phone": "8919613838",
+        "number": 295,
+        "role": "Execution Engineer",
+        "userType": "AGEL",
+        "profileKey": "drs-solar-30112026-DKS",
+        "baseUrl": "https://pulse-test.cfapps.ap11.hana.ondemand.com",
+        "projectType": "SOLAR",
+        "workLocations": [
+          "AUTO-WL-30112026-DKS"
+        ],
+        "vendor": null,
+        "createdIn": "drs user management (smoke, post-2026-10-27 CR)",
+        "roleGranted": false
+      },
+      "QIDRS": {
+        "name": "QIDRSnqlUser295",
+        "email": "QIDRSnqlUser295@adani.com",
+        "phone": "9994445550",
+        "number": 295,
+        "role": "Quality Inspector",
+        "userType": "AGEL",
+        "profileKey": "drs-solar-30112026-DKS",
+        "baseUrl": "https://pulse-test.cfapps.ap11.hana.ondemand.com",
+        "projectType": "SOLAR",
+        "workLocations": [
+          "AUTO-WL-30112026-DKS"
+        ],
+        "vendor": null,
+        "createdIn": "drs user management (smoke, post-2026-10-27 CR)",
+        "roleGranted": false
+      },
+      "PMDRS": {
+        "name": "PMDRSdrpUser295",
+        "email": "PMDRSdrpUser295@adani.com",
+        "phone": "6744363627",
+        "number": 295,
+        "role": "Project Manager",
+        "userType": "AGEL",
+        "profileKey": "drs-solar-30112026-DKS",
+        "baseUrl": "https://pulse-test.cfapps.ap11.hana.ondemand.com",
+        "projectType": "SOLAR",
+        "workLocations": [
+          "AUTO-WL-30112026-DKS"
+        ],
+        "vendor": null,
+        "createdIn": "drs user management (smoke, post-2026-10-27 CR)",
+        "roleGranted": false
+      },
+      "ELDRS": {
+        "name": "ELDRSlcfUser295",
+        "email": "ELDRSlcfUser295@adani.com",
+        "phone": "7819354362",
+        "number": 295,
+        "role": "Execution Lead",
+        "userType": "AGEL",
+        "profileKey": "drs-solar-30112026-DKS",
+        "baseUrl": "https://pulse-test.cfapps.ap11.hana.ondemand.com",
+        "projectType": "SOLAR",
+        "workLocations": [
+          "AUTO-WL-30112026-DKS"
+        ],
+        "vendor": null,
+        "createdIn": "drs user management (smoke, post-2026-10-27 CR)",
+        "roleGranted": false
+      },
+      "QLDRS": {
+        "name": "QLDRSzqxUser295",
+        "email": "QLDRSzqxUser295@adani.com",
+        "phone": "6391938811",
+        "number": 295,
+        "role": "Quality Lead",
+        "userType": "AGEL",
+        "profileKey": "drs-solar-30112026-DKS",
+        "baseUrl": "https://pulse-test.cfapps.ap11.hana.ondemand.com",
+        "projectType": "SOLAR",
+        "workLocations": [
+          "AUTO-WL-30112026-DKS"
+        ],
+        "vendor": null,
+        "createdIn": "drs user management (smoke, post-2026-10-27 CR)",
+        "roleGranted": false
+      },
+      "CIEDRS": {
+        "name": "CIEDRSpdjUser295",
+        "email": "CIEDRSpdjUser295@adani.com",
+        "phone": "9902072972",
+        "number": 295,
+        "role": "Contractor Incharge",
+        "userType": "VENDOR",
+        "profileKey": "drs-solar-30112026-DKS",
+        "baseUrl": "https://pulse-test.cfapps.ap11.hana.ondemand.com",
+        "projectType": "SOLAR",
+        "workLocations": [
+          "AUTO-WL-30112026-DKS"
+        ],
+        "vendor": "AUTOMATION ELECTRICAL CONTRACTOR",
+        "createdIn": "drs user management (smoke, post-2026-10-27 CR)",
+        "roleGranted": false
+      },
+      "CMDRS": {
+        "name": "CMDRSxriUser297",
+        "email": "CMDRSxriUser297@adani.com",
+        "phone": "9889882603",
+        "number": 297,
         "role": "Contractor Manager",
         "userType": "VENDOR",
-        "profileKey": "solar-e2e",
-        "baseUrl": "https://pulse-dev.cfapps.ap11.hana.ondemand.com",
+        "profileKey": "drs-solar-30112026-DKS",
+        "baseUrl": "https://pulse-test.cfapps.ap11.hana.ondemand.com",
         "projectType": "SOLAR",
         "workLocations": [
-          "S05b"
+          "AUTO-WL-30112026-DKS"
         ],
-        "vendor": "M S CHOUHAN INFRAVENTURES"
+        "vendor": "AUTOMATION SERVICE CONTRACTOR",
+        "createdIn": "drs user management (smoke, post-2026-10-27 CR)",
+        "roleGranted": false
       },
-      "EESL": {
-        "name": "EESLumgUser175",
-        "email": "EESLumgUser175@adani.com",
-        "phone": "9498502299",
-        "number": 175,
-        "role": "Execution Engineer",
-        "userType": "AGEL",
-        "profileKey": "solar-e2e",
-        "baseUrl": "https://pulse-dev.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "S05b"
-        ],
-        "vendor": null
-      },
-      "QISL": {
-        "name": "QISLftfUser175",
-        "email": "QISLftfUser175@adani.com",
-        "phone": "6985719825",
-        "number": 175,
-        "role": "Quality Inspector",
-        "userType": "AGEL",
-        "profileKey": "solar-e2e",
-        "baseUrl": "https://pulse-dev.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "S05b"
-        ],
-        "vendor": null
-      },
-      "ELSL": {
-        "name": "ELSLjcjUser175",
-        "email": "ELSLjcjUser175@adani.com",
-        "phone": "7016425679",
-        "number": 175,
-        "role": "Execution Lead",
-        "userType": "AGEL",
-        "profileKey": "solar-e2e",
-        "baseUrl": "https://pulse-dev.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "S05b"
-        ],
-        "vendor": null
-      },
-      "QLSL": {
-        "name": "QLSLcjhUser175",
-        "email": "QLSLcjhUser175@adani.com",
-        "phone": "6391375385",
-        "number": 175,
-        "role": "Quality Lead",
-        "userType": "AGEL",
-        "profileKey": "solar-e2e",
-        "baseUrl": "https://pulse-dev.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "S05b"
-        ],
-        "vendor": null
-      },
-      "PMSL": {
-        "name": "PMSLzojUser175",
-        "email": "PMSLzojUser175@adani.com",
-        "phone": "8234786963",
-        "number": 175,
-        "role": "Project Manager",
-        "userType": "AGEL",
-        "profileKey": "solar-e2e",
-        "baseUrl": "https://pulse-dev.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "S05b"
-        ],
-        "vendor": null
-      },
-      "PADSL": {
-        "name": "PADSLpqkUser175",
-        "email": "PADSLpqkUser175@adani.com",
-        "phone": "8472808486",
-        "number": 175,
+      "PADDRS": {
+        "name": "PADDRSmfcUser297",
+        "email": "PADDRSmfcUser297@adani.com",
+        "phone": "7302090067",
+        "number": 297,
         "role": "Plot Admin",
         "userType": "AGEL",
-        "profileKey": "solar-e2e",
-        "baseUrl": "https://pulse-dev.cfapps.ap11.hana.ondemand.com",
+        "profileKey": "drs-solar-30112026-DKS",
+        "baseUrl": "https://pulse-test.cfapps.ap11.hana.ondemand.com",
         "projectType": "SOLAR",
         "workLocations": [
-          "S05b"
+          "AUTO-WL-30112026-DKS"
         ],
-        "vendor": null
+        "vendor": null,
+        "createdIn": "drs user management (smoke, post-2026-10-27 CR)",
+        "roleGranted": false
       },
-      "SADSL": {
-        "name": "SADSLcjeUser175",
-        "email": "SADSLcjeUser175@adani.com",
-        "phone": "9351544504",
-        "number": 175,
+      "SADDRS": {
+        "name": "SADDRSuopUser297",
+        "email": "SADDRSuopUser297@adani.com",
+        "phone": "8603619906",
+        "number": 297,
         "role": "Site Admin",
         "userType": "AGEL",
-        "profileKey": "solar-e2e",
-        "baseUrl": "https://pulse-dev.cfapps.ap11.hana.ondemand.com",
+        "profileKey": "drs-solar-30112026-DKS",
+        "baseUrl": "https://pulse-test.cfapps.ap11.hana.ondemand.com",
         "projectType": "SOLAR",
         "workLocations": [
-          "S05b"
+          "AUTO-WL-30112026-DKS"
         ],
-        "vendor": null
+        "vendor": null,
+        "createdIn": "drs user management (smoke, post-2026-10-27 CR)",
+        "roleGranted": false
       },
-      "CADSL": {
-        "name": "CADSLionUser175",
-        "email": "CADSLionUser175@adani.com",
-        "phone": "6280038857",
-        "number": 175,
+      "CADDRS": {
+        "name": "CADDRScbtUser297",
+        "email": "CADDRScbtUser297@adani.com",
+        "phone": "7898702914",
+        "number": 297,
         "role": "Cluster Admin",
         "userType": "AGEL",
-        "profileKey": "solar-e2e",
-        "baseUrl": "https://pulse-dev.cfapps.ap11.hana.ondemand.com",
+        "profileKey": "drs-solar-30112026-DKS",
+        "baseUrl": "https://pulse-test.cfapps.ap11.hana.ondemand.com",
         "projectType": "SOLAR",
         "workLocations": [
-          "S05b"
+          "AUTO-WL-30112026-DKS"
         ],
-        "vendor": null
+        "vendor": null,
+        "createdIn": "drs user management (smoke, post-2026-10-27 CR)",
+        "roleGranted": false
       },
-      "EESM": {
-        "name": "EESMysaUser176",
-        "email": "EESMysaUser176@adani.com",
-        "phone": "6891071766",
-        "number": 176,
-        "role": "Execution Engineer",
+      "CADRPT": {
+        "name": "CADRPTjwjUser299",
+        "email": "CADRPTjwjUser299@adani.com",
+        "phone": "9781944046",
+        "number": 299,
+        "role": "Cluster Admin",
         "userType": "AGEL",
-        "profileKey": "solar-e2e",
-        "baseUrl": "https://pulse-dev.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "S05b"
-        ],
-        "vendor": null
+        "vendor": null,
+        "baseUrl": "https://pulse-test.cfapps.ap11.hana.ondemand.com",
+        "createdIn": "drs-dev user management (Reports ground)",
+        "roleGranted": true,
+        "createdAt": "2026-12-01T14:04:36.496Z",
+        "places": [
+          {
+            "cluster": "Gujarat"
+          }
+        ]
       },
-      "QISM": {
-        "name": "QISMalpUser176",
-        "email": "QISMalpUser176@adani.com",
-        "phone": "8691816057",
-        "number": 176,
-        "role": "Quality Inspector",
+      "SADRPT": {
+        "name": "SADRPThdtUser299",
+        "email": "SADRPThdtUser299@adani.com",
+        "phone": "7943286449",
+        "number": 299,
+        "role": "Site Admin",
         "userType": "AGEL",
-        "profileKey": "solar-e2e",
-        "baseUrl": "https://pulse-dev.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "S05b"
-        ],
-        "vendor": null
+        "vendor": null,
+        "baseUrl": "https://pulse-test.cfapps.ap11.hana.ondemand.com",
+        "createdIn": "drs-dev user management (Reports ground)",
+        "roleGranted": true,
+        "createdAt": "2026-12-01T14:04:39.824Z",
+        "places": [
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda"
+          }
+        ]
       },
-      "ELSM": {
-        "name": "ELSMqfxUser176",
-        "email": "ELSMqfxUser176@adani.com",
-        "phone": "9013365849",
-        "number": 176,
-        "role": "Execution Lead",
-        "userType": "AGEL",
-        "profileKey": "solar-e2e",
-        "baseUrl": "https://pulse-dev.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "S05b"
-        ],
-        "vendor": null
-      },
-      "QLSM": {
-        "name": "QLSMpgcUser176",
-        "email": "QLSMpgcUser176@adani.com",
-        "phone": "8301253453",
-        "number": 176,
-        "role": "Quality Lead",
-        "userType": "AGEL",
-        "profileKey": "solar-e2e",
-        "baseUrl": "https://pulse-dev.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "S05b"
-        ],
-        "vendor": null
-      },
-      "PMSM": {
-        "name": "PMSMukuUser176",
-        "email": "PMSMukuUser176@adani.com",
-        "phone": "9941877871",
-        "number": 176,
-        "role": "Project Manager",
-        "userType": "AGEL",
-        "profileKey": "solar-e2e",
-        "baseUrl": "https://pulse-dev.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "S05b"
-        ],
-        "vendor": null
-      },
-      "PADSM": {
-        "name": "PADSMbwwUser176",
-        "email": "PADSMbwwUser176@adani.com",
-        "phone": "6327906877",
-        "number": 176,
+      "PADRPT": {
+        "name": "PADRPTzvuUser299",
+        "email": "PADRPTzvuUser299@adani.com",
+        "phone": "6630699273",
+        "number": 299,
         "role": "Plot Admin",
         "userType": "AGEL",
-        "profileKey": "solar-e2e",
-        "baseUrl": "https://pulse-dev.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "S05b"
-        ],
-        "vendor": null
+        "vendor": null,
+        "baseUrl": "https://pulse-test.cfapps.ap11.hana.ondemand.com",
+        "createdIn": "drs-dev user management (Reports ground)",
+        "roleGranted": true,
+        "createdAt": "2026-12-01T14:04:43.233Z",
+        "places": [
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "S05b"
+          },
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "A-06c"
+          }
+        ]
       },
-      "SADSM": {
-        "name": "SADSMyogUser178",
-        "email": "SADSMyogUser178@adani.com",
-        "phone": "8883689265",
-        "number": 178,
-        "role": "Site Admin",
+      "PMRPT": {
+        "name": "PMRPTdxsUser299",
+        "email": "PMRPTdxsUser299@adani.com",
+        "phone": "8685578273",
+        "number": 299,
+        "role": "Project Manager",
         "userType": "AGEL",
-        "profileKey": "solar-e2e",
-        "baseUrl": "https://pulse-dev.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "S05b"
-        ],
-        "vendor": null
+        "vendor": null,
+        "baseUrl": "https://pulse-test.cfapps.ap11.hana.ondemand.com",
+        "createdIn": "drs-dev user management (Reports ground)",
+        "roleGranted": true,
+        "createdAt": "2026-12-01T14:04:46.442Z",
+        "places": [
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "S05b"
+          },
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "A-06c"
+          }
+        ]
       },
-      "CADSM": {
-        "name": "CADSMzilUser177",
-        "email": "CADSMzilUser177@adani.com",
-        "phone": "7607429071",
-        "number": 177,
-        "role": "Cluster Admin",
+      "ELRPT": {
+        "name": "ELRPTwodUser299",
+        "email": "ELRPTwodUser299@adani.com",
+        "phone": "9962330136",
+        "number": 299,
+        "role": "Execution Lead",
         "userType": "AGEL",
-        "profileKey": "solar-e2e",
-        "baseUrl": "https://pulse-dev.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "S05b"
-        ],
-        "vendor": null
+        "vendor": null,
+        "baseUrl": "https://pulse-test.cfapps.ap11.hana.ondemand.com",
+        "createdIn": "drs-dev user management (Reports ground)",
+        "roleGranted": true,
+        "createdAt": "2026-12-01T14:04:49.510Z",
+        "places": [
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "S05b"
+          },
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "A-06c"
+          }
+        ]
       },
-      "ADMSM": {
-        "name": "ADMSMcygUser177",
-        "email": "ADMSMcygUser177@adani.com",
-        "phone": "6778946783",
-        "number": 177,
+      "QLRPT": {
+        "name": "QLRPTncaUser299",
+        "email": "QLRPTncaUser299@adani.com",
+        "phone": "6587813787",
+        "number": 299,
+        "role": "Quality Lead",
+        "userType": "AGEL",
+        "vendor": null,
+        "baseUrl": "https://pulse-test.cfapps.ap11.hana.ondemand.com",
+        "createdIn": "drs-dev user management (Reports ground)",
+        "roleGranted": true,
+        "createdAt": "2026-12-01T14:04:52.691Z",
+        "places": [
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "S05b"
+          },
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "A-06c"
+          }
+        ]
+      },
+      "CMRPT": {
+        "name": "CMRPTxihUser299",
+        "email": "CMRPTxihUser299@adani.com",
+        "phone": "6712871800",
+        "number": 299,
+        "role": "Contractor Manager",
+        "userType": "VENDOR",
+        "vendor": "M S CHOUHAN INFRAVENTURES PVT LTD",
+        "baseUrl": "https://pulse-test.cfapps.ap11.hana.ondemand.com",
+        "createdIn": "drs-dev user management (Reports ground)",
+        "roleGranted": true,
+        "createdAt": "2026-12-01T14:04:56.599Z",
+        "places": [
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "S05b"
+          },
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "A-06c"
+          }
+        ]
+      },
+      "CIRPT": {
+        "name": "CIRPTwcxUser299",
+        "email": "CIRPTwcxUser299@adani.com",
+        "phone": "9388294190",
+        "number": 299,
+        "role": "Contractor Incharge",
+        "userType": "VENDOR",
+        "vendor": "M S CHOUHAN INFRAVENTURES PVT LTD",
+        "baseUrl": "https://pulse-test.cfapps.ap11.hana.ondemand.com",
+        "createdIn": "drs-dev user management (Reports ground)",
+        "roleGranted": true,
+        "createdAt": "2026-12-01T14:05:00.568Z",
+        "places": [
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "S05b"
+          },
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "A-06c"
+          }
+        ]
+      },
+      "EERPT": {
+        "name": "EERPTcxjUser299",
+        "email": "EERPTcxjUser299@adani.com",
+        "phone": "6280469385",
+        "number": 299,
+        "role": "Execution Engineer",
+        "userType": "AGEL",
+        "vendor": null,
+        "baseUrl": "https://pulse-test.cfapps.ap11.hana.ondemand.com",
+        "createdIn": "drs-dev user management (Reports ground)",
+        "roleGranted": true,
+        "createdAt": "2026-12-01T14:05:04.231Z",
+        "places": [
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "S05b"
+          },
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "A-06c"
+          }
+        ]
+      },
+      "QIRPT": {
+        "name": "QIRPTptbUser299",
+        "email": "QIRPTptbUser299@adani.com",
+        "phone": "7577263071",
+        "number": 299,
+        "role": "Quality Inspector",
+        "userType": "AGEL",
+        "vendor": null,
+        "baseUrl": "https://pulse-test.cfapps.ap11.hana.ondemand.com",
+        "createdIn": "drs-dev user management (Reports ground)",
+        "roleGranted": true,
+        "createdAt": "2026-12-01T14:05:07.338Z",
+        "places": [
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "S05b"
+          },
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "A-06c"
+          }
+        ]
+      },
+      "MURPT": {
+        "name": "MURPTzqhUser299",
+        "email": "MURPTzqhUser299@adani.com",
+        "phone": "9315470513",
+        "number": 299,
+        "role": "Management User",
+        "userType": "AGEL",
+        "vendor": null,
+        "baseUrl": "https://pulse-test.cfapps.ap11.hana.ondemand.com",
+        "createdIn": "drs-dev user management (Reports ground)",
+        "roleGranted": true,
+        "createdAt": "2026-12-01T14:05:10.328Z",
+        "places": [
+          {
+            "cluster": "Gujarat",
+            "site": "Khavda",
+            "workLocation": "S05b",
+            "workArea": "BL01"
+          }
+        ]
+      },
+      "AGELuserMULTI": {
+        "name": "AGELuserMULTIyxz308",
+        "email": "AGELuserMULTIyxz308@adani.com",
+        "phone": "9496637112",
+        "number": 308,
+        "kind": "AGEL",
+        "userType": "AGEL",
+        "vendor": null,
+        "roles": [
+          "Admin",
+          "Cluster Admin",
+          "Site Admin",
+          "Plot Admin",
+          "Project Manager",
+          "Execution Lead",
+          "Quality Lead",
+          "Execution Engineer",
+          "Quality Inspector"
+        ],
         "role": "Admin",
-        "userType": "AGEL",
-        "profileKey": "solar-e2e",
-        "baseUrl": "https://pulse-dev.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "S05b"
-        ],
-        "vendor": null
+        "baseUrl": "https://pulse-test.cfapps.ap11.hana.ondemand.com",
+        "createdIn": "drs-dev user management (multi-role, spec 74)",
+        "roleGranted": true,
+        "createdAt": "2026-12-14T08:05:32.358Z"
       },
-      "CICSM": {
-        "name": "CICSMnnfUser177",
-        "email": "CICSMnnfUser177@adani.com",
-        "phone": "8591454769",
-        "number": 177,
+      "SCuserMULTI": {
+        "name": "SCuserMULTIwip308",
+        "email": "SCuserMULTIwip308@adani.com",
+        "phone": "7322296643",
+        "number": 308,
+        "kind": "SC",
+        "userType": "VENDOR",
+        "vendor": "M S CHOUHAN INFRAVENTURES PVT LTD",
+        "roles": [
+          "Contractor Incharge",
+          "Contractor Manager"
+        ],
         "role": "Contractor Incharge",
-        "userType": "VENDOR",
-        "profileKey": "solar-e2e",
-        "baseUrl": "https://pulse-dev.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "S05b"
-        ],
-        "vendor": "M S CHOUHAN INFRAVENTURES"
+        "baseUrl": "https://pulse-test.cfapps.ap11.hana.ondemand.com",
+        "createdIn": "drs-dev user management (multi-role, spec 74)",
+        "roleGranted": true,
+        "createdAt": "2026-12-14T08:05:38.573Z"
       },
-      "CMSM": {
-        "name": "CMSMhqcUser177",
-        "email": "CMSMhqcUser177@adani.com",
-        "phone": "6593208006",
-        "number": 177,
-        "role": "Contractor Manager",
+      "TPIAuserMULTI": {
+        "name": "TPIAuserMULTInwl308",
+        "email": "TPIAuserMULTInwl308@adani.com",
+        "phone": "8526053542",
+        "number": 308,
+        "kind": "TPIA",
         "userType": "VENDOR",
-        "profileKey": "solar-e2e",
-        "baseUrl": "https://pulse-dev.cfapps.ap11.hana.ondemand.com",
-        "projectType": "SOLAR",
-        "workLocations": [
-          "S05b"
+        "vendor": "AUTOMATION THIRD PARTY INSPECTION AGENCY",
+        "roles": [
+          "Execution Engineer",
+          "Execution Lead",
+          "Quality Inspector",
+          "Quality Lead"
         ],
-        "vendor": "M S CHOUHAN INFRAVENTURES"
+        "role": "Execution Engineer",
+        "baseUrl": "https://pulse-test.cfapps.ap11.hana.ondemand.com",
+        "createdIn": "drs-dev user management (multi-role, spec 74)",
+        "roleGranted": true,
+        "createdAt": "2026-12-14T08:05:47.363Z"
       }
     }
   },
-  "shared": {
-    "EE": {
-      "name": "EEmtqUser196",
-      "email": "EEmtqUser196@adani.com",
-      "phone": "9628323950",
-      "number": 196,
-      "role": "Execution Engineer",
-      "userType": "AGEL"
-    },
-    "QI": {
-      "name": "QIgadUser196",
-      "email": "QIgadUser196@adani.com",
-      "phone": "7941730655",
-      "number": 196,
-      "role": "Quality Inspector",
-      "userType": "AGEL"
-    },
-    "EL": {
-      "name": "ELccgUser196",
-      "email": "ELccgUser196@adani.com",
-      "phone": "7006028344",
-      "number": 196,
-      "role": "Execution Lead",
-      "userType": "AGEL"
-    },
-    "QL": {
-      "name": "QLawcUser196",
-      "email": "QLawcUser196@adani.com",
-      "phone": "8423989678",
-      "number": 196,
-      "role": "Quality Lead",
-      "userType": "AGEL"
-    },
-    "PM": {
-      "name": "PMogbUser196",
-      "email": "PMogbUser196@adani.com",
-      "phone": "9249838238",
-      "number": 196,
-      "role": "Project Manager",
-      "userType": "AGEL"
-    },
-    "PAD": {
-      "name": "PADjktUser196",
-      "email": "PADjktUser196@adani.com",
-      "phone": "9998599267",
-      "number": 196,
-      "role": "Plot Admin",
-      "userType": "AGEL"
-    },
-    "SAD": {
-      "name": "SADepsUser196",
-      "email": "SADepsUser196@adani.com",
-      "phone": "9277123983",
-      "number": 196,
-      "role": "Site Admin",
-      "userType": "AGEL"
-    }
-  }
+  "shared": {}
 }

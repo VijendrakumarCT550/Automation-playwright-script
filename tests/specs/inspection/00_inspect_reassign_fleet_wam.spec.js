@@ -6,7 +6,7 @@ const { openAssignmentDialog } = require('../../utils/smoke-wam');
 
 // ===========================================================================
 // INSPECTION (READ-ONLY) — is every reassignment-fleet member still mapped
-// where 40_reassign_fleet_setup put them?
+// where 30_reassign_fleet_setup put them?
 // ===========================================================================
 // App owner, 2026-09-27: "make sure prerequisite WAM for all roles is
 // available, there may be some demapping." Several specs rewrite WAM on the
@@ -74,6 +74,6 @@ test('reassignment fleet: every recorded WAM mapping is still in place', async (
     bad.map((b) => `${b.key} @ ${b.cell} (${b.status}; row holds "${b.holds}")`).join('; ') +
     `. Re-apply with: $env:REASSIGN_FLEET_GROUP="all"; $env:REASSIGN_FLEET_REMAP="` +
     bad.map((b) => b.key).join(',') + `"; npx playwright test ` +
-    `tests/specs/40_reassign_fleet_setup.spec.js --project=chromium --workers=1`
+    `tests/specs/30_reassign_fleet_setup.spec.js --project=chromium --workers=1`
   ).toEqual([]);
 });

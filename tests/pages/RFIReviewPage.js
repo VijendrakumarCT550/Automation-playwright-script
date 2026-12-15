@@ -127,6 +127,9 @@ class RFIReviewPage extends BasePage {
     'Sub-Contractor Name', 'Service Order', 'Package', 'Sub-Package',
     'Activity', 'Sub-Activity', 'Quantity', 'Unit of Measurement',
     'Inspection Checkpoint', 'Inspection Checklist',
+    // New optional fields (app owner, 2026-12-09) - see RFICreatePage.remarkInput
+    // / RFIChecklistPage.pdmsLinkInput for where they're filled.
+    'Remark', 'PDMS Link',
   ];
 
   async _visibleLines() {
@@ -469,6 +472,66 @@ class RFIReviewPage extends BasePage {
     return this.raiseNcCheckbox(index).locator('xpath=..');
   }
 
+  // ---------------------------------------------------------------------
+  // "Select Inspection Status" (reviewer side of an Optional=ON checkpoint
+  // whose CI ticked "Inspection check not required"; see
+  // docs/rfi-checkpoint-types-and-review-scenarios.md §3.A). Confirmed live
+  // (2026-12-11, pulse-test): NOT a radio group — it renders as TWO
+  // independent Ark UI checkboxes (one labelled "OK", one "Not OK"), right
+  // below the CI's own (now disabled, read-only) "Inspection check not
+  // required" box. Only present when the CI ticked that box; a normal
+  // review (§3.B) has no "Select Inspection Status" text on the page at all.
+  async hasInspectionStatusControl() {
+    return this.page.getByText(/Select Inspection Status/i).first().isVisible({ timeout: 5000 }).catch(() => false);
+  }
+
+  // The region holding both OK/Not OK checkboxes — scoped so `status` can't
+  // accidentally match some other "OK"/"Not OK" control further down the page
+  // (the per-document "Select Status" radio-group, or a disabled checklist
+  // item's own Ok/Not-Ok radios, both elsewhere on the same page).
+  _inspectionStatusRegion() {
+    return this.page.getByText(/Select Inspection Status/i).first().locator('xpath=following-sibling::*[1]');
+  }
+
+  async setInspectionStatus(status) {
+    // Confirmed live labels are "OK (Approve)" / "Not OK (Reject)", not bare
+    // "OK"/"Not OK" — match the whole label, and check Not OK FIRST since it
+    // contains "OK" as a substring too. Unlike the CI-side "Inspection check
+    // not required" checkbox, this one's visible text lives in a SIBLING <p>
+    // outside the checkbox's own label/root — not a descendant — so
+    // `.filter({hasText})` on the root finds nothing. getByRole('checkbox')
+    // uses the computed ACCESSIBLE name instead (confirmed live via snapshot:
+    // both the <p> and the checkbox report the same name), so it works
+    // regardless of where the visible text actually sits in the DOM. The real
+    // <input> is still visually hidden (1px clip-rect) same as every other
+    // custom radio/checkbox in this app, so force:true — same pattern
+    // markChecklistItemNotOk() already uses for its own hidden "Not Ok" radio.
+    const label = /^not\s*ok/i.test(status) ? /^not\s*ok\s*\(reject\)$/i : /^ok\s*\(approve\)$/i;
+    const box = this._inspectionStatusRegion().getByRole('checkbox', { name: label }).first();
+    await box.waitFor({ state: 'attached', timeout: 10000 });
+    await box.click({ force: true, timeout: 5000 });
+    await this.page.waitForTimeout(300);
+  }
+
+  // Sets Inspection Status to Not OK and fills its mandatory Remark (§3.A:
+  // "Every Not Ok needs a Remark"), then submits — same Submit button +
+  // confirm-popup mechanics as a normal rejection. Unverified live for the
+  // exact Remark input scoping (only the OK path was driven end-to-end,
+  // 2026-12-11); uses the same generic placeholder every other reject path
+  // in this class already does, on the reasonable assumption the Remark
+  // field shares that same component everywhere on this page.
+  async rejectWithInspectionStatusNotOk(remarks) {
+    await this.setInspectionStatus('Not OK');
+    const remarkInput = this.page.getByPlaceholder('Type your comments here').first();
+    await remarkInput.waitFor({ state: 'visible', timeout: 10000 });
+    await remarkInput.fill(remarks);
+
+    await this.submitButton.click();
+    await this.confirmPopup.waitFor({ state: 'visible', timeout: 10000 });
+    await this.confirmSubmitButton.click();
+    await this._waitForPopupToClose(this.confirmPopup);
+  }
+
   // The checkbox ROOT (a <label>), not the hidden <input>. The input is
   // visually hidden with a 1px clip rect, so clicking it times out — the same
   // anatomy NCReviewPage documents for the acknowledgement checkbox, where
@@ -770,6 +833,98 @@ class RFIReviewPage extends BasePage {
   // guards the opposite direction (refusing to submit a rejection it thinks is
   // an approval); this is that guard's mirror, so a run that silently reverted
   // every item to Ok cannot report a successful reject-with-NC.
+  // --- Feature history (app owner, confirmed live 2026-12-01) -------------
+  //
+  // PAGE-1 FIELD HISTORY: a changed-since-creation field (e.g. Sub-Contractor
+  // Name after a page-1 rejection + resubmit) carries a small clock-icon
+  // button with a count badge. Clicking it expands INLINE, directly below
+  // the field (not a popover), showing a "V<n> · Rejected by <role>" tag,
+  // the timestamp, the old->new value, and a red "Whole RFI rejected by
+  // <role>" card with the rejection remark. Click again to collapse.
+  fieldHistoryIcons() {
+    return this.page.locator('button:has(svg[class*="clock" i]), button:has(svg[class*="history" i])');
+  }
+
+  async openFieldHistory(index = 0) {
+    const icon = this.fieldHistoryIcons().nth(index);
+    await icon.waitFor({ state: 'visible', timeout: 15000 });
+    await icon.click();
+    await this.page.waitForTimeout(500);
+    return (await this.page.locator('body').innerText()).trim();
+  }
+
+  async closeFieldHistory(index = 0) {
+    await this.fieldHistoryIcons().nth(index).click();
+    await this.page.waitForTimeout(300);
+  }
+
+  // The count badge on the icon itself (e.g. "5" when a field changed across
+  // 5 rejected versions) — confirmed live 2026-12-01 on
+  // RFI-A-06c-BL01-CIV-675 (11 versions, Work Section's icon read "5"). Reads
+  // the icon button's own text content, which is just the digit(s).
+  async getFieldHistoryCount(index = 0) {
+    const text = (await this.fieldHistoryIcons().nth(index).innerText().catch(() => '')).trim();
+    const n = parseInt(text, 10);
+    return Number.isNaN(n) ? null : n;
+  }
+
+  // Parses the expanded inline history block into one entry per past version,
+  // in DOM/display order (confirmed live: NEWEST FIRST). Each entry is
+  // { version, rejectedBy }. Deliberately a list, not a single match — a field
+  // changed across several rejected versions keeps ALL of them stacked, not
+  // just the most recent (confirmed live on RFI-A-06c-BL01-CIV-675: V8, V7,
+  // V5, V2, V1 all present under one icon).
+  // Line-based, not a single-regex-over-raw-text match: confirmed live
+  // (2026-12-01) the role name renders on its OWN line after "V<n> ·
+  // Rejected by" — e.g. "V2 · Rejected by" / "" / "Execution Engineer" — not
+  // "V2 · Rejected by Execution Engineer" on one line. Falls back to the
+  // next non-empty line when the tag line itself has nothing after "by".
+  parseFieldHistoryEntries(expandedText) {
+    const lines = expandedText.split('\n').map((l) => l.trim()).filter(Boolean);
+    const entries = [];
+    for (let i = 0; i < lines.length; i += 1) {
+      const m = lines[i].match(/^V(\d+)\s*[·.]\s*Rejected by\s*(.*)$/i);
+      if (m) {
+        const rejectedBy = (m[2] || lines[i + 1] || '').trim();
+        entries.push({ version: parseInt(m[1], 10), rejectedBy });
+      }
+    }
+    return entries;
+  }
+
+  // CHECKLIST NOT-OK HISTORY: a question that was marked "Not Ok" at any past
+  // version shows a "View all responses (n)" link under its current verdict
+  // cards, once the question is expanded (expandAllChecklist expands every
+  // question at once). A question never marked Not Ok has no such link.
+  // Scoped per-question via the question's own text, since several questions
+  // can be on one checklist.
+  checklistHistoryLink(questionText) {
+    const question = this.page.getByText(questionText, { exact: false }).first()
+      .locator('xpath=ancestor::*[self::div][4]');
+    return question.getByText(/view all responses|hide responses/i).first();
+  }
+
+  // "(n)" from the link's own text, e.g. "View all responses (5)" — confirmed
+  // live a question's history count can exceed 1 (RFI-A-06c-BL01-CIV-675,
+  // question 1 read "View all responses (5)").
+  async getChecklistHistoryCount(questionText) {
+    await this.goToChecklistPage();
+    await this.expandAllChecklist();
+    const text = (await this.checklistHistoryLink(questionText).innerText().catch(() => '')).trim();
+    const n = parseInt((text.match(/\((\d+)\)/) || [])[1], 10);
+    return Number.isNaN(n) ? null : n;
+  }
+
+  async openChecklistHistory(questionText) {
+    await this.goToChecklistPage();
+    await this.expandAllChecklist();
+    const link = this.checklistHistoryLink(questionText);
+    await link.waitFor({ state: 'visible', timeout: 15000 });
+    await link.click();
+    await this.page.waitForTimeout(500);
+    return (await this.page.locator('body').innerText()).trim();
+  }
+
   async submitChecklistRejection() {
     await this.submitButton.click();
 

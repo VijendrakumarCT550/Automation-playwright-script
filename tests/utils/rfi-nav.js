@@ -107,10 +107,8 @@ async function openFromPendingWithMe(page, rfiCode, context, opts = {}) {
         // scroll openRowByCode uses to reach the Actions column's eye icon).
         const diag = await list.grid.evaluate((grid, code) => {
           const rows = [...grid.querySelectorAll('.rdg-row[role="row"]')];
-          const row = rows.find((r) => {
-            const c = r.querySelector('[aria-colindex="1"]');
-            return c && c.textContent.includes(code);
-          });
+          const row = rows.find((r) => [...r.querySelectorAll('[role="gridcell"]')]
+            .some((c) => c.textContent.includes(code)));
           const box = (el) => { const b = el.getBoundingClientRect(); return [Math.round(b.x), Math.round(b.y), Math.round(b.width), Math.round(b.height)]; };
           return {
             rows: rows.length,

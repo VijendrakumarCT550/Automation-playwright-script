@@ -62,6 +62,27 @@ class RFIListPage extends BasePage {
     return this.grid.isVisible().catch(() => false);
   }
 
+  // MOBILE: the card list loads more cards as it is scrolled (pulse-qa,
+  // 2026-11-03: the EE's list said "Total RFIs: 29" with 5 cards mounted, and
+  // "Pending with me" puts the newest at the BOTTOM). Wheel-scrolls down until
+  // `card` exists or nothing more loads. A no-op when it is already there.
+  async scrollCardsUntil(card) {
+    let stale = 0;
+    for (let i = 0; i < 40 && !(await card.count()); i += 1) {
+      const before = await this.page.evaluate(() => document.querySelectorAll('body *').length);
+      await this.page.mouse.move(200, 400);
+      await this.page.mouse.wheel(0, 2000);
+      await this.page.evaluate(() => {
+        window.scrollTo(0, document.body.scrollHeight);
+        document.querySelectorAll('*').forEach((el) => { if (el.scrollHeight > el.clientHeight + 50) el.scrollTop = el.scrollHeight; });
+      });
+      await this.page.waitForTimeout(800);
+      const after = await this.page.evaluate(() => document.querySelectorAll('body *').length);
+      stale = after === before ? stale + 1 : 0;
+      if (stale >= 3) break;
+    }
+  }
+
   // A code rendered as a card title (mobile). Anchored with a regex so a
   // four-digit code cannot match a longer one.
   cardByCode(code) {
@@ -131,8 +152,14 @@ class RFIListPage extends BasePage {
       // Anchored, with tolerance for surrounding whitespace in the cell.
       ? { hasText: new RegExp('^\\s*' + escaped + '\\s*$') }
       : { hasText: code };
+    // NOT scoped to aria-colindex="1" (2026-11-24): a reserved/frozen
+    // placeholder column can sit at colindex 1 with NO visible content and no
+    // checkbox either - confirmed live on NC's equivalent "Pending with me"
+    // list (no bulk-select UI at all): its colindex=1 cell is EMPTY
+    // (`rdg-cell-frozen`, no text), while the ID renders at a higher index.
+    // Matching ANY gridcell is immune to wherever the ID column actually sits.
     return this.grid.locator('.rdg-row[role="row"]').filter({
-      has: this.page.locator('[role="gridcell"][aria-colindex="1"]', cellMatch),
+      has: this.page.locator('[role="gridcell"]', cellMatch),
     });
   }
 
@@ -179,11 +206,15 @@ class RFIListPage extends BasePage {
       await this.page.waitForTimeout(300);
       if (atEnd) break;
     }
-    const cells = this.grid.locator('[role="gridcell"][aria-colindex="1"]');
+    // Every gridcell, not just aria-colindex="1" (2026-11-24: that column can
+    // be a reserved/frozen placeholder with no content - see getRowByCode's
+    // comment), filtered to the ones that look like a code. Matches the
+    // mobile branch above, which already does this content-based scan.
+    const cells = this.grid.locator('[role="gridcell"]');
     const texts = await cells.allInnerTexts();
-    return texts
+    return [...new Set(texts
       .map((t) => t.trim())
-      .filter((t) => /^(RFI|NC)-/.test(t));
+      .filter((t) => /^(RFI|NC)-/.test(t)))];
   }
 
   // Rows survive horizontal scroll unchanged — only their cells virtualize
@@ -233,12 +264,17 @@ class RFIListPage extends BasePage {
   // the column by dragging its header edge — so this does too, whenever the
   // first ID cell is visibly cut off.
   async widenIdColumnIfTruncated() {
-    const truncated = () => this.grid.evaluate((g) => {
-      const c = g.querySelector('.rdg-row [role="gridcell"][aria-colindex="1"]');
+    // Resolved by header TEXT, not a fixed index (2026-11-24) - see
+    // getRowByCode's comment: a reserved/frozen placeholder column can occupy
+    // aria-colindex 1 ahead of the real "RFI ID" column.
+    const header = this.grid.locator('[role="columnheader"]').filter({ hasText: /^RFI ID$/i }).first();
+    const colIndex = await header.getAttribute('aria-colindex').catch(() => null);
+    if (!colIndex) return;
+    const truncated = () => this.grid.evaluate((g, idx) => {
+      const c = g.querySelector(`.rdg-row [role="gridcell"][aria-colindex="${idx}"]`);
       return !!c && c.scrollWidth > c.clientWidth + 1;
-    }).catch(() => false);
+    }, colIndex).catch(() => false);
     if (!(await truncated())) return;
-    const header = this.grid.locator('[role="columnheader"][aria-colindex="1"]').first();
     const hb = await header.boundingBox().catch(() => null);
     if (!hb) return;
     const x = hb.x + hb.width - 2;
@@ -308,6 +344,7 @@ class RFIListPage extends BasePage {
     // button, far from the cause.
     if ((await this.layoutFor(code)) === 'cards') {
       const card = this.cardByCode(code);
+      await this.scrollCardsUntil(card);
       await card.waitFor({ state: 'visible', timeout: 15000 });
       await card.click();
 

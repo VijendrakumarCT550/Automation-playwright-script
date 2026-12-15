@@ -1,0 +1,92 @@
+{
+  "_readme": [
+    "MULTI-ROLE USERS - read by tests/specs/62_drs_pulse_multi_role_user.spec.js (app owner, 2026-11-04).",
+    "One person may hold several Pulse roles: Admin, CAD, SAD, PAD, PM, EL, QL, EE, QI (AGEL); CI + CM (SC); EE / EL / QI / QL (TPIA).",
+    "Created FRESH on every run (DRS User Management, positive path), named <prefix> + 3 letters + batch, e.g. AGELuserMULTIabc254,",
+    "and recorded in last-created-users.json under <prefix> (overwritten each run). Each role is then granted at its place in",
+    "User Assignments (role -> place -> Add -> Save); once a user holds 2+ roles, Pulse shows a role dropdown beside the profile icon.",
+    "places: Admin = {} (full access); Cluster Admin = Cluster; Site Admin = Cluster > Site; the rest = Cluster > Site > Work location.",
+    "vendor: the vendor a VENDOR kind's user is created under (SC users must belong to the vendor holding the SO at the place).",
+    "seed: the RFI / NC records raised with these users each run (app owner, 2026-11-04). RFI on rfiWorkArea (BL07; consumes a",
+    "  Work Section each), NC on ncWorkArea (BL02, NC-only ground: an open NC blocks RFI creation on its area). pairs: who plays EE / QI",
+    "  ('split across records': half AGEL EE + TPIA QI, half the reverse); CI is always the SC user; an NC is raised by its pair's QI.",
+    "  stages: the steps each record goes through, by actor (create, approve, reject, resubmit / respond), and the tile it ends on:",
+    "  1 approved; 2 pending with CI (EE / QI rejected); EE pending 2 (v1, v2 after a QI reject); QI pending 3 (v1, v2 after an EE",
+    "  reject, v3 after EE and QI rejects). The same stages are run for RFI and NC (NC starts with the CI's response).",
+    "hierarchy: the roles that must see every seeded record; their dashboard totals are compared with the .env Admin's at `scope`."
+  ],
+  "dev": {
+    "users": {
+      "AGELuserMULTI": {
+        "kind": "AGEL", "userType": "AGEL",
+        "roles": {
+          "Admin": {},
+          "Cluster Admin": { "cluster": "Gujarat" },
+          "Site Admin": { "cluster": "Gujarat", "site": "Khavda" },
+          "Plot Admin": { "cluster": "Gujarat", "site": "Khavda", "workLocation": "A-06c" },
+          "Project Manager": { "cluster": "Gujarat", "site": "Khavda", "workLocation": "A-06c" },
+          "Execution Lead": { "cluster": "Gujarat", "site": "Khavda", "workLocation": "A-06c" },
+          "Quality Lead": { "cluster": "Gujarat", "site": "Khavda", "workLocation": "A-06c" },
+          "Execution Engineer": { "cluster": "Gujarat", "site": "Khavda", "workLocation": "A-06c" },
+          "Quality Inspector": { "cluster": "Gujarat", "site": "Khavda", "workLocation": "A-06c" }
+        }
+      },
+      "SCuserMULTI": {
+        "kind": "SC", "userType": "VENDOR", "vendor": "M S CHOUHAN INFRAVENTURES PVT LTD",
+        "roles": {
+          "Contractor Incharge": { "cluster": "Gujarat", "site": "Khavda", "workLocation": "A-06c" },
+          "Contractor Manager": { "cluster": "Gujarat", "site": "Khavda", "workLocation": "A-06c" }
+        }
+      },
+      "TPIAuserMULTI": {
+        "kind": "TPIA", "userType": "VENDOR", "vendor": "AUTOMATION THIRD PARTY INSPECTION AGENCY",
+        "roles": {
+          "Execution Engineer": { "cluster": "Gujarat", "site": "Khavda", "workLocation": "A-06c" },
+          "Execution Lead": { "cluster": "Gujarat", "site": "Khavda", "workLocation": "A-06c" },
+          "Quality Inspector": { "cluster": "Gujarat", "site": "Khavda", "workLocation": "A-06c" },
+          "Quality Lead": { "cluster": "Gujarat", "site": "Khavda", "workLocation": "A-06c" }
+        }
+      }
+    },
+    "seed": {
+      "workLocation": "A-06c",
+      "rfiWorkArea": "BL07",
+      "ncWorkArea": "BL02",
+      "ci": "SCuserMULTI",
+      "pairs": {
+        "A": { "EE": "AGELuserMULTI", "QI": "TPIAuserMULTI" },
+        "B": { "EE": "TPIAuserMULTI", "QI": "AGELuserMULTI" }
+      },
+      "stages": {
+        "approved":       { "ends": "approved", "steps": ["EE:approve", "QI:approve"] },
+        "ci-ee-rejected": { "ends": "CI",       "steps": ["EE:reject"] },
+        "ci-qi-rejected": { "ends": "CI",       "steps": ["EE:approve", "QI:reject"] },
+        "ee-v1":          { "ends": "EE",       "steps": [] },
+        "ee-v2":          { "ends": "EE",       "steps": ["EE:approve", "QI:reject", "CI:resubmit"] },
+        "qi-v1":          { "ends": "QI",       "steps": ["EE:approve"] },
+        "qi-v2":          { "ends": "QI",       "steps": ["EE:reject", "CI:resubmit", "EE:approve"] },
+        "qi-v3":          { "ends": "QI",       "steps": ["EE:reject", "CI:resubmit", "EE:approve", "QI:reject", "CI:resubmit", "EE:approve"] }
+      }
+    },
+    "hierarchy": {
+      "AGELuserMULTI": {
+        "Admin": {},
+        "Cluster Admin": { "cluster": "Gujarat" },
+        "Site Admin": { "cluster": "Gujarat", "site": "Khavda" },
+        "Plot Admin": { "workLocation": "A-06c" },
+        "Project Manager": { "workLocation": "A-06c" },
+        "Execution Lead": { "workLocation": "A-06c" },
+        "Quality Lead": { "workLocation": "A-06c" }
+      },
+      "TPIAuserMULTI": {
+        "Execution Lead": { "workLocation": "A-06c" },
+        "Quality Lead": { "workLocation": "A-06c" }
+      }
+    },
+    "dashboard": {
+      "_note": "Spec 75: what an approved seeded record's desktop row / mobile card must show (measured live on pulse-qa 2026-11-05). contractor = the SC user's vendor; the EE / QI / CI names come from the users the run created.",
+      "rfi": { "package": "Civil", "activity": "Piling - MMS", "subActivity": "Piling - MMS", "version": "v1" },
+      "nc":  { "package": "Civil", "activity": "Piling - Robotic Docking System", "subActivity": "Piling - Robotic Docking System", "version": "v1" }
+    }
+  }
+}
